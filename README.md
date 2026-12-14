@@ -4,7 +4,7 @@
 
 ![Colorful cursors assemble a city and a character in Blender, then switch from a gray model to the finished scene.](media/blender-demo.webp)
 
-[Full Blender demo · 36 seconds · MP4](https://github.com/Yorha4D/swarm-cursors-fx/raw/refs/heads/main/media/blender-demo.mp4)
+[Full Blender demo · 36 seconds · MP4](https://github.com/AIGODLIKE/swarm-cursors-fx/raw/refs/heads/main/media/blender-demo.mp4)
 
 Turn a finished piece into a short animation where a team of colorful cursors appears to build it together. Give the agent one image to reveal region by region, or a sequence of images to show how the work progressed.
 
@@ -17,7 +17,7 @@ The demo above uses custom cursor paths for a finished 3D scene. It’s a video 
 Send this to an agent that can install skills from GitHub. No manual download or extraction is needed.
 
 ```text
-Install the skill from https://github.com/Yorha4D/swarm-cursors-fx/tree/main/swarm-cursors-fx and verify the installation.
+Install the skill from https://github.com/AIGODLIKE/swarm-cursors-fx/tree/main/swarm-cursors-fx and verify the installation.
 ```
 
 ## Use it with one prompt

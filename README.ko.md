@@ -4,7 +4,7 @@
 
 ![여러 커서가 Blender에서 도시와 캐릭터를 조립한 뒤 회색 모델을 완성된 장면으로 전환하는 모습입니다.](media/blender-demo.webp)
 
-[Blender 전체 데모 · 36초 · MP4](https://github.com/Yorha4D/swarm-cursors-fx/raw/refs/heads/main/media/blender-demo.mp4)
+[Blender 전체 데모 · 36초 · MP4](https://github.com/AIGODLIKE/swarm-cursors-fx/raw/refs/heads/main/media/blender-demo.mp4)
 
 여러 색의 커서가 역할을 나눠 작품을 조립하는 듯한 애니메이션을 만드는 에이전트 스킬입니다. 완성 이미지 한 장으로는 영역별로 그림이 드러나는 효과를 만들 수 있고, 작업 단계별 이미지가 있으면 작품이 완성되는 과정을 순서대로 보여 줄 수 있습니다.
 
@@ -17,7 +17,7 @@ Blender는 한 가지 예시입니다. Maya, Cinema 4D, Houdini, ZBrush, Substan
 GitHub에서 스킬을 설치할 수 있는 에이전트에게 다음 문장을 보내세요. 직접 다운로드하거나 압축을 풀 필요가 없습니다.
 
 ```text
-다음 GitHub 경로에서 스킬을 설치하고 정상적으로 설치됐는지 확인해 주세요: https://github.com/Yorha4D/swarm-cursors-fx/tree/main/swarm-cursors-fx
+다음 GitHub 경로에서 스킬을 설치하고 정상적으로 설치됐는지 확인해 주세요: https://github.com/AIGODLIKE/swarm-cursors-fx/tree/main/swarm-cursors-fx
 ```
 
 ## 한 문장으로 사용하기

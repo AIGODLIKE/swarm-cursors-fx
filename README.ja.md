@@ -4,7 +4,7 @@
 
 ![複数のカーソルが Blender で街とキャラクターを組み立て、グレーのモデルから完成画面に切り替える様子。](media/blender-demo.webp)
 
-[Blender デモ全編 · 36 秒 · MP4](https://github.com/Yorha4D/swarm-cursors-fx/raw/refs/heads/main/media/blender-demo.mp4)
+[Blender デモ全編 · 36 秒 · MP4](https://github.com/AIGODLIKE/swarm-cursors-fx/raw/refs/heads/main/media/blender-demo.mp4)
 
 複数のカラフルなカーソルが手分けして作品を組み立てていく様子を、アニメーションで表現するエージェント用のスキルです。完成画像が 1 枚あれば、領域ごとに絵を浮かび上がらせます。制作途中の画像が複数あれば、工程に沿って変化を見せられます。
 
@@ -17,7 +17,7 @@ Blender は一例です。Maya、Cinema 4D、Houdini、ZBrush、Substance 3D Pai
 GitHub からスキルをインストールできるエージェントに、次の一文を送ってください。手動でダウンロードしたり、解凍したりする必要はありません。
 
 ```text
-https://github.com/Yorha4D/swarm-cursors-fx/tree/main/swarm-cursors-fx からこのスキルをインストールし、正しく使える状態か確認してください。
+https://github.com/AIGODLIKE/swarm-cursors-fx/tree/main/swarm-cursors-fx からこのスキルをインストールし、正しく使える状態か確認してください。
 ```
 
 ## ひとことで使う

@@ -4,7 +4,7 @@
 
 ![彩色光标在 Blender 中依次搭建城市、装配角色，再从灰模切换到完成画面。](media/blender-demo.webp)
 
-[Blender 完整演示 · 36 秒 · MP4](https://github.com/Yorha4D/swarm-cursors-fx/raw/refs/heads/main/media/blender-demo.mp4)
+[Blender 完整演示 · 36 秒 · MP4](https://github.com/AIGODLIKE/swarm-cursors-fx/raw/refs/heads/main/media/blender-demo.mp4)
 
 把一张成图交给 Agent，让一群彩色光标分区协作，逐步揭示画面。也可以按顺序提供多张阶段图，让光标跟着作品的变化移动。
 
@@ -17,7 +17,7 @@ Blender 只是一个例子。Maya、Cinema 4D、Houdini、ZBrush、Substance 3D 
 把下面这句话发给支持从 GitHub 安装 Skill 的 Agent，无需手动下载或解压：
 
 ```text
-请从 https://github.com/Yorha4D/swarm-cursors-fx/tree/main/swarm-cursors-fx 安装此 Skill，并验证安装结果。
+请从 https://github.com/AIGODLIKE/swarm-cursors-fx/tree/main/swarm-cursors-fx 安装此 Skill，并验证安装结果。
 ```
 
 ## 一句话使用
