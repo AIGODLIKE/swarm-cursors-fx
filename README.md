@@ -1,14 +1,16 @@
 # swarm-cursors-fx
 
-**English** · [简体中文](README.zh-CN.md)
+**English** · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · [한국어](README.ko.md)
+
+![Colorful cursors assemble a city and a character in Blender, then switch from a gray model to the finished scene.](media/blender-demo.webp)
+
+[Full Blender demo · 36 seconds · MP4](https://github.com/Yorha4D/swarm-cursors-fx/raw/refs/heads/main/media/blender-demo.mp4)
 
 Turn a finished piece into a short animation where a team of colorful cursors appears to build it together. Give the agent one image to reveal region by region, or a sequence of images to show how the work progressed.
 
 Blender is one example. You can also use PNG or JPEG images from Maya, Cinema 4D, Houdini, ZBrush, Substance 3D Painter, Photoshop, Krita, After Effects, Nuke, or another creative app. The included preview tool works with images, not native project files.
 
-This is a choreographed effect, not a recording of live editing or a reconstruction of the artist’s actual steps. Previews and exported videos display `This is a video effect` throughout.
-
-> Want to watch AI actually work in Blender, step by step? Try [InfHeartOS](https://infheart.tripo3d.ai/).
+The demo above uses custom cursor paths for a finished 3D scene. It’s a video effect, not a recording of live editing or a reconstruction of the artist’s actual steps. Previews and exported videos display `This is a video effect` throughout.
 
 ## Install with one prompt
 
@@ -49,8 +51,10 @@ The HTML file embeds your original images. Check what’s included before sharin
 
 The script includes `sweep`, `radial`, and `scatter`. Object-specific actions and avoiding faces require the agent to plan around your material.
 
+Want to watch AI actually work in Blender, step by step? Try [InfHeartOS](https://infheart.tripo3d.ai/).
+
 ## Credits and license
 
 Inspired by [Joel Califa’s Swarm](https://califa.github.io/swarm-site/) and [Dhvanil Patel’s Swarm Rebuild](https://github.com/DhvanilPatel/swarm-cursors). This is an independent implementation. It includes no code or media from either project.
 
-The original code and documentation are available under the [MIT License](LICENSE). Your artwork and third-party assets keep their own licenses. See the [attribution notice](swarm-cursors-fx/NOTICE.md) and [source notes in Chinese](来源与许可.md).
+The original code and documentation are available under the [MIT License](LICENSE). The demo video, animated preview, your artwork, and third-party assets are not covered by this license. See the [attribution notice](swarm-cursors-fx/NOTICE.md) and [source notes in Chinese](来源与许可.md).

@@ -1,14 +1,16 @@
 # swarm-cursors-fx
 
-[English](README.md) · **简体中文**
+[English](README.md) · **简体中文** · [日本語](README.ja.md) · [한국어](README.ko.md)
 
-**一个作品，一群光标，一场看得见分工的重构表演。**
+![彩色光标在 Blender 中依次搭建城市、装配角色，再从灰模切换到完成画面。](media/blender-demo.webp)
 
-把已有作品、截图或阶段图交给 Agent，编排多光标协作的视频特效。Blender 只是演示范例，也可使用 Maya、Cinema 4D、Houdini、ZBrush、Substance 3D Painter、Photoshop、Krita、After Effects 或 Nuke 的画面。**通用支持指 PNG / JPEG 画面级输入，不代表能直接打开所有原生工程。** 这不是 AI 实操录像，也不恢复作者的历史步骤。
+[Blender 完整演示 · 36 秒 · MP4](https://github.com/Yorha4D/swarm-cursors-fx/raw/refs/heads/main/media/blender-demo.mp4)
 
-> 想看 AI 在 Blender 里一步一步动手，而不是视频特效？试试 [无限之心 InfHeartOS](https://infheart.tripo3d.ai/)。
+把一张成图交给 Agent，让一群彩色光标分区协作，逐步揭示画面。也可以按顺序提供多张阶段图，让光标跟着作品的变化移动。
 
-预览和导出的视频会全程显示英文标注 `This is a video effect`。
+Blender 只是一个例子。Maya、Cinema 4D、Houdini、ZBrush、Substance 3D Painter、Photoshop、Krita、After Effects、Nuke 等软件导出的 PNG 或 JPEG 也能用。内置预览工具处理的是图片，不直接解析原生工程。
+
+上方样片根据已完成的 3D 场景单独编排了光标轨迹，不是实操录像，也不还原真实制作历史。预览和导出的视频会全程显示英文标注 `This is a video effect`。
 
 ## 一句话安装
 
@@ -45,8 +47,10 @@ python3 swarm-cursors-fx/scripts/preview.py final.jpg --style random --seed 42 -
 - **节点魔术**：`按节点依赖顺序接线，每次连接后只更新对应结果，不随意打乱上下游。`
 - **从零上色**：`按我的线稿、平涂、光影和成图顺序分区协作，光标不要挡住人物的脸。`
 
-接力扫过、中心扩散、分区协作有脚本支持；语义动作和避让需要 Agent 根据素材额外编排，不是所有原生 DCC 的一键功能。
+内置脚本支持接力扫过（`sweep`）、中心扩散（`radial`）和分区协作（`scatter`）。精确操作某个部件或避开人脸，需要 Agent 根据素材额外编排。
+
+想看 AI 在 Blender 里一步一步动手？可以试试 [无限之心 InfHeartOS](https://infheart.tripo3d.ai/)。
 
 ## 来源与许可
 
-视觉创意致谢 [Joel Califa · Swarm](https://califa.github.io/swarm-site/) 和 [Dhvanil Patel · Swarm Rebuild](https://github.com/DhvanilPatel/swarm-cursors)。独立实现，不收录参考项目的源码或媒体。本项目的原创代码和说明使用 [MIT](LICENSE)，详见[来源与许可](来源与许可.md)。样片和第三方素材另计。
+视觉创意致谢 [Joel Califa · Swarm](https://califa.github.io/swarm-site/) 和 [Dhvanil Patel · Swarm Rebuild](https://github.com/DhvanilPatel/swarm-cursors)。独立实现，不收录参考项目的源码或媒体。本项目的原创代码和说明使用 [MIT](LICENSE)，详见[来源与许可](来源与许可.md)。演示视频、动图、用户作品和第三方素材不在 MIT 许可范围内。
