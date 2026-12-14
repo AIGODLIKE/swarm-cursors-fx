@@ -1,0 +1,27 @@
+{
+  "en": {
+    "title": "Local preview", "canvas": "Multi-cursor animation", "play": "Play or pause", "progress": "Timeline",
+    "random": "Randomize", "count": "{n} cursors", "sweep": "Sweep", "radial": "Radial", "scatter": "Scatter",
+    "ratio": "Match the aspect ratios of all images before previewing.", "decode": "Unable to open an image. Check the input files."
+  },
+  "zh-Hans": {
+    "title": "本地预览", "canvas": "多光标重构特效", "play": "播放或暂停", "progress": "进度",
+    "random": "随机一版", "count": "{n} 枚", "sweep": "接力扫过", "radial": "中心扩散", "scatter": "分区协作",
+    "ratio": "阶段图的画幅比例不一致，请先对齐。", "decode": "无法打开图片，请检查输入文件。"
+  },
+  "zh-Hant": {
+    "title": "本機預覽", "canvas": "多游標重建特效", "play": "播放或暫停", "progress": "進度",
+    "random": "隨機產生", "count": "{n} 個游標", "sweep": "接力掃過", "radial": "中心擴散", "scatter": "分區協作",
+    "ratio": "請先統一所有圖片的長寬比。", "decode": "無法開啟圖片，請檢查輸入檔案。"
+  },
+  "ja": {
+    "title": "ローカルプレビュー", "canvas": "マルチカーソルアニメーション", "play": "再生・一時停止", "progress": "再生位置",
+    "random": "ランダム生成", "count": "カーソル {n} 個", "sweep": "リレー", "radial": "放射状", "scatter": "分担",
+    "ratio": "すべての画像の縦横比をそろえてください。", "decode": "画像を開けません。入力ファイルを確認してください。"
+  },
+  "ko": {
+    "title": "로컬 미리 보기", "canvas": "다중 커서 애니메이션", "play": "재생 또는 일시 정지", "progress": "재생 위치",
+    "random": "무작위 생성", "count": "커서 {n}개", "sweep": "이어 가기", "radial": "중앙 확산", "scatter": "구역 분담",
+    "ratio": "모든 이미지의 가로세로 비율을 맞춰 주세요.", "decode": "이미지를 열 수 없습니다. 입력 파일을 확인해 주세요."
+  }
+}

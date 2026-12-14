@@ -34,11 +34,13 @@ To make a cursor drag a specific model part, provide a readable project, screen-
 
 You need Python 3 and a modern browser. From the repository root, replace `final.jpg` with your image path and run:
 
+New menus and player controls follow the language of your request unless you specify a different UI language. The standalone player uses the browser language if you omit `--lang`. Text already in an image stays unchanged.
+
 ```sh
-python3 swarm-cursors-fx/scripts/preview.py final.jpg --style random --seed 42 --out preview.html
+python3 swarm-cursors-fx/scripts/preview.py final.jpg --lang en --style random --seed 42 --out preview.html
 ```
 
-Open `preview.html` and click **随机一版** (Randomize) to try a new arrangement. Use the same input, style, and seed to replay a result. For multiple stages, replace `final.jpg` with `rough.png detail.png final.png` in that order. Keep the framing and aspect ratio consistent.
+Open `preview.html` and click **Randomize** to try a new arrangement. Use the same input, style, and seed to replay a result. For multiple stages, replace `final.jpg` with `rough.png detail.png final.png` in that order. Keep the framing and aspect ratio consistent.
 
 The HTML file embeds your original images. Check what’s included before sharing it.
 
@@ -57,4 +59,4 @@ Want to watch AI actually work in Blender, step by step? Try [InfHeartOS](https:
 
 Inspired by [Joel Califa’s Swarm](https://califa.github.io/swarm-site/) and [Dhvanil Patel’s Swarm Rebuild](https://github.com/DhvanilPatel/swarm-cursors). This is an independent implementation. It includes no code or media from either project.
 
-The original code and documentation are available under the [MIT License](LICENSE). The demo video, animated preview, your artwork, and third-party assets are not covered by this license. See the [attribution notice](swarm-cursors-fx/NOTICE.md) and [source notes in Chinese](来源与许可.md).
+The original code and documentation are available under the [MIT License](LICENSE). The demo video, animated preview, your artwork, and third-party assets are not covered by this license. See the [attribution notice](swarm-cursors-fx/NOTICE.md).

@@ -1,5 +1,5 @@
 interface:
   display_name: "swarm-cursors-fx"
-  short_description: "用彩色光标把不同创作软件里的作品编排成可复现的重构特效"
+  short_description: "Animate a team of cursors building your artwork"
   brand_color: "#FF8B49"
-  default_prompt: "用 $swarm-cursors-fx 把这份作品做成多光标协作重构特效，随机设计一版，保留最终画面，全程标明 This is a video effect，先给我可播放的预览和随机种子。"
+  default_prompt: "Use $swarm-cursors-fx to choreograph a multi-cursor build of my artwork. Match the UI to my request language unless I specify another one. Preserve the final frame, keep This is a video effect visible, and show me a randomized preview with its seed."

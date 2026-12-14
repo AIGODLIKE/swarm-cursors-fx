@@ -34,11 +34,13 @@ $swarm-cursors-fx を使って、複数のカーソルが協力してこの作�
 
 Python 3 と新しいブラウザを用意します。リポジトリのルートで `final.jpg` を自分の画像のパスに置き換えて実行してください。
 
+新しく描画するメニューとプレーヤーの表示言語は、指定がなければ依頼文の言語に合わせます。スクリプト単体では `--lang` を省略するとブラウザの言語を使います。元画像の文字は変更しません。
+
 ```sh
-python3 swarm-cursors-fx/scripts/preview.py final.jpg --style random --seed 42 --out preview.html
+python3 swarm-cursors-fx/scripts/preview.py final.jpg --lang ja --style random --seed 42 --out preview.html
 ```
 
-`preview.html` を開き、**随机一版**（ランダムに再生成）を押すと別の演出を試せます。同じ画像、スタイル、シード値を指定すると、同じ動きを再現できます。複数の画像を使う場合は、画角と縦横比をそろえ、`final.jpg` の代わりに `rough.png detail.png final.png` のように順番に指定します。
+`preview.html` を開き、**ランダム生成**を押すと別の演出を試せます。同じ画像、スタイル、シード値を指定すると、同じ動きを再現できます。複数の画像を使う場合は、画角と縦横比をそろえ、`final.jpg` の代わりに `rough.png detail.png final.png` のように順番に指定します。
 
 生成した HTML には元画像が埋め込まれます。共有前に内容を確認してください。
 

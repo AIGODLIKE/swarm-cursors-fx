@@ -34,8 +34,10 @@ Blender 只是一个例子。Maya、Cinema 4D、Houdini、ZBrush、Substance 3D 
 
 需要 Python 3 和现代浏览器。在仓库根目录运行，图片路径替换为自己的文件：
 
+新绘制的软件界面和播放器默认跟随你提问的语言，也可以单独指定界面语言。独立使用脚本时，省略 `--lang` 会跟随浏览器语言。原图中已有的文字保持不变。
+
 ```sh
-python3 swarm-cursors-fx/scripts/preview.py final.jpg --style random --seed 42 --out preview.html
+python3 swarm-cursors-fx/scripts/preview.py final.jpg --lang zh-CN --style random --seed 42 --out preview.html
 ```
 
 打开 `preview.html`，点击「随机一版」即可改变编排。保持输入、样式和种子不变，即可重放同一方案。输入多张图时如 `rough.png detail.png final.png`，用同一画幅、相同机位，按希望的顺序列出。生成的网页内含原图，分享前请检查素材与隐私。

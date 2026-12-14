@@ -34,11 +34,13 @@ $swarm-cursors-fx 스킬로 여러 커서가 함께 이 작품을 조립하는 1
 
 Python 3와 최신 브라우저가 필요합니다. 저장소의 최상위 폴더에서 `final.jpg`를 원하는 이미지 경로로 바꾸고 실행하세요.
 
+새로 그리는 메뉴와 플레이어는 별도 지정이 없으면 요청에 사용한 언어로 표시됩니다. 스크립트를 단독으로 실행할 때 `--lang`을 생략하면 브라우저 언어를 따릅니다. 원본 이미지 속 글자는 바꾸지 않습니다.
+
 ```sh
-python3 swarm-cursors-fx/scripts/preview.py final.jpg --style random --seed 42 --out preview.html
+python3 swarm-cursors-fx/scripts/preview.py final.jpg --lang ko --style random --seed 42 --out preview.html
 ```
 
-`preview.html`을 열고 **随机一版**(무작위로 다시 만들기)을 누르면 다른 연출을 볼 수 있습니다. 같은 이미지, 스타일, 시드 값을 사용하면 같은 움직임을 재현할 수 있습니다. 이미지가 여러 장이라면 구도와 화면 비율을 맞추고 `final.jpg` 대신 `rough.png detail.png final.png`처럼 순서대로 입력하세요.
+`preview.html`을 열고 **무작위 생성**을 누르면 다른 연출을 볼 수 있습니다. 같은 이미지, 스타일, 시드 값을 사용하면 같은 움직임을 재현할 수 있습니다. 이미지가 여러 장이라면 구도와 화면 비율을 맞추고 `final.jpg` 대신 `rough.png detail.png final.png`처럼 순서대로 입력하세요.
 
 생성된 HTML에는 원본 이미지가 포함됩니다. 공유하기 전에 내용을 확인하세요.
 
