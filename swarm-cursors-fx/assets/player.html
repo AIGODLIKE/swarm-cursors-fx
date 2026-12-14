@@ -1,0 +1,67 @@
+<!doctype html><html lang="zh-Hans"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>swarm-cursors-fx · 本地预览</title>
+<style>*{box-sizing:border-box}body{margin:0;color:#fff;background:#101114;font:14px system-ui;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100dvh}main{width:100%;max-width:1440px}canvas{background:#202328;display:block;width:100%;max-height:calc(100dvh - 56px);object-fit:contain;cursor:pointer}footer{height:54px;display:flex;gap:13px;align-items:center;padding:0 14px}button{border:0;background:none;color:white;cursor:pointer;font:inherit;padding:6px 0}input{flex:1;min-width:20px;accent-color:#ff9558}output{color:#d8d9db;font:12px system-ui}#toggle{font-size:18px;width:22px}#dice{color:#ffae7b}#fail{padding:15px}@media(max-width:530px){footer{gap:7px;padding:0 8px;font-size:12px}output{font-size:10px}}</style>
+<main><canvas aria-label="多光标重构特效，点击播放或暂停"></canvas><footer><button id="toggle" aria-label="播放或暂停">▶</button><input id="time" aria-label="进度" type="range" min="0" max="8" value="0" step="0.01"><output id="info"></output><button id="dice">随机一版</button></footer><div id="fail" hidden></div></main>
+<script>
+'use strict';const cfg=/*SWARM_CONFIG*/null;
+const $=s=>document.querySelector(s), c=$('canvas'),g=c.getContext('2d',{alpha:false});
+const palette=['#ff893e','#3cb2ff','#b786ff','#32cca1','#ff5f8c','#fbcb39','#50e2e6'];
+const names={sweep:'接力扫过',radial:'中心扩散',scatter:'分区协作'};
+const clamp=x=>Math.max(0,Math.min(1,x)),ease=x=>{x=clamp(x);return x*x*(3-2*x)};
+function rng(seed){return ()=>{seed=(seed+0x6D2B79F5)>>>0;let r=Math.imul(seed^(seed>>>15),1|seed);r^=r+Math.imul(r^(r>>>7),r|61);return((r^(r>>>14))>>>0)/4294967296}}
+let W,H,imgs,style,tracks,seed,seconds,clock=0,start,playing=false,request=0;
+function arrange(s,kind){
+ seed=s>>>0;const rnd=rng(seed);style=kind==='random'?Object.keys(names)[Math.floor(rnd()*3)]:kind;
+ const N=4+Math.floor(rnd()*4),cols=Math.max(5,Math.round(11*W/Math.max(W,H))),rows=Math.max(5,Math.round(11*H/Math.max(W,H)));
+ tracks=imgs.map(()=>{
+  const offX=.36+rnd()*.28,offY=.36+rnd()*.28,reverse=rnd()>.5;
+  let cells=[];
+  for(let j=0;j<rows;j++)for(let i=0;i<cols;i++){
+   const u=(i+.5)/cols,v=(j+.5)/rows;
+   const rank=style==='sweep'?(reverse?1-u:u)+rnd()*.07:style==='radial'?Math.hypot(u-offX,v-offY)+rnd()*.08:rnd();
+   cells.push({x:i*W/cols,y:j*H/rows,w:W/cols,h:H/rows,tx:u*W,ty:v*H,rank});
+  }
+  cells.sort((a,b)=>a.rank-b.rank);const result=Array.from({length:N},()=>[]);
+  cells.forEach((cell,i)=>result[i%N].push(cell));return result;
+ });
+ window.fxState={seed,style,count:N,seconds};$('#info').textContent=names[style]+' · '+N+' 枚 · #'+seed;
+}
+function pointer(x,y,index,press,opacity){g.save();g.globalAlpha=opacity;g.translate(x,y);let s=Math.max(W,H)/1350*(1-.16*press);g.scale(s,s);g.lineJoin='round';g.fillStyle=palette[index];g.strokeStyle='#fff';g.lineWidth=2.2;g.shadowColor='#000a';g.shadowBlur=4;g.shadowOffsetY=1;g.beginPath();g.moveTo(0,0);g.lineTo(8,27);g.lineTo(14,15);g.lineTo(25,11);g.closePath();g.fill();g.stroke();g.restore()}
+function draw(t){
+ clock=Math.max(0,Math.min(seconds,t));$('#time').value=clock;
+ const k=Math.min(imgs.length-1,Math.floor(clock/seconds*imgs.length)),u=clock/seconds*imgs.length-k;
+ g.fillStyle='#23262e';g.fillRect(0,0,W,H);if(k)g.drawImage(imgs[k-1],0,0,W,H);else{g.globalAlpha=.09;g.drawImage(imgs[0],0,0,W,H);g.globalAlpha=1}
+ const cursors=[];
+ tracks[k].forEach((track,i)=>{
+  const z=(u-i*.008)/.83*track.length;
+  for(let n=0;n<track.length;n++){
+   const r=track[n],v=ease((z-n-.55)/.44);if(!v)break;
+   if(v<1){g.save();g.beginPath();g.rect(r.x,r.y,r.w*v+.5,r.h+.4);g.clip()}
+   const x=Math.floor(r.x),y=Math.floor(r.y),w=Math.ceil(r.x+r.w)-x,h=Math.ceil(r.y+r.h)-y;
+   g.drawImage(imgs[k],x,y,w,h,x,y,w,h);if(v<1)g.restore();
+  }
+  const m=Math.min(track.length-1,Math.max(0,Math.floor(z))),b=track[m],a=m>0?track[m-1]:{tx:W*.5,ty:H*.5};
+  const f=z-m,progress=ease(f/.55),opacity=ease(z*2)*(1-ease((z-track.length+.17)/.68));
+  if(opacity) cursors.push([a.tx+(b.tx-a.tx)*progress,a.ty+(b.ty-a.ty)*progress,i,Math.sin(Math.PI*clamp((f-.47)/.49)),opacity]);
+ });
+ if(u>.94)g.drawImage(imgs[k],0,0,W,H);
+ for(const q of cursors)pointer(...q);
+ const text='This is a video effect',size=Math.min(W/16,Math.max(13,Math.max(W,H)/54)),pad=size*.6;
+ g.font=`600 ${size}px Arial,sans-serif`;g.textBaseline='middle';g.textAlign='left';const bw=g.measureText(text).width+pad*2,bh=size*1.85;
+ const x=cfg.position.endsWith('right')?W-bw-pad:pad,y=cfg.position.startsWith('bottom')?H-bh-pad:pad;
+ g.fillStyle='#101215d9';g.beginPath();g.roundRect(x,y,bw,bh,size*.3);g.fill();g.fillStyle='#fff';g.fillText(text,x+pad,y+bh/2);
+}
+function pause(){playing=false;cancelAnimationFrame(request);$('#toggle').textContent='▶'}
+function play(){if(playing)return;if(clock>=seconds)clock=0;playing=true;start=performance.now()-clock*1000;$('#toggle').textContent='Ⅱ';const tick=now=>{if(!playing)return;draw((now-start)/1000);if(clock>=seconds)pause();else request=requestAnimationFrame(tick)};request=requestAnimationFrame(tick)}
+function raw(src){const i=new Image();i.src=src;return i.decode().then(()=>i)}
+async function init(){
+ if(!cfg)throw Error('请使用 scripts/preview.py 生成预览文件');imgs=await Promise.all(cfg.frames.map(raw));seconds=cfg.seconds;
+ const ar=imgs[0].width/imgs[0].height;if(imgs.some(im=>Math.abs(im.width/im.height/ar-1)>.01))throw Error('阶段图的画幅比例不一致，请先对齐。');
+ const scale=Math.min(1,1920/Math.max(imgs[0].width,imgs[0].height));W=c.width=Math.max(2,Math.round(imgs[0].width*scale/2)*2);H=c.height=Math.max(2,Math.round(imgs[0].height*scale/2)*2);
+ $('#time').max=seconds;arrange(cfg.seed,cfg.style);draw(0);window.drawAt=t=>{pause();draw(t)};window.playFX=play;window.pauseFX=pause;
+ window.remix=(s,kind='random')=>{pause();arrange(s,kind);draw(0);play()};
+ $('#time').oninput=e=>window.drawAt(+e.target.value);$('#toggle').onclick=c.onclick=()=>playing?pause():play();
+ $('#dice').onclick=()=>window.remix(crypto.getRandomValues(new Uint32Array(1))[0]);window.fxReady=true;
+ if(!location.search.includes('paused')&&!matchMedia('(prefers-reduced-motion: reduce)').matches)play();
+}
+init().catch(e=>{$('#fail').hidden=false;$('#fail').textContent=e.message});
+</script></html>
