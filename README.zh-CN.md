@@ -2,8 +2,6 @@
 
 [English](README.md) · **简体中文**
 
-**作者：** [@Yorha4D](https://github.com/Yorha4D) · DeepSeek（AI）
-
 **一个作品，一群光标，一场看得见分工的重构表演。**
 
 把已有作品、截图或阶段图交给 Agent，编排多光标协作的视频特效。Blender 只是演示范例，也可使用 Maya、Cinema 4D、Houdini、ZBrush、Substance 3D Painter、Photoshop、Krita、After Effects 或 Nuke 的画面。**通用支持指 PNG / JPEG 画面级输入，不代表能直接打开所有原生工程。** 这不是 AI 实操录像，也不恢复作者的历史步骤。

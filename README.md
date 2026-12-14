@@ -2,8 +2,6 @@
 
 **English** · [简体中文](README.zh-CN.md)
 
-**Authors:** [@Yorha4D](https://github.com/Yorha4D) · DeepSeek (AI)
-
 Turn a finished piece into a short animation where a team of colorful cursors appears to build it together. Give the agent one image to reveal region by region, or a sequence of images to show how the work progressed.
 
 Blender is one example. You can also use PNG or JPEG images from Maya, Cinema 4D, Houdini, ZBrush, Substance 3D Painter, Photoshop, Krita, After Effects, Nuke, or another creative app. The included preview tool works with images, not native project files.
