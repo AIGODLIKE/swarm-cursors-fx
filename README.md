@@ -10,7 +10,7 @@ Turn a finished piece into a short animation where a team of colorful cursors ap
 
 Blender is one example. You can also use PNG or JPEG images from Maya, Cinema 4D, Houdini, ZBrush, Substance 3D Painter, Photoshop, Krita, After Effects, Nuke, or another creative app. The included preview tool works with images, not native project files.
 
-The demo above uses custom cursor paths for a finished 3D scene. It’s a video effect, not a recording of live editing or a reconstruction of the artist’s actual steps. Previews and exported videos display `This is a video effect` throughout.
+The agent checks each image before placing cursors. It reuses a complete workspace, crops partial screenshots to the artwork, or places a standalone render inside a workspace. Only the viewport is revealed in stages. The demo uses custom cursor paths. It’s a video effect, not a recording of live editing or a reconstruction of the artist’s actual steps. Previews and exported videos display `This is a video effect` throughout.
 
 ## Install with one prompt
 
@@ -37,8 +37,14 @@ You need Python 3 and a modern browser. From the repository root, replace `final
 New menus and player controls follow the language of your request unless you specify a different UI language. The standalone player uses the browser language if you omit `--lang`. Text already in an image stays unchanged.
 
 ```sh
-python3 swarm-cursors-fx/scripts/preview.py final.jpg --lang en --style random --seed 42 --out preview.html
+python3 swarm-cursors-fx/scripts/preview.py final.jpg --ui none --workspace blender --lang en --style random --seed 42 --out preview.html
 ```
+
+`--ui` describes the **input**. Inspect each image first. The browser checks for signs of controls and may flag a mismatch; it cannot identify the app or measure the viewport for you.
+
+- **Artwork only:** `--ui none` adds a neutral workspace by default. The example above uses a simulated Blender layout.
+- **Complete screenshot:** use `--ui full --viewport 52,64,1220,704` instead of `--ui none --workspace blender`. Measure the actual artwork bounds in source pixels: `x,y,width,height` from the top left, excluding controls.
+- **Partial screenshot:** `--ui partial --viewport 40,30,800,600` extracts the artwork. For this or a plain render, use `--frame workspace.png --slot 80,90,1200,900` instead of `--workspace` to place it in a screenshot of another app. Measure the slot in that screenshot.
 
 Open `preview.html` and click **Randomize** to try a new arrangement. Use the same input, style, and seed to replay a result. For multiple stages, replace `final.jpg` with `rough.png detail.png final.png` in that order. Keep the framing and aspect ratio consistent.
 

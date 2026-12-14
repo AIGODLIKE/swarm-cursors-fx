@@ -37,8 +37,14 @@ Python 3 と新しいブラウザを用意します。リポジトリのルー�
 新しく描画するメニューとプレーヤーの表示言語は、指定がなければ依頼文の言語に合わせます。スクリプト単体では `--lang` を省略するとブラウザの言語を使います。元画像の文字は変更しません。
 
 ```sh
-python3 swarm-cursors-fx/scripts/preview.py final.jpg --lang ja --style random --seed 42 --out preview.html
+python3 swarm-cursors-fx/scripts/preview.py final.jpg --ui none --workspace blender --lang ja --style random --seed 42 --out preview.html
 ```
+
+エージェントは各画像を確認し、作業画面を残したままビューポート内だけに作品を表示していきます。`--ui` は**入力画像の状態**を指定します。ブラウザは操作部の特徴を確認しますが、アプリの特定や範囲の測定はできません。
+
+- **作品のみ**：`--ui none` は標準の作業画面を追加します。上の例では Blender 風のレイアウトを指定しています。
+- **画面全体**：`--ui none --workspace blender` を `--ui full --viewport 52,64,1220,704` に置き換えます。操作部を除いた作品の範囲を、元画像の左上から `x,y,幅,高さ` の順にピクセル単位で測ってください。
+- **画面の一部**：`--ui partial --viewport 40,30,800,600` で作品を切り出します。作品のみの場合も含め、`--workspace` の代わりに `--frame workspace.png --slot 80,90,1200,900` を指定すると、別のアプリの画面に配置できます。配置先の範囲はその画像で測ります。
 
 `preview.html` を開き、**ランダム生成**を押すと別の演出を試せます。同じ画像、スタイル、シード値を指定すると、同じ動きを再現できます。複数の画像を使う場合は、画角と縦横比をそろえ、`final.jpg` の代わりに `rough.png detail.png final.png` のように順番に指定します。
 

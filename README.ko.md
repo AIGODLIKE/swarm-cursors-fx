@@ -37,8 +37,14 @@ Python 3와 최신 브라우저가 필요합니다. 저장소의 최상위 폴�
 새로 그리는 메뉴와 플레이어는 별도 지정이 없으면 요청에 사용한 언어로 표시됩니다. 스크립트를 단독으로 실행할 때 `--lang`을 생략하면 브라우저 언어를 따릅니다. 원본 이미지 속 글자는 바꾸지 않습니다.
 
 ```sh
-python3 swarm-cursors-fx/scripts/preview.py final.jpg --lang ko --style random --seed 42 --out preview.html
+python3 swarm-cursors-fx/scripts/preview.py final.jpg --ui none --workspace blender --lang ko --style random --seed 42 --out preview.html
 ```
+
+에이전트는 각 이미지를 확인하고 작업 화면을 유지한 채 뷰포트 안에서만 작품을 단계적으로 보여 줍니다. `--ui`는 **입력 이미지의 상태**를 지정합니다. 브라우저에서 도구 모음의 특징을 확인하지만 앱을 식별하거나 영역을 자동으로 측정하지는 않습니다.
+
+- **작품만 있는 경우**: `--ui none`은 기본 작업 화면을 추가합니다. 위 예시는 Blender 레이아웃을 모사합니다.
+- **전체 화면 캡처**: `--ui none --workspace blender` 대신 `--ui full --viewport 52,64,1220,704`를 사용하세요. 도구 모음을 제외한 작품 영역을 원본 이미지 왼쪽 위에서부터 `x,y,너비,높이` 순으로 픽셀 단위로 측정하세요.
+- **부분 화면 캡처**: `--ui partial --viewport 40,30,800,600`으로 작품만 잘라냅니다. 작품만 있는 경우에도 `--workspace` 대신 `--frame workspace.png --slot 80,90,1200,900`을 사용하면 다른 앱의 전체 화면에 배치할 수 있습니다. 배치 영역은 해당 화면에서 측정하세요.
 
 `preview.html`을 열고 **무작위 생성**을 누르면 다른 연출을 볼 수 있습니다. 같은 이미지, 스타일, 시드 값을 사용하면 같은 움직임을 재현할 수 있습니다. 이미지가 여러 장이라면 구도와 화면 비율을 맞추고 `final.jpg` 대신 `rough.png detail.png final.png`처럼 순서대로 입력하세요.
 

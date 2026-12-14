@@ -28,8 +28,75 @@ const ui=localize(),styles=['sweep','radial','scatter'];
 const clamp=x=>Math.max(0,Math.min(1,x)),ease=x=>{x=clamp(x);return x*x*(3-2*x)};
 function rng(seed){return ()=>{seed=(seed+0x6D2B79F5)>>>0;let r=Math.imul(seed^(seed>>>15),1|seed);r^=r+Math.imul(r^(r>>>7),r|61);return((r^(r>>>14))>>>0)/4294967296}}
 let W,H,imgs,style,tracks,seed,seconds,clock=0,start,playing=false,request=0;
+let background,view,art;
+/*SWARM_WORKSPACE*/
+// A sanity check, not an app classifier: look for runs of flat UI chrome
+// interrupted by repeated high-contrast glyphs, outside the declared artwork.
+function checkChrome(image, rect) {
+ const probe=document.createElement('canvas');
+ const scale=Math.min(1,1920/Math.max(image.width,image.height));
+ const w=probe.width=Math.round(image.width*scale),h=probe.height=Math.round(image.height*scale);
+ const ctx=probe.getContext('2d');ctx.drawImage(image,0,0,w,h);
+ const data=ctx.getImageData(0,0,w,h).data;
+ function toolbar(left,top,right,bottom) {
+  const width=right-left;
+  if(width<60||bottom-top<6)return false;
+  let rows=0;
+  const colors=new Uint16Array(4096);
+  for(let y=top;y<bottom;y++){
+   colors.fill(0);
+   let flat=0,edges=0,run=0,dominant=0;
+   for(let x=left+1;x<right;x++){
+    const i=(y*w+x)*4;
+    if(data[i+3]<240){run=0;continue}
+    const key=((data[i]>>4)<<8)|((data[i+1]>>4)<<4)|(data[i+2]>>4);
+    dominant=Math.max(dominant,++colors[key]);
+    const delta=Math.max(Math.abs(data[i]-data[i-4]),Math.abs(data[i+1]-data[i-3]),Math.abs(data[i+2]-data[i-2]));
+    run=delta<=4?run+1:0;
+    if(run>=7)flat+=run===7?7:1;
+    if(delta>=40)edges++;
+   }
+   if(dominant>width*.4&&flat>width*.45&&edges>=Math.max(5,width*.012)&&++rows>=4)return true;
+  }
+  return false;
+ }
+ if(rect){
+  const [x,y,rw,rh]=rect;
+  const left=Math.floor(x*scale),top=Math.floor(y*scale);
+  const right=Math.ceil((x+rw)*scale),bottom=Math.ceil((y+rh)*scale);
+  if(!toolbar(0,0,w,top)&&!toolbar(0,bottom,w,h)&&!toolbar(0,0,left,h)&&!toolbar(right,0,w,h))throw Error(ui.noChrome);
+ }else{
+  // Only flag a possible duplicate when three distinct margins agree.
+  const mx=Math.floor(w*.17),my=Math.floor(h*.07);
+  if(toolbar(0,0,w,my)&&toolbar(0,h-my,w,h)&&
+    (toolbar(0,my,mx,h-my)||toolbar(w-mx,my,w,h-my)))throw Error(ui.duplicate);
+ }
+}
+function layout(){
+ const source=background||imgs[0];
+ const scale=Math.min(1,1920/Math.max(source.width,source.height));
+ W=c.width=builtIn?1600:Math.max(2,Math.round(source.width*scale/2)*2);
+ H=c.height=builtIn?900:Math.max(2,Math.round(source.height*scale/2)*2);
+ if(builtIn)view=studioView;
+ else {
+  const [x,y,w,h]=cfg.slot||cfg.viewport;
+  const u=W/source.width,v=H/source.height;
+  view=[Math.round(x*u),Math.round(y*v),Math.round((x+w)*u)-Math.round(x*u),Math.round((y+h)*v)-Math.round(y*v)];
+ }
+ const [x,y,w,h]=view;
+ const [,,sw,sh]=cfg.viewport||[0,0,...cfg.sizes[0]];
+ const fit=Math.min(w/sw,h/sh),aw=Math.round(sw*fit),ah=Math.round(sh*fit);
+ art=cfg.workspace==='source'?view:[x+Math.floor((w-aw)/2),y+Math.floor((h-ah)/2),aw,ah];
+ if(Math.min(...art.slice(2))<2)throw Error(ui.ratio);
+}
+function artwork(k){
+ const [x,y,w,h]=cfg.viewport||[0,0,...cfg.sizes[k]];
+ box(...art,'#303030');
+ g.drawImage(imgs[k],x,y,w,h,...art);
+}
 function arrange(s,kind){
  seed=s>>>0;const rnd=rng(seed);style=kind==='random'?styles[Math.floor(rnd()*styles.length)]:kind;
+ const [left,top,W,H]=art;
  const N=4+Math.floor(rnd()*4),cols=Math.max(5,Math.round(11*W/Math.max(W,H))),rows=Math.max(5,Math.round(11*H/Math.max(W,H)));
  tracks=imgs.map(()=>{
   const offX=.36+rnd()*.28,offY=.36+rnd()*.28,reverse=rnd()>.5;
@@ -37,36 +104,47 @@ function arrange(s,kind){
   for(let j=0;j<rows;j++)for(let i=0;i<cols;i++){
    const u=(i+.5)/cols,v=(j+.5)/rows;
    const rank=style==='sweep'?(reverse?1-u:u)+rnd()*.07:style==='radial'?Math.hypot(u-offX,v-offY)+rnd()*.08:rnd();
-   cells.push({x:i*W/cols,y:j*H/rows,w:W/cols,h:H/rows,tx:u*W,ty:v*H,rank});
+   cells.push({x:left+i*W/cols,y:top+j*H/rows,w:W/cols,h:H/rows,tx:left+u*W,ty:top+v*H,rank});
   }
   cells.sort((a,b)=>a.rank-b.rank);const result=Array.from({length:N},()=>[]);
   cells.forEach((cell,i)=>result[i%N].push(cell));return result;
  });
- window.fxState={seed,style,count:N,seconds};$('#info').textContent=ui[style]+' · '+ui.count.replace('{n}',N)+' · #'+seed;
+ window.fxState={seed,style,count:N,seconds,inputUI:cfg.inputUI,workspace:cfg.workspace,view:[...view],art:[...art]};$('#info').textContent=ui[style]+' · '+ui.count.replace('{n}',N)+' · #'+seed;
 }
 function pointer(x,y,index,press,opacity){g.save();g.globalAlpha=opacity;g.translate(x,y);let s=Math.max(W,H)/1350*(1-.16*press);g.scale(s,s);g.lineJoin='round';g.fillStyle=palette[index];g.strokeStyle='#fff';g.lineWidth=2.2;g.shadowColor='#000a';g.shadowBlur=4;g.shadowOffsetY=1;g.beginPath();g.moveTo(0,0);g.lineTo(8,27);g.lineTo(14,15);g.lineTo(25,11);g.closePath();g.fill();g.stroke();g.restore()}
 function draw(t){
  clock=Math.max(0,Math.min(seconds,t));$('#time').value=clock;
  const k=Math.min(imgs.length-1,Math.floor(clock/seconds*imgs.length)),u=clock/seconds*imgs.length-k;
- g.fillStyle='#23262e';g.fillRect(0,0,W,H);if(k)g.drawImage(imgs[k-1],0,0,W,H);else{g.globalAlpha=.09;g.drawImage(imgs[0],0,0,W,H);g.globalAlpha=1}
+ const lead=builtIn?workspaceAt(k,u):null;
+ if(!builtIn){box(0,0,W,H,'#202020');g.drawImage(background||imgs[k],0,0,W,H)}
+ g.save();g.beginPath();g.rect(...view);g.clip();
+ box(...view,'#262626');
+ if(k)artwork(k-1);
+ else {g.globalAlpha=.12;artwork(0);g.globalAlpha=1}
+ const progressInView=builtIn?(u-.16)/.84:u;
+ const [vx,vy,vw,vh]=view;
  const cursors=[];
  tracks[k].forEach((track,i)=>{
-  const z=(u-i*.008)/.83*track.length;
+  const z=(progressInView-i*.008)/.83*track.length;
+  g.save();g.beginPath();
   for(let n=0;n<track.length;n++){
    const r=track[n],v=ease((z-n-.55)/.44);if(!v)break;
-   if(v<1){g.save();g.beginPath();g.rect(r.x,r.y,r.w*v+.5,r.h+.4);g.clip()}
-   const x=Math.floor(r.x),y=Math.floor(r.y),w=Math.ceil(r.x+r.w)-x,h=Math.ceil(r.y+r.h)-y;
-   g.drawImage(imgs[k],x,y,w,h,x,y,w,h);if(v<1)g.restore();
+   g.rect(Math.floor(r.x),Math.floor(r.y),Math.ceil(r.x+r.w*v)-Math.floor(r.x),Math.ceil(r.y+r.h)-Math.floor(r.y));
   }
-  const m=Math.min(track.length-1,Math.max(0,Math.floor(z))),b=track[m],a=m>0?track[m-1]:{tx:W*.5,ty:H*.5};
-  const f=z-m,progress=ease(f/.55),opacity=ease(z*2)*(1-ease((z-track.length+.17)/.68));
+  g.clip();artwork(k);g.restore();
+  const m=Math.min(track.length-1,Math.max(0,Math.floor(z))),b=track[m];
+  const a=m>0?track[m-1]:lead&&!i?{tx:lead.to[0],ty:lead.to[1]}:{tx:vx+vw*.5,ty:vy+vh*.5};
+  const f=z-m,progress=ease(f/.55),opacity=(lead&&!i?1:ease(z*2))*(1-ease((z-track.length+.17)/.68));
   if(opacity) cursors.push([a.tx+(b.tx-a.tx)*progress,a.ty+(b.ty-a.ty)*progress,i,Math.sin(Math.PI*clamp((f-.47)/.49)),opacity]);
  });
- if(u>.94)g.drawImage(imgs[k],0,0,W,H);
- for(const q of cursors)pointer(...q);
- const text='This is a video effect',size=Math.min(W/16,Math.max(13,Math.max(W,H)/54)),pad=size*.6;
+ if(progressInView>.94)artwork(k);
+ for(const q of cursors)if(!lead||q[2])pointer(...q);
+ g.restore();
+ if(lead&&progressInView<0)pointer(...lead.at,0,lead.press,lead.opacity);
+ else if(lead&&cursors[0]?.[2]===0)pointer(...cursors[0]);
+ const text='This is a video effect',size=Math.min(vw/14,vh/4,Math.max(13,Math.max(W,H)/78)),pad=size*.6;
  g.font=`600 ${size}px Arial,sans-serif`;g.textBaseline='middle';g.textAlign='left';const bw=g.measureText(text).width+pad*2,bh=size*1.85;
- const x=cfg.position.endsWith('right')?W-bw-pad:pad,y=cfg.position.startsWith('bottom')?H-bh-pad:pad;
+ const x=vx+(cfg.position.endsWith('right')?vw-bw-pad:pad),y=vy+(cfg.position.startsWith('bottom')?vh-bh-pad:pad);
  g.fillStyle='#101215d9';g.beginPath();g.roundRect(x,y,bw,bh,size*.3);g.fill();g.fillStyle='#fff';g.fillText(text,x+pad,y+bh/2);
 }
 function pause(){playing=false;cancelAnimationFrame(request);$('#toggle').textContent='▶'}
@@ -74,8 +152,14 @@ function play(){if(playing)return;if(clock>=seconds)clock=0;playing=true;start=p
 function raw(src){const i=new Image();i.src=src;return i.decode().then(()=>i,()=>{throw Error(ui.decode)})}
 async function init(){
  if(!cfg)throw Error('Generate the preview with scripts/preview.py');imgs=await Promise.all(cfg.frames.map(raw));seconds=cfg.seconds;
- const ar=imgs[0].width/imgs[0].height;if(imgs.some(im=>Math.abs(im.width/im.height/ar-1)>.01))throw Error(ui.ratio);
- const scale=Math.min(1,1920/Math.max(imgs[0].width,imgs[0].height));W=c.width=Math.max(2,Math.round(imgs[0].width*scale/2)*2);H=c.height=Math.max(2,Math.round(imgs[0].height*scale/2)*2);
+ if(cfg.frame)background=await raw(cfg.frame);
+ const mismatch=(im,size)=>im.width!==size[0]||im.height!==size[1];
+ if(imgs.some((im,i)=>mismatch(im,cfg.sizes[i]))||(background&&mismatch(background,cfg.frameSize)))throw Error(ui.ratio);
+ if(background)checkChrome(background,cfg.slot);
+ if(cfg.inputUI!=='partial')imgs.forEach((im,i)=>{
+  try{checkChrome(im,cfg.viewport)}catch(e){throw Error(`#${i+1}: ${e.message}`)}
+ });
+ layout();
  $('#time').max=seconds;arrange(cfg.seed,cfg.style);draw(0);window.drawAt=t=>{pause();draw(t)};window.playFX=play;window.pauseFX=pause;
  window.remix=(s,kind='random')=>{pause();arrange(s,kind);draw(0);play()};
  $('#time').oninput=e=>window.drawAt(+e.target.value);$('#toggle').onclick=c.onclick=()=>playing?pause():play();

@@ -5,17 +5,79 @@ import json
 from pathlib import Path
 import re
 import secrets
+import struct
 
 
-def image_uri(path):
+def jpeg_size(data):
+    # Skip metadata/quantization segments up to the first frame header.
+    offset = 2
+    while offset < len(data) and data[offset] == 0xff:
+        while offset < len(data) and data[offset] == 0xff:
+            offset += 1
+        if offset + 3 > len(data):
+            break
+        marker = data[offset]
+        size = int.from_bytes(data[offset+1:offset+3], 'big')
+        if marker in (0xda, 0xd9) or size < 2 or offset + 1 + size > len(data):
+            break
+        if marker in (0xc0, 0xc1, 0xc2, 0xc3, 0xc5, 0xc6, 0xc7,
+                      0xc9, 0xca, 0xcb, 0xcd, 0xce, 0xcf) and size >= 8:
+            h, w = struct.unpack_from('>HH', data, offset + 4)
+            return w, h
+        offset += size + 1
+    raise ValueError('Invalid JPEG frame header.')
+
+
+def image(path):
     data = path.read_bytes()
-    if data.startswith(b'\x89PNG\r\n\x1a\n'):
+    if data.startswith(b'\x89PNG\r\n\x1a\n') and len(data) >= 33 and data[12:16] == b'IHDR':
         mime = 'image/png'
+        size = struct.unpack_from('>II', data, 16)
     elif data.startswith(b'\xff\xd8\xff'):
         mime = 'image/jpeg'
+        size = jpeg_size(data)
     else:
         raise ValueError(f'Expected a PNG or JPEG file: {path}')
-    return f'data:{mime};base64,' + base64.b64encode(data).decode('ascii')
+    if not all(size):
+        raise ValueError(f'Invalid image size: {path}')
+    return f'data:{mime};base64,' + base64.b64encode(data).decode('ascii'), size
+
+
+def rectangle(text):
+    if not re.fullmatch(r'\d+,\d+,[1-9]\d*,[1-9]\d*', text):
+        raise argparse.ArgumentTypeError('Expected x,y,width,height in source pixels.')
+    return [int(value) for value in text.split(',')]
+
+
+def check_bounds(rect, size, option):
+    x, y, w, h = rect
+    if x + w > size[0] or y + h > size[1] or (w, h) == size:
+        raise ValueError(f'{option} must be inside {size[0]}x{size[1]} and exclude the UI.')
+
+
+def preflight(args):
+    if (args.ui in ('full', 'partial')) != bool(args.viewport):
+        raise ValueError('Use --viewport for full or partial UI only; exclude all controls.')
+    if bool(args.frame) != bool(args.slot):
+        raise ValueError('Provide both --frame and --slot for a reference workspace.')
+    if args.ui == 'full' and (args.frame or args.workspace):
+        raise ValueError('Full screenshots already have a workspace; do not add another.')
+    sources, sizes = zip(*(image(path) for path in args.images))
+    w, h = sizes[0]
+    if args.viewport:
+        if len(set(sizes)) != 1:
+            raise ValueError('Align screenshots to the same size and viewport before previewing.')
+        check_bounds(args.viewport, sizes[0], '--viewport')
+    elif any(abs(a * h / (b * w) - 1) > .01 for a, b in sizes):
+        raise ValueError('Align the aspect ratios of all stages before previewing.')
+    frame, frame_size = None, None
+    workspace = 'source' if args.ui == 'full' else args.workspace or 'studio'
+    if args.frame:
+        frame, frame_size = image(args.frame)
+        check_bounds(args.slot, frame_size, '--slot')
+        workspace = 'reference'
+    return dict(frames=sources, sizes=sizes, inputUI=args.ui, viewport=args.viewport,
+                workspace=workspace, frame=frame, frameSize=frame_size, slot=args.slot)
 
 
 ASSETS = Path(__file__).resolve().parents[1] / 'assets'
@@ -51,6 +113,13 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('images', type=Path, nargs='+', help='ordered PNG or JPEG stages')
     parser.add_argument('--out', type=Path, required=True)
+    parser.add_argument('--ui', required=True, choices=['none', 'partial', 'full'],
+                        help='Inspect every image first: artwork only, cropped UI, or full UI')
+    parser.add_argument('--viewport', type=rectangle, help='clean artwork x,y,width,height in each screenshot')
+    workspace = parser.add_mutually_exclusive_group()
+    workspace.add_argument('--workspace', choices=['studio', 'blender'], help='draw a workspace (default: neutral studio)')
+    workspace.add_argument('--frame', type=Path, help='full workspace screenshot to host the artwork')
+    parser.add_argument('--slot', type=rectangle, help='destination x,y,width,height in --frame')
     parser.add_argument('--seed', type=int, help='replayable unsigned 32-bit seed')
     parser.add_argument('--style', choices=['random','sweep','radial','scatter'], default='random')
     parser.add_argument('--position', choices=['top-left','top-right','bottom-left','bottom-right'], default='top-left')
@@ -69,14 +138,16 @@ def main():
     try:
         lang, ui = player_ui(args.lang, args.labels)
         data = dict(lang=lang, ui=ui, seed=seed, style=args.style, position=args.position, seconds=duration,
-                    frames=[image_uri(i) for i in args.images])
+                    **preflight(args))
         template = (ASSETS / 'player.html').read_text(encoding='utf8')
+        template = template.replace('/*SWARM_WORKSPACE*/', (ASSETS / 'workspace.js').read_text(encoding='utf8'))
         config = json.dumps(data, separators=(',', ':')).replace('<', r'\u003c')
         with args.out.open('x', encoding='utf8') as out:
             out.write(template.replace('/*SWARM_CONFIG*/null', config))
     except (OSError, ValueError) as e:
         parser.error(str(e))
-    print(f'{args.out} | lang={lang} | seed={seed} | style={args.style} | seconds={duration:g}')
+    print(f'{args.out} | input UI={args.ui} (declared) | workspace={data["workspace"]} | '
+          f'lang={lang} | seed={seed} | style={args.style} | seconds={duration:g}')
 
 
 if __name__ == '__main__':

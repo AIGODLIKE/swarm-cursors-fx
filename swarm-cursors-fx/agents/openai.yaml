@@ -2,4 +2,4 @@ interface:
   display_name: "swarm-cursors-fx"
   short_description: "Animate a team of cursors building your artwork"
   brand_color: "#FF8B49"
-  default_prompt: "Use $swarm-cursors-fx to choreograph a multi-cursor build of my artwork. Match the UI to my request language unless I specify another one. Preserve the final frame, keep This is a video effect visible, and show me a randomized preview with its seed."
+  default_prompt: "Use $swarm-cursors-fx to inspect each input for an existing workspace, reuse or complete it, and animate the build inside the viewport. Match the UI to my request language unless specified. Keep This is a video effect visible and show a randomized preview with its seed."

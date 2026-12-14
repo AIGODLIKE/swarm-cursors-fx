@@ -1,25 +1,40 @@
 {
   "en": {
+    "noChrome":"No clear controls outside the viewport. Check the screenshot and bounds, or use --ui none for artwork.",
+    "duplicate":"Possible existing interface. Check for a full or partial screenshot before adding a workspace.",
+    "file":"File", "edit":"Edit", "render":"Render", "window":"Window", "help":"Help", "view":"View", "layer":"Layer", "layers":"Layers", "layout":"Layout", "model":"Modeling", "sculpt":"Sculpting", "shading":"Shading", "paint":"Paint", "scene":"Scene", "canvasName":"Canvas", "objectMode":"Object Mode", "select":"Select", "add":"Add", "object":"Object", "collection":"Scene Collection", "camera":"Camera", "light":"Light", "search":"Search", "properties":"Properties", "transform":"Transform", "location":"Location", "rotation":"Rotation", "scale":"Scale", "visibility":"Visibility", "display":"Viewport Display", "custom":"Custom Properties", "end":"End",
     "title": "Local preview", "canvas": "Multi-cursor animation", "play": "Play or pause", "progress": "Timeline",
     "random": "Randomize", "count": "{n} cursors", "sweep": "Sweep", "radial": "Radial", "scatter": "Scatter",
     "ratio": "Match the aspect ratios of all images before previewing.", "decode": "Unable to open an image. Check the input files."
   },
   "zh-Hans": {
+    "noChrome":"视口外未发现明显控件。请复核截图和视口范围，纯作品请用 --ui none。",
+    "duplicate":"疑似已有软件界面。请先检查是否为完整或局部截图，以免重复添加界面。",
+    "file":"文件", "edit":"编辑", "render":"渲染", "window":"窗口", "help":"帮助", "view":"视图", "layer":"图层", "layers":"图层", "layout":"布局", "model":"建模", "sculpt":"雕刻", "shading":"着色", "paint":"绘画", "scene":"场景", "canvasName":"画布", "objectMode":"物体模式", "select":"选择", "add":"添加", "object":"物体", "collection":"场景集合", "camera":"摄像机", "light":"灯光", "search":"搜索", "properties":"属性", "transform":"变换", "location":"位置", "rotation":"旋转", "scale":"缩放", "visibility":"可见性", "display":"视口显示", "custom":"自定义属性", "end":"结束帧",
     "title": "本地预览", "canvas": "多光标重构特效", "play": "播放或暂停", "progress": "进度",
     "random": "随机一版", "count": "{n} 枚", "sweep": "接力扫过", "radial": "中心扩散", "scatter": "分区协作",
     "ratio": "阶段图的画幅比例不一致，请先对齐。", "decode": "无法打开图片，请检查输入文件。"
   },
   "zh-Hant": {
+    "noChrome":"視埠外未發現明顯控制項。請檢查截圖和視埠範圍，純作品請用 --ui none。",
+    "duplicate":"可能已有軟體介面。請檢查是否為完整或局部截圖，以免重複加入介面。",
+    "file":"檔案", "edit":"編輯", "render":"算繪", "window":"視窗", "help":"說明", "view":"檢視", "layer":"圖層", "layers":"圖層", "layout":"配置", "model":"建模", "sculpt":"雕塑", "shading":"著色", "paint":"繪圖", "scene":"場景", "canvasName":"畫布", "objectMode":"物體模式", "select":"選取", "add":"新增", "object":"物體", "collection":"場景集合", "camera":"攝影機", "light":"燈光", "search":"搜尋", "properties":"屬性", "transform":"變換", "location":"位置", "rotation":"旋轉", "scale":"縮放", "visibility":"可見性", "display":"視埠顯示", "custom":"自訂屬性", "end":"結束幀",
     "title": "本機預覽", "canvas": "多游標重建特效", "play": "播放或暫停", "progress": "進度",
     "random": "隨機產生", "count": "{n} 個游標", "sweep": "接力掃過", "radial": "中心擴散", "scatter": "分區協作",
     "ratio": "請先統一所有圖片的長寬比。", "decode": "無法開啟圖片，請檢查輸入檔案。"
   },
   "ja": {
+    "noChrome":"ビューポートの外に操作部が見つかりません。画像と範囲を確認し、作品のみなら --ui none を指定してください。",
+    "duplicate":"既存の操作画面が含まれているようです。画面全体か一部のスクリーンショットかを確認してください。",
+    "file":"ファイル", "edit":"編集", "render":"レンダー", "window":"ウィンドウ", "help":"ヘルプ", "view":"ビュー", "layer":"レイヤー", "layers":"レイヤー", "layout":"レイアウト", "model":"モデリング", "sculpt":"スカルプト", "shading":"シェーディング", "paint":"ペイント", "scene":"シーン", "canvasName":"キャンバス", "objectMode":"オブジェクトモード", "select":"選択", "add":"追加", "object":"オブジェクト", "collection":"シーンコレクション", "camera":"カメラ", "light":"ライト", "search":"検索", "properties":"プロパティ", "transform":"トランスフォーム", "location":"位置", "rotation":"回転", "scale":"スケール", "visibility":"可視性", "display":"ビューポート表示", "custom":"カスタムプロパティ", "end":"終了",
     "title": "ローカルプレビュー", "canvas": "マルチカーソルアニメーション", "play": "再生・一時停止", "progress": "再生位置",
     "random": "ランダム生成", "count": "カーソル {n} 個", "sweep": "リレー", "radial": "放射状", "scatter": "分担",
     "ratio": "すべての画像の縦横比をそろえてください。", "decode": "画像を開けません。入力ファイルを確認してください。"
   },
   "ko": {
+    "noChrome":"뷰포트 밖에 뚜렷한 도구가 없습니다. 이미지와 영역을 확인하세요. 작품만 있다면 --ui none을 사용하세요.",
+    "duplicate":"기존 인터페이스가 있는 것 같습니다. 전체 또는 부분 화면 캡처인지 확인하세요.",
+    "file":"파일", "edit":"편집", "render":"렌더", "window":"창", "help":"도움말", "view":"보기", "layer":"레이어", "layers":"레이어", "layout":"레이아웃", "model":"모델링", "sculpt":"조각", "shading":"셰이딩", "paint":"페인트", "scene":"장면", "canvasName":"캔버스", "objectMode":"오브젝트 모드", "select":"선택", "add":"추가", "object":"오브젝트", "collection":"장면 컬렉션", "camera":"카메라", "light":"조명", "search":"검색", "properties":"속성", "transform":"변환", "location":"위치", "rotation":"회전", "scale":"크기", "visibility":"가시성", "display":"뷰포트 표시", "custom":"사용자 정의 속성", "end":"끝",
     "title": "로컬 미리 보기", "canvas": "다중 커서 애니메이션", "play": "재생 또는 일시 정지", "progress": "재생 위치",
     "random": "무작위 생성", "count": "커서 {n}개", "sweep": "이어 가기", "radial": "중앙 확산", "scatter": "구역 분담",
     "ratio": "모든 이미지의 가로세로 비율을 맞춰 주세요.", "decode": "이미지를 열 수 없습니다. 입력 파일을 확인해 주세요."
