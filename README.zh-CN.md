@@ -6,9 +6,9 @@
 
 [Blender 完整演示 · 36 秒 · MP4](https://github.com/AIGODLIKE/swarm-cursors-fx/raw/refs/heads/main/media/blender-demo.mp4)
 
-把一张成图交给 Agent，让一群彩色光标分区协作，逐步揭示画面。也可以按顺序提供多张阶段图，让光标跟着作品的变化移动。
+把工程、模型或图片交给 Agent，让一群彩色光标在软件界面里协作完成你的作品。你可以指定画面中出现的软件，也可以让 Agent 根据素材推荐。
 
-Blender 只是一个例子。Maya、Cinema 4D、Houdini、ZBrush、Substance 3D Painter、Photoshop、Krita、After Effects、Nuke 等软件导出的 PNG 或 JPEG 也能用。内置预览工具处理的是图片，不直接解析原生工程。
+Blender 只是一个例子。你也可以使用来自 Maya、Cinema 4D、Houdini、ZBrush、Photoshop、Krita、Nuke 等创作软件的素材。
 
 上方样片根据已完成的 3D 场景单独编排了光标轨迹，不是实操录像，也不还原真实制作历史。预览和导出的视频会全程显示英文标注 `This is a video effect`。
 
@@ -20,15 +20,92 @@ Blender 只是一个例子。Maya、Cinema 4D、Houdini、ZBrush、Substance 3D 
 请从 https://github.com/AIGODLIKE/swarm-cursors-fx/tree/main/swarm-cursors-fx 安装此 Skill，并验证安装结果。
 ```
 
-## 一句话使用
+## 使用你的作品
 
-安装后，附上一张成图或按顺序排列的阶段图，再发送：
+附上作品，发送这句话即可：
 
 ```text
-用 $swarm-cursors-fx 把这些图做成一段 15 秒的多光标协作重构特效，先给我三种随机预览和各自的种子，选好后再导出 MP4。
+用 $swarm-cursors-fx 给这个作品做一个构建特效。
 ```
 
-只有单图时推荐分区揭示；有阶段图时演示前后变化；若要光标准确拖动某个模型部件，需提供可读取的工程、对象投影或遮罩。视频导出依赖本地浏览器与编码器，内置轻量脚本只生成 HTML。
+### 工程文件 + 指定软件
+
+附上工程，告诉 Agent 你想在画面里看到哪个软件。例如，附上 `.blend` 文件后发送：
+
+```text
+用 $swarm-cursors-fx 在 Blender 中演示这个场景的构建过程。
+```
+
+本地有兼容的软件或读取工具时，Agent 会根据工程里的实际对象、图层和材质安排步骤。若无法打开工程，Agent 会说明原因，请你提供可用的导出文件或图片。
+
+<details>
+<summary>只有工程文件</summary>
+
+```text
+用 $swarm-cursors-fx 为这个工程选择合适的软件界面，演示构建过程。
+```
+
+</details>
+
+<details>
+<summary>工程文件 + 最终渲染图</summary>
+
+```text
+用 $swarm-cursors-fx 按工程结构安排构建步骤，最后一帧对齐这张渲染图。
+```
+
+</details>
+
+<details>
+<summary>模型文件（FBX、OBJ、GLB、USD）</summary>
+
+```text
+用 $swarm-cursors-fx 在 Maya 中组装这个模型，先搭主体，再补细节。
+```
+
+</details>
+
+<details>
+<summary>一张成图</summary>
+
+```text
+用 $swarm-cursors-fx 在 Photoshop 中画出这张图，从铺色到添加高光。
+```
+
+</details>
+
+<details>
+<summary>软件界面截图</summary>
+
+```text
+用 $swarm-cursors-fx 保留截图中的软件界面，只在视口内演示构建过程。
+```
+
+</details>
+
+<details>
+<summary>多张阶段图</summary>
+
+```text
+用 $swarm-cursors-fx 按顺序演示这些阶段，让光标跟着变化的区域移动。
+```
+
+</details>
+
+<details>
+<summary>随机发挥</summary>
+
+```text
+用 $swarm-cursors-fx 随机设计三种光标分工，保持结尾一致，附上各自的种子。
+```
+
+</details>
+
+### 自定义效果
+
+可以补充时长、软件、界面语言、光标数量、风格或输出格式。例如：「用四枚光标，导出 20 秒的 MP4。」
+
+内置脚本只接收 PNG 或 JPEG 图片，生成 HTML 预览，不直接打开工程或模型。导出 MP4 需要浏览器和视频编码器。
 
 ## 不用 Agent，直接试试
 
@@ -37,7 +114,7 @@ Blender 只是一个例子。Maya、Cinema 4D、Houdini、ZBrush、Substance 3D 
 新绘制的软件界面和播放器默认跟随你提问的语言，也可以单独指定界面语言。独立使用脚本时，省略 `--lang` 会跟随浏览器语言。原图中已有的文字保持不变。
 
 ```sh
-python3 swarm-cursors-fx/scripts/preview.py final.jpg --ui none --workspace blender --lang zh-CN --style random --seed 42 --out preview.html
+python3 swarm-cursors-fx/scripts/preview.py final.jpg --ui none --workspace blender --lang zh-CN --style sweep --seed 42 --out preview.html
 ```
 
 Agent 会先逐张查看输入，保留完整工作区，只在视口内逐步揭示作品。手动运行时，`--ui` 指的是**输入图里有没有界面**。浏览器会辅助检查控件特征，但不能替你识别软件和测量视口。

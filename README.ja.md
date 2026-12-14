@@ -6,9 +6,9 @@
 
 [Blender デモ全編 · 36 秒 · MP4](https://github.com/AIGODLIKE/swarm-cursors-fx/raw/refs/heads/main/media/blender-demo.mp4)
 
-複数のカラフルなカーソルが手分けして作品を組み立てていく様子を、アニメーションで表現するエージェント用のスキルです。完成画像が 1 枚あれば、領域ごとに絵を浮かび上がらせます。制作途中の画像が複数あれば、工程に沿って変化を見せられます。
+プロジェクト、モデル、画像をもとに、色とりどりのカーソルが手分けして作品を仕上げるアニメーションを作ります。画面に映すアプリを指定することも、素材に合うものをエージェントに選んでもらうこともできます。
 
-Blender は一例です。Maya、Cinema 4D、Houdini、ZBrush、Substance 3D Painter、Photoshop、Krita、After Effects、Nuke などから書き出した PNG や JPEG も使えます。付属のプレビューツールは画像を読み込むもので、各ソフトのプロジェクトファイルを直接開くものではありません。
+Blender は一例です。Maya、Cinema 4D、Houdini、ZBrush、Photoshop、Krita、Nuke などで作成した素材も使えます。
 
 上のデモは完成済みのシーンをもとに、カーソルの動きを個別に演出したものです。実際の操作を録画したものでも、制作履歴を復元したものでもありません。プレビューと書き出した動画には、常に `This is a video effect` と表示されます。
 
@@ -20,15 +20,98 @@ GitHub からスキルをインストールできるエージェントに、次�
 https://github.com/AIGODLIKE/swarm-cursors-fx/tree/main/swarm-cursors-fx からこのスキルをインストールし、正しく使える状態か確認してください。
 ```
 
-## ひとことで使う
+## 自分の作品で試す
 
-完成画像を 1 枚、または制作途中の画像を工程順に添付して、次のように依頼します。
+作品を添付して、次のように依頼します。
 
 ```text
-$swarm-cursors-fx を使って、複数のカーソルが協力してこの作品を組み立てる 15 秒のアニメーションを作ってください。まずランダムに生成した異なる 3 案のプレビューと各シード値を見せ、私が選んだ案を MP4 に書き出してください。
+$swarm-cursors-fx で、この作品ができていく様子を演出して。
 ```
 
-モデルの特定のパーツを正確にドラッグして見せるには、読み込み可能なプロジェクト、画面上のパーツの座標、またはマスクが必要です。付属スクリプトが生成するのは HTML のみです。MP4 への書き出しには、エージェントの実行環境にブラウザと動画エンコーダーが必要です。
+### プロジェクトファイルとアプリの指定
+
+プロジェクトを添付し、画面に映したいアプリを指定します。例えば `.blend` ファイルなら、次のように依頼できます。
+
+```text
+$swarm-cursors-fx で、このシーンを Blender で組み立てる様子を見せて。
+```
+
+手元に対応するアプリや読み込みツールがあれば、エージェントは実際のオブジェクト、レイヤー、マテリアルをもとに手順を組み立てます。開けない場合は理由を伝え、別形式のファイルや画像の提供をお願いします。
+
+<details>
+<summary>プロジェクトファイルのみ</summary>
+
+```text
+$swarm-cursors-fx で、作品に合う作業画面を選んで制作過程を見せて。
+```
+
+</details>
+
+<details>
+<summary>プロジェクトファイルと完成レンダー</summary>
+
+```text
+$swarm-cursors-fx で、プロジェクトの構成に沿って組み立てて、
+最後のカットをこのレンダーに合わせて。
+```
+
+</details>
+
+<details>
+<summary>3D モデル（FBX、OBJ、GLB、USD）</summary>
+
+```text
+$swarm-cursors-fx で、Maya の画面でこのモデルを組み立てて。
+大まかな形から始めて、最後に細部を仕上げて。
+```
+
+</details>
+
+<details>
+<summary>完成画像 1 枚</summary>
+
+```text
+$swarm-cursors-fx で、Photoshop でこの絵を描く様子を見せて。
+下塗りから始めて、最後にハイライトを入れて。
+```
+
+</details>
+
+<details>
+<summary>アプリのスクリーンショット</summary>
+
+```text
+$swarm-cursors-fx で、この画面を保ったまま、
+ビューポート内だけで制作過程を見せて。
+```
+
+</details>
+
+<details>
+<summary>制作途中の画像が複数ある場合</summary>
+
+```text
+$swarm-cursors-fx で、画像の順に制作過程を見せて。
+変化する場所に合わせてカーソルを動かして。
+```
+
+</details>
+
+<details>
+<summary>ランダムなバリエーション</summary>
+
+```text
+$swarm-cursors-fx で、同じ結末になる演出をランダムに 3 案作って。
+各案のシード値も教えて。
+```
+
+</details>
+
+### 演出を調整する
+
+長さ、アプリ、表示言語、カーソルの数、スタイル、出力形式は任意で指定できます。例：「カーソルを 4 つ使って、20 秒の MP4 に書き出して。」
+
+付属スクリプトは PNG または JPEG から HTML プレビューを作成します。プロジェクトやモデルは直接開けません。MP4 への書き出しにはブラウザと動画エンコーダーが必要です。
 
 ## エージェントを使わずに試す
 
@@ -37,7 +120,7 @@ Python 3 と新しいブラウザを用意します。リポジトリのルー�
 新しく描画するメニューとプレーヤーの表示言語は、指定がなければ依頼文の言語に合わせます。スクリプト単体では `--lang` を省略するとブラウザの言語を使います。元画像の文字は変更しません。
 
 ```sh
-python3 swarm-cursors-fx/scripts/preview.py final.jpg --ui none --workspace blender --lang ja --style random --seed 42 --out preview.html
+python3 swarm-cursors-fx/scripts/preview.py final.jpg --ui none --workspace blender --lang ja --style sweep --seed 42 --out preview.html
 ```
 
 エージェントは各画像を確認し、作業画面を残したままビューポート内だけに作品を表示していきます。`--ui` は**入力画像の状態**を指定します。ブラウザは操作部の特徴を確認しますが、アプリの特定や範囲の測定はできません。

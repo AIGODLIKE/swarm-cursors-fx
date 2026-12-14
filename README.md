@@ -6,9 +6,9 @@
 
 [Full Blender demo · 36 seconds · MP4](https://github.com/AIGODLIKE/swarm-cursors-fx/raw/refs/heads/main/media/blender-demo.mp4)
 
-Turn a finished piece into a short animation where a team of colorful cursors appears to build it together. Give the agent one image to reveal region by region, or a sequence of images to show how the work progressed.
+Turn a project, model, or image into a short animation of colorful cursors building your work together. Choose the app you want on screen, or let the agent suggest one.
 
-Blender is one example. You can also use PNG or JPEG images from Maya, Cinema 4D, Houdini, ZBrush, Substance 3D Painter, Photoshop, Krita, After Effects, Nuke, or another creative app. The included preview tool works with images, not native project files.
+Blender is one example. You can also work with material from Maya, Cinema 4D, Houdini, ZBrush, Photoshop, Krita, Nuke, and other creative apps.
 
 The agent checks each image before placing cursors. It reuses a complete workspace, crops partial screenshots to the artwork, or places a standalone render inside a workspace. Only the viewport is revealed in stages. The demo uses custom cursor paths. It’s a video effect, not a recording of live editing or a reconstruction of the artist’s actual steps. Previews and exported videos display `This is a video effect` throughout.
 
@@ -20,15 +20,99 @@ Send this to an agent that can install skills from GitHub. No manual download or
 Install the skill from https://github.com/AIGODLIKE/swarm-cursors-fx/tree/main/swarm-cursors-fx and verify the installation.
 ```
 
-## Use it with one prompt
+## Use your own work
 
-Attach a finished image or a sequence of stage images in order, then send:
+Attach your files and send:
 
 ```text
-Use $swarm-cursors-fx to make a 15-second animation of multiple cursors building this artwork together. Show me three different randomized previews with their seeds, then export my pick as an MP4.
+Use $swarm-cursors-fx to animate cursors building this piece.
 ```
 
-To make a cursor drag a specific model part, provide a readable project, screen-space object coordinates, or a mask. The bundled script generates HTML only. MP4 export requires a browser and a video encoder in the agent’s environment.
+### Project file + chosen app
+
+Attach the project and name the app you want to see on screen. For example, attach a `.blend` file and send:
+
+```text
+Use $swarm-cursors-fx to animate this build in Blender.
+```
+
+With a compatible local app or reader, the agent can use actual objects, layers, and materials to plan the sequence. If it cannot open the project, it will tell you and ask for an export or images.
+
+<details>
+<summary>Project file only</summary>
+
+```text
+Use $swarm-cursors-fx to choose a workspace for this project
+and animate the build.
+```
+
+</details>
+
+<details>
+<summary>Project file + final render</summary>
+
+```text
+Use $swarm-cursors-fx to plan the build from this project
+and match the final shot to this render.
+```
+
+</details>
+
+<details>
+<summary>3D model (FBX, OBJ, GLB, USD)</summary>
+
+```text
+Use $swarm-cursors-fx to assemble this model in Maya,
+starting with the main shapes and adding the details last.
+```
+
+</details>
+
+<details>
+<summary>One finished image</summary>
+
+```text
+Use $swarm-cursors-fx to paint this image in Photoshop,
+from broad strokes to highlights.
+```
+
+</details>
+
+<details>
+<summary>App screenshot</summary>
+
+```text
+Use $swarm-cursors-fx to keep this interface intact
+and animate the build inside the viewport.
+```
+
+</details>
+
+<details>
+<summary>Images from different stages</summary>
+
+```text
+Use $swarm-cursors-fx to animate these stages in order.
+Have the cursors work where each change happens.
+```
+
+</details>
+
+<details>
+<summary>Random variations</summary>
+
+```text
+Use $swarm-cursors-fx to try three different cursor routines.
+Keep the same ending and share each seed.
+```
+
+</details>
+
+### Customize the effect
+
+Optionally specify duration, app, interface language, cursor count, style, or output format. For example: “Use four cursors and export a 20-second MP4.”
+
+The bundled script takes PNG or JPEG images and produces HTML. It does not open projects or models. MP4 export requires a browser and video encoder.
 
 ## Try it without an agent
 
@@ -37,7 +121,7 @@ You need Python 3 and a modern browser. From the repository root, replace `final
 New menus and player controls follow the language of your request unless you specify a different UI language. The standalone player uses the browser language if you omit `--lang`. Text already in an image stays unchanged.
 
 ```sh
-python3 swarm-cursors-fx/scripts/preview.py final.jpg --ui none --workspace blender --lang en --style random --seed 42 --out preview.html
+python3 swarm-cursors-fx/scripts/preview.py final.jpg --ui none --workspace blender --lang en --style sweep --seed 42 --out preview.html
 ```
 
 `--ui` describes the **input**. Inspect each image first. The browser checks for signs of controls and may flag a mismatch; it cannot identify the app or measure the viewport for you.

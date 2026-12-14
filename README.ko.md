@@ -6,9 +6,9 @@
 
 [Blender 전체 데모 · 36초 · MP4](https://github.com/AIGODLIKE/swarm-cursors-fx/raw/refs/heads/main/media/blender-demo.mp4)
 
-여러 색의 커서가 역할을 나눠 작품을 조립하는 듯한 애니메이션을 만드는 에이전트 스킬입니다. 완성 이미지 한 장으로는 영역별로 그림이 드러나는 효과를 만들 수 있고, 작업 단계별 이미지가 있으면 작품이 완성되는 과정을 순서대로 보여 줄 수 있습니다.
+프로젝트, 모델 또는 이미지를 바탕으로 여러 색의 커서가 함께 작품을 완성하는 애니메이션을 만듭니다. 화면에 표시할 앱을 직접 지정하거나 에이전트에게 추천을 받을 수 있습니다.
 
-Blender는 한 가지 예시입니다. Maya, Cinema 4D, Houdini, ZBrush, Substance 3D Painter, Photoshop, Krita, After Effects, Nuke 등에서 내보낸 PNG 또는 JPEG 이미지도 사용할 수 있습니다. 기본 미리 보기 도구는 각 프로그램의 프로젝트 파일을 직접 여는 대신 이미지를 사용합니다.
+Blender는 한 가지 예시입니다. Maya, Cinema 4D, Houdini, ZBrush, Photoshop, Krita, Nuke 등에서 만든 자료도 사용할 수 있습니다.
 
 위 데모는 완성된 장면에 맞춰 커서의 움직임을 따로 연출한 영상입니다. 실제 작업을 녹화하거나 원래 작업 이력을 복원한 것은 아닙니다. 미리 보기와 내보낸 영상에는 `This is a video effect` 문구가 계속 표시됩니다.
 
@@ -20,15 +20,99 @@ GitHub에서 스킬을 설치할 수 있는 에이전트에게 다음 문장을 
 다음 GitHub 경로에서 스킬을 설치하고 정상적으로 설치됐는지 확인해 주세요: https://github.com/AIGODLIKE/swarm-cursors-fx/tree/main/swarm-cursors-fx
 ```
 
-## 한 문장으로 사용하기
+## 내 작품으로 시작하기
 
-완성 이미지 한 장이나 작업 순서대로 정리한 단계별 이미지를 첨부한 뒤 다음과 같이 요청하세요.
+작품을 첨부하고 다음과 같이 요청하세요.
 
 ```text
-$swarm-cursors-fx 스킬로 여러 커서가 함께 이 작품을 조립하는 15초 애니메이션을 만들어 주세요. 먼저 서로 다른 연출 세 가지를 무작위로 생성해 미리 보기와 각 시드 값을 보여 주고, 제가 고른 버전을 MP4로 내보내 주세요.
+$swarm-cursors-fx로 이 작품이 완성되는 과정을 연출해 주세요.
 ```
 
-커서가 모델의 특정 부품을 정확히 드래그하는 모습을 연출하려면 열 수 있는 프로젝트 파일, 부품의 화면 좌표 또는 마스크가 필요합니다. 기본 스크립트는 HTML만 생성합니다. MP4로 내보내려면 에이전트의 실행 환경에 브라우저와 비디오 인코더가 있어야 합니다.
+### 프로젝트 파일과 앱 지정
+
+프로젝트를 첨부하고 화면에 표시할 앱을 지정하세요. 예를 들어 `.blend` 파일을 첨부한 뒤 이렇게 요청할 수 있습니다.
+
+```text
+$swarm-cursors-fx로 Blender에서 이 장면이 만들어지는 과정을 보여 주세요.
+```
+
+로컬 환경에 호환되는 앱이나 읽기 도구가 있으면 에이전트가 실제 오브젝트, 레이어, 재질을 바탕으로 순서를 정합니다. 프로젝트를 열 수 없으면 이유를 설명하고 다른 형식으로 내보낸 파일이나 이미지를 요청합니다.
+
+<details>
+<summary>프로젝트 파일만 있는 경우</summary>
+
+```text
+$swarm-cursors-fx로 이 프로젝트에 맞는 작업 화면을 골라
+제작 과정을 보여 주세요.
+```
+
+</details>
+
+<details>
+<summary>프로젝트 파일과 최종 렌더링 이미지</summary>
+
+```text
+$swarm-cursors-fx로 프로젝트 구조에 맞춰 작업 순서를 정하고
+마지막 장면을 이 렌더링 이미지에 맞춰 주세요.
+```
+
+</details>
+
+<details>
+<summary>3D 모델 파일(FBX, OBJ, GLB, USD)</summary>
+
+```text
+$swarm-cursors-fx로 Maya에서 이 모델을 조립해 주세요.
+큰 형태부터 잡고 세부 요소를 추가해 주세요.
+```
+
+</details>
+
+<details>
+<summary>완성 이미지 한 장</summary>
+
+```text
+$swarm-cursors-fx로 Photoshop에서 이 그림을 그리는 과정을
+밑색부터 하이라이트까지 보여 주세요.
+```
+
+</details>
+
+<details>
+<summary>앱 화면 캡처</summary>
+
+```text
+$swarm-cursors-fx로 기존 인터페이스를 유지하고
+뷰포트 안에서만 제작 과정을 보여 주세요.
+```
+
+</details>
+
+<details>
+<summary>단계별 이미지 여러 장</summary>
+
+```text
+$swarm-cursors-fx로 이미지 순서대로 작업 단계를 보여 주세요.
+변화가 생기는 곳으로 커서를 움직여 주세요.
+```
+
+</details>
+
+<details>
+<summary>무작위 변형</summary>
+
+```text
+$swarm-cursors-fx로 결말은 같게 유지하고 세 가지 연출을
+무작위로 만들어 주세요. 각 시드 값도 알려 주세요.
+```
+
+</details>
+
+### 효과 맞춤 설정
+
+길이, 앱, 인터페이스 언어, 커서 수, 스타일, 출력 형식은 필요할 때만 지정하세요. 예: “커서 네 개를 사용해 20초짜리 MP4로 내보내 주세요.”
+
+기본 스크립트는 PNG 또는 JPEG 이미지로 HTML 미리 보기를 만듭니다. 프로젝트나 모델 파일을 직접 열지는 않습니다. MP4로 내보내려면 브라우저와 비디오 인코더가 필요합니다.
 
 ## 에이전트 없이 체험하기
 
@@ -37,7 +121,7 @@ Python 3와 최신 브라우저가 필요합니다. 저장소의 최상위 폴�
 새로 그리는 메뉴와 플레이어는 별도 지정이 없으면 요청에 사용한 언어로 표시됩니다. 스크립트를 단독으로 실행할 때 `--lang`을 생략하면 브라우저 언어를 따릅니다. 원본 이미지 속 글자는 바꾸지 않습니다.
 
 ```sh
-python3 swarm-cursors-fx/scripts/preview.py final.jpg --ui none --workspace blender --lang ko --style random --seed 42 --out preview.html
+python3 swarm-cursors-fx/scripts/preview.py final.jpg --ui none --workspace blender --lang ko --style sweep --seed 42 --out preview.html
 ```
 
 에이전트는 각 이미지를 확인하고 작업 화면을 유지한 채 뷰포트 안에서만 작품을 단계적으로 보여 줍니다. `--ui`는 **입력 이미지의 상태**를 지정합니다. 브라우저에서 도구 모음의 특징을 확인하지만 앱을 식별하거나 영역을 자동으로 측정하지는 않습니다.
