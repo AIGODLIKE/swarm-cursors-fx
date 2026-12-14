@@ -3,7 +3,6 @@ name: swarm-cursors-fx
 description: 为已有作品、DCC 场景、视口截图或阶段图制作彩色多光标协作重构的视频特效、随机变体和离线预览。适用于 Blender、Maya、Cinema 4D、Houdini、ZBrush、合成与绘图界面等。不是实际建模、执行软件操作或恢复真实操作历史的请求。
 metadata:
   display_name: swarm-cursors-fx
-  author: "@Yorha4D & DeepSeek (AI)"
   short_description: 把已有作品编排成一群光标分工协作的重构特效
   category: animation
 ---
