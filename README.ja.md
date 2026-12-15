@@ -56,6 +56,22 @@ Godot の UI を使ってください。この PC には Godot が入ってい�
 
 </details>
 
+<details open>
+<summary>ComfyUI</summary>
+
+```text
+この PC には ComfyUI が入っていないので、ウェブページを自作してください。
+ComfyUI と同じように、ノードを使ったワークフローにしてください。
+すべてのパーツについて、まずプロンプトから画像を生成し、その画像から 3D モデルを作ってください。
+各パーツの処理は並行して進めても構いません。最後にそれらを組み立ててください。
+```
+
+![ComfyUI を再現した画面で、カーソルが複数のノードを並行してつなぎ、各パーツの画像と 3D モデルを生成して Bluecat のシーンを組み立てる様子。](media/comfyui-demo.webp)
+
+[ComfyUI デモ全編 · Bluecat · 70 秒 · MP4](https://github.com/AIGODLIKE/swarm-cursors-fx/raw/refs/heads/main/media/comfyui-demo.mp4)
+
+</details>
+
 <details>
 <summary>映画のようなカメラワーク</summary>
 

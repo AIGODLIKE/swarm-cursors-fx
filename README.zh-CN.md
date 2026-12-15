@@ -55,6 +55,20 @@ UI 使用 Godot（本机没装 Godot，用网页写一个一模一样的 UI）�
 
 </details>
 
+<details open>
+<summary>ComfyUI</summary>
+
+```text
+本机没有装comfyui所以你需要自己写网页搞定，但注意这里要采用的是节点工作流，
+所有的组件都要从提示词开始生成图像，然后再到模型，可以并行，然后组装起来，就像ComfyUI里一样。
+```
+
+![蜂群光标在模拟的 ComfyUI 节点工作流中并行生成各组件的图像和模型，再组装出完整的 Bluecat 场景。](media/comfyui-demo.webp)
+
+[ComfyUI 完整演示 · Bluecat · 70 秒 · MP4](https://github.com/AIGODLIKE/swarm-cursors-fx/raw/refs/heads/main/media/comfyui-demo.mp4)
+
+</details>
+
 <details>
 <summary>电影感构建</summary>
 

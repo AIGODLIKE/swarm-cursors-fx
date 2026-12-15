@@ -56,6 +56,22 @@ Godot UI를 사용해 주세요. 이 컴퓨터에는 Godot이 설치되어 있�
 
 </details>
 
+<details open>
+<summary>ComfyUI</summary>
+
+```text
+이 컴퓨터에는 ComfyUI가 설치되어 있지 않으니 웹페이지를 직접 만들어 주세요.
+ComfyUI처럼 노드 기반 워크플로를 사용해 주세요. 모든 구성 요소는 먼저 프롬프트로
+이미지를 생성한 다음 그 이미지로 3D 모델을 만들어 주세요.
+각 구성 요소는 병렬로 처리해도 됩니다. 마지막에 모두 조립해 주세요.
+```
+
+![ComfyUI를 재현한 화면에서 커서들이 여러 노드를 병렬로 연결해 각 구성 요소의 이미지와 3D 모델을 생성한 뒤 Bluecat 장면을 조립하는 모습입니다.](media/comfyui-demo.webp)
+
+[ComfyUI 전체 데모 · Bluecat · 70초 · MP4](https://github.com/AIGODLIKE/swarm-cursors-fx/raw/refs/heads/main/media/comfyui-demo.mp4)
+
+</details>
+
 <details>
 <summary>영화 같은 카메라 연출</summary>
 

@@ -24,6 +24,12 @@ GODOT_TERMS = {
     'README.ja.md': ('プログラミング', 'カーソル', '状態', '白いモデル', '動画', 'ウェブページ'),
     'README.ko.md': ('프로그래밍', '커서', '상태', '흰색 모델', '영상', '웹페이지'),
 }
+COMFYUI_TERMS = {
+    'README.md': ('webpage', 'node', 'prompt', 'image', 'model', 'parallel', 'assemble'),
+    'README.zh-CN.md': ('网页', '节点', '提示词', '图像', '模型', '并行', '组装'),
+    'README.ja.md': ('ウェブページ', 'ノード', 'プロンプト', '画像', 'モデル', '並行', '組み立て'),
+    'README.ko.md': ('웹페이지', '노드', '프롬프트', '이미지', '모델', '병렬', '조립'),
+}
 
 
 def prompts(text):
@@ -46,14 +52,23 @@ class BriefTests(unittest.TestCase):
                 self.assertIn('.blend', doc[doc.index(install):doc.index(first)])
                 for term in ('Blender', build, teamwork, 'UI'):
                     self.assertIn(term, first)
-                self.assertGreaterEqual(len(examples), 7)
-                # The short Godot brief is reusable, not a shot list for the demo.
-                godot_prompt, *other_examples = examples
+                self.assertGreaterEqual(len(examples), 8)
+                # Keep both short prompts independent of their sample footage.
+                godot_prompt, comfy_prompt, *other_examples = examples
                 for term in ('Godot', 'UI', *GODOT_TERMS[name]):
                     self.assertIn(term, godot_prompt)
                 self.assertNotRegex(godot_prompt, r'(?i)bluecat|city|neon|城市|霓虹|街|ネオン|도시|네온|24')
-                godot = doc[doc.index(godot_prompt):doc.index(other_examples[0])]
-                for demo, section in (('blender', doc[:doc.index(install)]), ('godot', godot)):
+                for term in ('ComfyUI', *COMFYUI_TERMS[name]):
+                    self.assertIn(term, comfy_prompt)
+                self.assertNotIn('bluecat', comfy_prompt.lower())
+                sections = re.findall(r'<details(?: open)?>(.*?)</details>', doc, re.S)
+                self.assertGreaterEqual(len(sections), 2)
+                demos = {'blender': doc[:doc.index(install)]}
+                for section, app, prompt in zip(sections, ('Godot', 'ComfyUI'), (godot_prompt, comfy_prompt)):
+                    self.assertIn(f'<summary>{app}</summary>', section)
+                    self.assertEqual(prompts(section), [prompt])
+                    demos[app.lower()] = section
+                for demo, section in demos.items():
                     self.assertIn(f'(media/{demo}-demo.webp)', section)
                     video = f'media/{demo}-demo.mp4'
                     self.assertIn(f'/raw/refs/heads/main/{video})', section)

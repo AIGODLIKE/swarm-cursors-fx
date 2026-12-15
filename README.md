@@ -56,6 +56,22 @@ Start with a white model, then generate a video and a webpage.
 
 </details>
 
+<details open>
+<summary>ComfyUI</summary>
+
+```text
+ComfyUI isn’t installed on this computer, so build the webpage yourself.
+Use a node-based workflow, just like in ComfyUI. For each component, start with a prompt,
+generate an image, then turn that image into a 3D model. You can work on the components
+in parallel, then assemble them.
+```
+
+![Cursors follow parallel branches in a simulated ComfyUI workflow, turning prompts into images and 3D models before assembling the Bluecat scene.](media/comfyui-demo.webp)
+
+[Full ComfyUI demo · Bluecat · 70 seconds · MP4](https://github.com/AIGODLIKE/swarm-cursors-fx/raw/refs/heads/main/media/comfyui-demo.mp4)
+
+</details>
+
 <details>
 <summary>Cinematic reveal</summary>
 
