@@ -1,6 +1,6 @@
 # swarm-cursors-fx
 
-**English** · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · [한국어](README.ko.md)
+**English** · [Simplified Chinese](README.zh-CN.md) · [Japanese](README.ja.md) · [Korean](README.ko.md)
 
 ![Colorful cursors assemble a city and a character in Blender, then switch from a gray model to the finished scene.](media/blender-demo.webp)
 
@@ -10,7 +10,7 @@ Turn a project, model, or image into a short animation of colorful cursors build
 
 Blender is one example. You can also work with material from Maya, Cinema 4D, Houdini, ZBrush, Photoshop, Krita, Nuke, and other creative apps.
 
-The agent checks each image before placing cursors. It reuses a complete workspace, crops partial screenshots to the artwork, or places a standalone render inside a workspace. Artwork changes stay inside the viewport; captured UI states can change in sync. The demo uses custom cursor paths. It’s a video effect, not a recording of live editing or a reconstruction of the artist’s actual steps. Previews and exported videos display `This is a video effect` throughout.
+The demo uses custom cursor paths. It’s a video effect, not a recording of live editing or a reconstruction of the artist’s actual steps. Previews and exported videos display `This is a video effect` throughout.
 
 ## Install with one prompt
 
@@ -20,109 +20,119 @@ Send this to an agent that can install skills from GitHub. No manual download or
 Install the skill from https://github.com/AIGODLIKE/swarm-cursors-fx/tree/main/swarm-cursors-fx and verify the installation.
 ```
 
-## Use your own work
+## Make your first animation
 
-Attach your files and send:
-
-```text
-Use $swarm-cursors-fx to animate cursors building this piece.
-```
-
-### Project file + chosen app
-
-Attach the project and name the app you want to see on screen. For example, attach a `.blend` file and send:
+Attach a `.blend` file and send this prompt:
 
 ```text
-Use $swarm-cursors-fx to animate this build in Blender.
+Show this scene taking shape from scratch, step by step.
+Create a webpage with a 1:1 visual recreation of Blender’s UI.
+Use $swarm-cursors-fx to animate cursor teams building different parts in parallel.
+Add synchronized sound effects and deliver the same animation as a stereo MP4
+and a standalone offline HTML page.
 ```
 
-With a compatible local app or reader, the agent can use actual objects, layers, and materials to plan the sequence. If it cannot open the project, it will tell you and ask for an export or images.
+**What you get:** a video and an offline webpage showing the same build, including the workspace, the cursor swarm and the sound. Click Play on the page to hear it.
+
+**1:1 means visual fidelity, not a functioning editor.** If you want a specific layout, attach a full-window screenshot of that version of Blender. The built-in mockup is only for timing previews.
+
+## Choose a look
 
 <details>
-<summary>Project file only</summary>
+<summary>Cinematic reveal</summary>
 
 ```text
-Use $swarm-cursors-fx to choose a workspace for this project
-and animate the build.
+Use $swarm-cursors-fx to build this scene inside a 1:1 visual recreation of Blender’s UI.
+Follow one team as it pulls the structure into place. Cut close to another fitting details,
+then pull back as the materials and lights come on. Sync sound to each landing.
+Deliver the same shot as a stereo MP4 and offline HTML.
 ```
 
 </details>
 
 <details>
-<summary>Project file + final render</summary>
+<summary>A larger swarm</summary>
 
 ```text
-Use $swarm-cursors-fx to plan the build from this project
-and match the final shot to this render.
+Use $swarm-cursors-fx to recreate Blender’s UI 1:1 and animate this city taking shape.
+Let two crews stretch the beams while another sets the bolts. Bring in up to 18 cursors
+as the skyline rises, then clear the finished shot. Sync the sound effects and export
+both a stereo MP4 and offline HTML.
 ```
 
 </details>
 
 <details>
-<summary>3D model (FBX, OBJ, GLB, USD)</summary>
+<summary>Surprise me</summary>
 
 ```text
-Use $swarm-cursors-fx to assemble this model in Maya,
-starting with the main shapes and adding the details last.
+Use $swarm-cursors-fx to invent a build sequence for this piece. Match its app’s UI 1:1.
+Surprise me with the team roles, entrances, camera moves and sound cues.
+Keep the finished work intact. Give me a stereo MP4, offline HTML and the seed.
 ```
 
 </details>
 
 <details>
-<summary>One finished image</summary>
+<summary>Product assembly · Cinema 4D</summary>
 
 ```text
-Use $swarm-cursors-fx to paint this image in Photoshop,
-from broad strokes to highlights.
+Use $swarm-cursors-fx to assemble this product in a 1:1 visual recreation of Cinema 4D.
+Slide the casing in from both sides while another team arrays the fasteners.
+Switch from clay to the final materials. Time a crisp locking sound to the last snap.
+Deliver a stereo MP4 and offline HTML.
 ```
 
 </details>
 
 <details>
-<summary>App screenshot</summary>
+<summary>Painting · Photoshop</summary>
 
 ```text
-Use $swarm-cursors-fx to keep this interface intact
-and animate the build inside the viewport.
+Use $swarm-cursors-fx to recreate Photoshop’s UI 1:1 and animate this illustration
+from rough lines to color and highlights. Split the painting across cursor teams,
+keep the face clear, and sync soft brush sounds. Export a stereo MP4 and offline HTML.
 ```
 
 </details>
 
 <details>
-<summary>Images from different stages</summary>
+<summary>Node graph · Houdini</summary>
 
 ```text
-Use $swarm-cursors-fx to animate these stages in order.
-Have the cursors work where each change happens.
+Use $swarm-cursors-fx to recreate Houdini’s UI 1:1. Have cursor teams wire this graph
+in dependency order while the geometry grows in the viewport. Sync a short sound to each
+connection and deliver the sequence as a stereo MP4 and offline HTML.
 ```
 
 </details>
 
-<details>
-<summary>Random variations</summary>
+## Working with other files
 
-```text
-Use $swarm-cursors-fx to try three different cursor routines.
-Keep the same ending and share each seed.
-```
+**Blender is one example.** Name the app you want on screen. New UI text follows your request language unless you specify another. Existing text in a screenshot stays as captured.
 
-</details>
+If the agent can’t open the project, provide an export or aligned stages. A finished image supports a 2D interpretation, not recovery of the original geometry or layers.
 
-### Customize the effect
-
-Optionally specify duration, app, interface language, cursor count, style, or output format. For example: “Use four cursors and export a 20-second MP4.”
-
-The bundled script takes PNG or JPEG images and produces HTML. It does not open projects or models. MP4 export requires a browser and video encoder.
+| Source | How to adapt the prompt |
+|---|---|
+| Project only | Use the project’s native workspace. Follow the actual parts and materials, not file order. |
+| Project + final render | Plan the build from the project. Match the last shot to the render. |
+| FBX, OBJ, GLB or USD | Name the target app. Start with the silhouette, then assemble the available parts. |
+| One finished image | Trace contours, fill regions and add highlights. Keep faces and lettering clear. |
+| App screenshot | Keep a complete interface intact. For cropped panels, supply a matching full workspace. |
+| Stages or video | Keep the order and framing. Use a clean plate without existing cursors or captions. |
 
 ## Try it without an agent
 
-You need Python 3 and a modern browser. From the repository root, replace `final.jpg` with your image path and run:
-
-New menus and player controls follow the language of your request unless you specify a different UI language. The standalone player uses the browser language if you omit `--lang`. Text already in an image stays unchanged.
+For a quick 2D preview, run this from the repository root with Python 3, then open the file in a modern browser. Replace `final.jpg` with your own image. Without `--lang`, the player uses the browser language.
 
 ```sh
 python3 swarm-cursors-fx/scripts/preview.py final.jpg --ui none --workspace blender --lang en --style sweep --seed 42 --out preview.html
 ```
+
+Use `--density minimal|classic|dense|chaos` for 7, 12 (default), 18 or 32 concurrent cursors, or `--count 1…48` for a custom limit. Use `--silent` only for silent output.
+
+The player accepts a clean MP4 with `--score` for projected paths, aligned transparent PNGs with `--assembly` for moving parts and camera cues, or ordered PNG/JPEG images for a flat reveal. It does not open project files directly. The embedded movie’s own audio is muted, not removed.
 
 `--ui` describes the **input**. Inspect each image first. The browser checks for signs of controls and may flag a mismatch; it cannot identify the app or measure the viewport for you.
 
@@ -134,22 +144,19 @@ Open `preview.html` and click **Randomize** to try a new arrangement. Use the sa
 
 The HTML file embeds your original images. Check what’s included before sharing it.
 
-### Use the actual app interface
+### Export the same scene with sound
 
-For a named app, start with authorized full-window captures. If the app is unavailable, supply a matching screenshot and any panel states you want to animate. The built-in Blender layout is a timing mockup, not a replica.
+Use Node.js, Playwright, a compatible Chromium browser and FFmpeg. Adjust the frame rate to match the source.
 
-> Use $swarm-cursors-fx with this project’s actual workspace. Have one cursor select the housing, another drag the bevel width, then switch to rendered shading. Keep the geometry and panel values in sync.
+```sh
+node swarm-cursors-fx/scripts/export.cjs preview.html finished.mp4 24
+```
 
-`preview.py` accepts `--ui-track track.json --seconds 12` with full screenshots or a measured `--frame` and `--slot`. Use `--fidelity native` to require a track declared as native; this checks the declaration, not the authenticity of a screenshot. The optional `capture_blender.py` opens a separate Blender instance on a temporary project copy to capture Properties tabs. Other apps use the same track format with their own screenshots. [Capture workflow and JSON example](swarm-cursors-fx/references/ui-track.md).
+[Build formats and examples](swarm-cursors-fx/references/build.md)
 
-## Prompts to try
+### Use a matching workspace
 
-- **Compare three styles:** “Try a sweeping relay, a radial reveal, and parallel work across scattered regions. Keep the final frame identical and save each seed.”
-- **Divide the work:** “Have the lead cursor block out the main shapes, the others fill in details, and the last one turn on the lights.”
-- **Wire a node graph:** “Connect nodes in dependency order. After each connection, update only the affected part of the preview.”
-- **Paint in stages:** “Move from line art to flat colors, shadows, and highlights. Keep cursors away from the subject’s face.”
-
-The script includes `sweep`, `radial`, and `scatter`. Object-specific actions and avoiding faces require the agent to plan around your material.
+Reuse an authorized screenshot or video. Keep tool feedback brief: a selection outline, array count, or shading change is often enough. The built-in Blender layout is only a timing mockup. A [captured panel track](swarm-cursors-fx/references/ui-track.md) is optional; it never needs to drive the entire swarm.
 
 Want to watch AI actually work in Blender, step by step? Try [InfHeartOS](https://infheart.tripo3d.ai/).
 

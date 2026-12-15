@@ -1,5 +1,5 @@
 interface:
   display_name: "swarm-cursors-fx"
-  short_description: "Animate a team of cursors building your artwork"
+  short_description: "Animate a cursor swarm building your work from scratch"
   brand_color: "#FF8B49"
-  default_prompt: "Use $swarm-cursors-fx to show cursors building my work. Inspect the files, prefer matching native captures, and sync cursor actions to visible controls and their captured results. Ask before substituting a mock for a named app. Follow my request language unless specified and keep This is a video effect visible."
+  default_prompt: "Use $swarm-cursors-fx to animate cursor teams building my work from scratch in parallel, visually recreate the target app’s UI 1:1, and deliver the same animation with synchronized sound effects as a stereo MP4 and a standalone offline HTML page."

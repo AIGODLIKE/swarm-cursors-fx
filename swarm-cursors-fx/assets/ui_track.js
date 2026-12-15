@@ -110,12 +110,13 @@ function drawTrack(time){
   window.fxState.ui={app:uiTimeline.app,id,stage:state.stage,object:state.object,mode:state.mode,
     selection:state.selection,panel:state.panel,popup:state.popup,focus:focus?.role??null,
     target:focus?.target??null,cursors};
+  drawSwarm(time);
   if(window.fxHideCursors)return;
   if(pulse && time-pulse.at<.32){
     const f=(time-pulse.at)/.32;
-    g.save();g.globalAlpha=.9*(1-f);g.strokeStyle=palette[pulse.index];g.lineWidth=2.6;
+    g.save();g.globalAlpha=.9*(1-f);g.strokeStyle=swatches[pulse.index%swatches.length];g.lineWidth=2.6;
     g.beginPath();g.arc(...pulse.tip,(7+20*ease(f))*W/1920,0,Math.PI*2);g.stroke();g.restore();
   }
-  for(const q of cursors)if(q.opacity && q.role!==focus?.role)pointer(...q.tip,q.index,q.press,q.opacity);
+  // The optional panel lane owns only its active cursor, not the whole swarm.
   if(focus){const q=cursors[focus.index];pointer(...q.tip,q.index,q.press,q.opacity)}
 }

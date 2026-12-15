@@ -1,0 +1,62 @@
+"""Check copyable briefs, not the quality of a generated film. Run: python3 tests/prompts.py"""
+import json
+from pathlib import Path
+import re
+import unittest
+
+ROOT = Path(__file__).resolve().parents[1]
+SKILL = ROOT / 'swarm-cursors-fx'
+LOCALES = {
+    'README.md': ('from scratch', 'parallel', 'sound', 'offline'),
+    'README.zh-CN.md': ('从无到有', '协作', '音效', '离线'),
+    'README.ja.md': ('ゼロから', '同時', '音', 'オフライン'),
+    'README.ko.md': ('처음부터', '동시에', '소리|효과음|사운드', '오프라인'),
+}
+
+
+def prompts(text):
+    return re.findall(r'^```text\n(.*?)\n```$', text, re.MULTILINE | re.DOTALL)
+
+
+class BriefTests(unittest.TestCase):
+    def test_readmes(self):
+        for name, (build, teamwork, sound, offline) in LOCALES.items():
+            with self.subTest(readme=name):
+                doc = (ROOT / name).read_text(encoding='utf8')
+                install, first, *examples = prompts(doc)
+                self.assertIn('github.com/AIGODLIKE/swarm-cursors-fx/tree/main/swarm-cursors-fx', install)
+                self.assertIn('.blend', doc[doc.index(install):doc.index(first)])
+                for term in ('Blender', build, teamwork, 'UI'):
+                    self.assertIn(term, first)
+                self.assertGreaterEqual(len(examples), 6)
+                for app in ('Cinema 4D', 'Photoshop', 'Houdini'):
+                    self.assertTrue(any(app in example for example in examples))
+                for prompt in [first, *examples]:
+                    for term in ('$swarm-cursors-fx', '1:1', 'MP4', 'HTML', offline):
+                        self.assertIn(term, prompt)
+                    self.assertRegex(prompt.lower(), sound)
+                for link in re.findall(r'\]\(([^)]+)\)', doc):
+                    if not link.startswith(('https://', '#')):
+                        self.assertTrue((ROOT / link).is_file(), link)
+                self.assertIn('This is a video effect', doc)
+                self.assertIn('https://infheart.tripo3d.ai/', doc)
+                if name == 'README.md':
+                    self.assertNotRegex(doc, r'[\u3040-\u30ff\u4e00-\u9fff\uac00-\ud7af]')
+
+    def test_generic_defaults(self):
+        # The interface uses double-quoted scalars. Check the actual invocation,
+        # not a Blender-specific example or a mention elsewhere in the file.
+        interface = (SKILL / 'agents/openai.yaml').read_text(encoding='utf8')
+        agent = json.loads(re.search(r'^  default_prompt: (.+)$', interface, re.M)[1])
+        self.assertIn('$swarm-cursors-fx', agent)
+        skill = (SKILL / 'SKILL.md').read_text(encoding='utf8')
+        brief = skill.split('## Default creative brief', 1)[1].split('\n\n')[1]
+        for default in (agent, brief):
+            for term in ('from scratch', 'parallel', '1:1', 'synchronized sound', 'stereo MP4', 'offline HTML'):
+                self.assertIn(term, default)
+            self.assertNotIn('Blender', default)
+        self.assertNotRegex(interface + skill.split('---', 2)[1], r'(?im)^\s*authors?\s*:')
+
+
+if __name__ == '__main__':
+    unittest.main()

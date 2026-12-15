@@ -8,6 +8,7 @@ import secrets
 import struct
 
 from ui_track import load_track
+from score import DENSITIES, load_assembly, load_score
 
 
 def jpeg_size(data):
@@ -64,13 +65,23 @@ def preflight(args):
         raise ValueError('Provide both --frame and --slot for a reference workspace.')
     if args.ui == 'full' and (args.frame or args.workspace):
         raise ValueError('Full screenshots already have a workspace; do not add another.')
-    sources, sizes = zip(*(image(path) for path in args.images))
-    w, h = sizes[0]
-    if args.viewport:
+    movie = None
+    if args.images[0].suffix.lower() == '.mp4':
+        if len(args.images) != 1 or args.seconds is None or args.ui_track:
+            raise ValueError('Use one MP4 with --seconds, optionally --score, without --ui-track.')
+        raw = args.images[0].read_bytes()
+        if raw[4:8] != b'ftyp':
+            raise ValueError('Invalid MP4 header.')
+        movie = 'data:video/mp4;base64,' + base64.b64encode(raw).decode('ascii')
+        sources, sizes = [], []  # Check decoded dimensions and UI in the browser.
+    else:
+        sources, sizes = zip(*(image(path) for path in args.images))
+        w, h = sizes[0]
+    if not movie and args.viewport:
         if len(set(sizes)) != 1:
             raise ValueError('Align screenshots to the same size and viewport before previewing.')
         check_bounds(args.viewport, sizes[0], '--viewport')
-    elif any(abs(a * h / (b * w) - 1) > .01 for a, b in sizes):
+    elif not movie and any(abs(a * h / (b * w) - 1) > .01 for a, b in sizes):
         raise ValueError('Align the aspect ratios of all stages before previewing.')
     frame, frame_size = None, None
     workspace = 'source' if args.ui == 'full' else args.workspace or 'studio'
@@ -78,7 +89,7 @@ def preflight(args):
         frame, frame_size = image(args.frame)
         check_bounds(args.slot, frame_size, '--slot')
         workspace = 'reference'
-    return dict(frames=sources, sizes=sizes, inputUI=args.ui, viewport=args.viewport,
+    return dict(movie=movie, frames=sources, sizes=sizes, inputUI=args.ui, viewport=args.viewport,
                 workspace=workspace, frame=frame, frameSize=frame_size, slot=args.slot)
 
 
@@ -92,6 +103,8 @@ def player_ui(language, labels):
         if not re.fullmatch(r'[a-z]{2,3}(?:-[a-z0-9]{2,8})*', tag):
             raise ValueError('Use an explicit language tag with --labels, e.g. --lang fr.')
         custom = json.loads(labels.read_text(encoding='utf8'))
+        if isinstance(custom, dict):
+            custom.setdefault('sound', catalog['en']['sound'])  # Older translation packs.
         if (not isinstance(custom, dict) or custom.keys() != catalog['en'].keys()
                 or not all(isinstance(v, str) and v.strip() for v in custom.values())
                 or '{n}' not in custom['count']):
@@ -113,7 +126,7 @@ def player_ui(language, labels):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('images', type=Path, nargs='+', help='ordered PNG or JPEG stages')
+    parser.add_argument('images', type=Path, nargs='+', help='ordered PNG/JPEG stages or one clean, browser-decodable MP4')
     parser.add_argument('--out', type=Path, required=True)
     parser.add_argument('--ui', required=True, choices=['none', 'partial', 'full'],
                         help='Inspect every image first: artwork only, cropped UI, or full UI')
@@ -131,12 +144,24 @@ def main():
     parser.add_argument('--lang', default='auto', help='UI language: en, zh-CN, zh-TW, ja, ko, or auto (browser)')
     parser.add_argument('--labels', type=Path, help='JSON translations for a custom --lang tag')
     parser.add_argument('--seconds', type=float, help='duration of the entire preview')
+    parser.add_argument('--assembly', type=Path, help='part motion and camera JSON for aligned transparent PNG layers')
+    parser.add_argument('--score', type=Path, help='overlapping normalized motion paths and sound cues (JSON)')
+    parser.add_argument('--density', choices=DENSITIES, default='classic')
+    parser.add_argument('--count', type=int, help='override the active cursor budget (1–48)')
+    parser.add_argument('--silent', action='store_true', help='disable the synthesized stereo soundtrack')
     args = parser.parse_args()
+    count = DENSITIES[args.density] if args.count is None else args.count
+    if not 1 <= count <= 48:
+        parser.error('Use --count between 1 and 48.')
     seed = secrets.randbits(32) if args.seed is None else args.seed
     if not 0 <= seed < 2**32:
         parser.error('Seed must be between 0 and 4294967295.')
     duration = args.seconds if args.seconds is not None else max(8, len(args.images)*5)
-    if args.ui_track:
+    if args.assembly:
+        if (args.ui != 'none' or args.ui_track or args.score or not 2 <= duration <= 300 or
+                any(p.suffix.lower() != '.png' for p in args.images)):
+            parser.error('Use --assembly with PNG layers, --ui none and 2–300 seconds, without other tracks.')
+    elif args.ui_track:
         if args.seconds is None or not (2 <= duration <= 300):
             parser.error('Specify --seconds (2 to 300) for a UI track.')
     elif not (2*len(args.images) <= duration <= 300):
@@ -145,8 +170,14 @@ def main():
         parser.error('--out must end in .html')
     try:
         lang, ui = player_ui(args.lang, args.labels)
-        data = dict(lang=lang, ui=ui, seed=seed, style=args.style, position=args.position, seconds=duration,
+        data = dict(lang=lang, ui=ui, count=count, sound=not args.silent, seed=seed, style=args.style, position=args.position, seconds=duration,
                     **preflight(args))
+        if args.assembly:
+            if len(set(data['sizes'])) != 1:
+                raise ValueError('Align all assembly layers to the same canvas.')
+            data['assembly'] = load_assembly(args.assembly, duration, len(args.images))
+        if args.score:
+            data['score'] = load_score(args.score, duration)
         if args.ui_track:
             data['track'] = load_track(args.ui_track, data, duration, image)
         captured = data['workspace'] in ('source', 'reference')
@@ -154,7 +185,9 @@ def main():
         if args.fidelity and args.fidelity != data['fidelity']:
             raise ValueError('Workspace source mismatch. For native, supply a native --ui-track with captures.')
         template = (ASSETS / 'player.html').read_text(encoding='utf8')
-        template = template.replace('/*SWARM_WORKSPACE*/', (ASSETS / 'workspace.js').read_text(encoding='utf8'))
+        for module in ('workspace', 'motion', 'sound', 'assembly'):
+            template = template.replace('/*SWARM_' + module.upper() + '*/',
+                                        (ASSETS / (module + '.js')).read_text(encoding='utf8'))
         timeline = (ASSETS / 'ui_track.js').read_text(encoding='utf8') if args.ui_track else ''
         template = template.replace('/*SWARM_TRACK*/', timeline)
         config = json.dumps(data, separators=(',', ':')).replace('<', r'\u003c')
@@ -163,7 +196,8 @@ def main():
     except (OSError, ValueError) as e:
         parser.error(str(e))
     print(f'{args.out} | input UI={args.ui} (declared) | workspace={data["workspace"]} | '
-          f'fidelity={data["fidelity"]} (declared) | lang={lang} | seed={seed} | style={args.style} | seconds={duration:g}')
+          f'fidelity={data["fidelity"]} (declared) | lang={lang} | seed={seed} | seconds={duration:g} | '
+          f'budget={count} | sound={not args.silent}')
 
 
 if __name__ == '__main__':

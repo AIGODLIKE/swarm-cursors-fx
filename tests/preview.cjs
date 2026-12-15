@@ -106,6 +106,47 @@ async function run(browser) {
     window.remix(43);window.drawAt(4);const other=c.toDataURL();
     window.remix(42);window.drawAt(4);return before!==other&&before===c.toDataURL();
   }));
+  // Worker budgets are independent from role names and the optional UI lane.
+  for(const [preset,n] of Object.entries({minimal:7,classic:12,dense:18,chaos:32})){
+    const s=await open([image,'--ui','none','--density',preset]);assert.equal(s.count,n);
+    const counts=await p.evaluate(()=>[0,4,8].map(t=>{drawAt(t);return fxState.cursors.length}));
+    assert.deepEqual(counts,[1,n,0]);
+  }
+  const score=join(dir,'score.json');
+  const directed={version:1,end:6,beats:[0,1.3,5],paths:Array.from({length:20},(_,i)=>({
+    role:'rig',points:[[0,.5,.5],[1,.06+i*.04,.3,'pull'],[3,.06+i*.04,.68,'snap'],[6,.5,.5]]
+  }))};
+  const directedArgs=[image,'--ui','none','--score',score,'--count','18'];
+  for(const mutate of [s=>s.paths[0].points[1][0]=3,s=>s.paths[0].points[1][1]=-1,
+    s=>s.paths[0].points[1][3]='bad',s=>s.end=4,s=>s.beats=[3,2],s=>s.protect=[[0,1,.8,.8,.5,.5]]]){
+    const bad=structuredClone(directed);mutate(bad);writeFileSync(score,JSON.stringify(bad));generate(directedArgs,true);
+  }
+  writeFileSync(score,JSON.stringify(directed));
+  const chosen=await open(directedArgs);assert.equal(chosen.events,36);
+  const direct=await p.evaluate(async()=>{
+    await renderAt(3);const poses=fxState.cursors;
+    const audio=fxPCM(1);await renderAt(7);const retired=!fxState.cursors.length;
+    await renderAt(3);
+    return {poses,retired,stable:audio===fxPCM(1)&&JSON.stringify(poses)===JSON.stringify(fxState.cursors),audio};
+  });
+  assert.equal(direct.poses.length,18);assert.ok(direct.retired&&direct.stable);
+  assert.ok(direct.poses.every(x=>x.phase==='snap'));
+  const samples=Buffer.from(direct.audio,'base64');assert.equal(samples.length,48000*4);
+  assert.ok(samples.some((x,i)=>i%4===0&&x!==samples[i+2]));
+  await open([...directedArgs,'--silent']);
+  assert.ok(await p.evaluate(()=>!fxState.sound&&document.querySelector('#volume').hidden&&!/[^A=]/.test(fxPCM(0))));
+  const layers=join(dir,'parts.json');
+  const part={role:'body',span:[.4,1.6],from:[0,.25,1,0],pivot:[.5,.5],grips:[[.2,.2],[.8,.2]]};
+  const assemblyArgs=[image,early,'--ui','none','--seconds','3','--assembly',layers];
+  writeFileSync(layers,JSON.stringify({version:1,parts:[part]}));generate(assemblyArgs,true);
+  writeFileSync(layers,JSON.stringify({version:1,parts:[part,part],camera:[[0,1,0,0],[3,1,0,0]]}));
+  await open(assemblyArgs);
+  assert.ok(await p.evaluate(()=>{
+    drawAt(.4);const y=fxState.cursors[0].tip[1];drawAt(1.5);
+    return fxState.cursors.length===4&&fxState.cursors[0].tip[1]<y;
+  }));
+  assert.deepEqual((await draw(3)).center,[255,0,0]);
+  console.log('Passed: density envelopes, concurrent roles, score limits, seeks, stereo PCM, mute, assembly');
   // A neutral fixture exercises the same path as real app captures; no host UI ships here.
   const trackPath=join(dir,'track.json');
   const spec={version:1,source:'native',app:'Paint',canvas:[960,540],initial:'empty',roles:['layout','paint'],
@@ -134,7 +175,7 @@ async function run(browser) {
   writeFileSync(trackPath,JSON.stringify(spec));
   generate([early,'--ui','none','--workspace','blender','--fidelity','native'],true);
   generate([early,image,'--ui','none','--ui-track',trackPath,'--seconds','6'],true);
-  const tracked=await open(cmd);assert.equal(tracked.count,2);assert.equal(tracked.fidelity,'native');
+  const tracked=await open(cmd);assert.equal(tracked.count,12);assert.equal(tracked.fidelity,'native');
   async function sample(t){
     await draw(t);
     return p.evaluate(()=>{

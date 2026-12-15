@@ -140,10 +140,8 @@ function workspaceAt(k,u) {
   const active=u>=.055;
   box(0,0,W,H,'#181818');menus();tools(u>=.14?1:0);
   inspector(active?index:k?(blender?1:2-(k-1)%3):-1);timeline(clock/seconds);
-  // Select an object/layer, then move to the transform tool before the reveal.
-  const from=[1410,110+index*28], to=[25,134];
-  const mix=ease((u-.075)/.055);
-  const at=[from[0]+(to[0]-from[0])*mix,from[1]+(to[1]-from[1])*mix];
-  const press=Math.max(0,1-Math.abs(u-.055)/.02,1-Math.abs(u-.14)/.02);
-  return {at,press,opacity:ease(u/.035),to};
+}
+function workspaceTargets(k){
+  const index=blender?1:2-k%3;
+  return [[1410,110+index*28],[25,134]];
 }

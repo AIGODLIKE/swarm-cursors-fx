@@ -20,74 +20,41 @@ Blender 只是一个例子。你也可以使用来自 Maya、Cinema 4D、Houdini
 请从 https://github.com/AIGODLIKE/swarm-cursors-fx/tree/main/swarm-cursors-fx 安装此 Skill，并验证安装结果。
 ```
 
-## 使用你的作品
+## 制作第一条动画
 
-附上作品，发送这句话即可：
-
-```text
-用 $swarm-cursors-fx 给这个作品做一个构建特效。
-```
-
-### 工程文件 + 指定软件
-
-附上工程，告诉 Agent 你想在画面里看到哪个软件。例如，附上 `.blend` 文件后发送：
+附上 `.blend` 工程，把下面这段话发给 Agent：
 
 ```text
-用 $swarm-cursors-fx 在 Blender 中演示这个场景的构建过程。
+给这个场景做一段演示动画，让模型从无到有一步步搭建起来。
+在网页上 1:1 复刻 Blender 的 UI，用 $swarm-cursors-fx 让蜂群光标分组协作，
+同时搭建不同的部件，展示整个重构过程。配上与构建动作同步的音效，
+把同一段动画输出为带立体声的 MP4 和可离线播放的单文件 HTML 网页。
 ```
 
-本地有兼容的软件或读取工具时，Agent 会根据工程里的实际对象、图层和材质安排步骤。若无法打开工程，Agent 会说明原因，请你提供可用的导出文件或图片。
+**交付内容：** 一条视频和一个离线网页。两者都能看到完整的软件界面和蜂群构建过程，点击网页的播放按钮即可听到音效。
+
+**1:1 指视觉还原，不是重写 Blender。** 想匹配某个版本或布局，可以附上一张对应的全窗口截图。内置的模拟布局只用于预览节奏。
+
+## 选择你想要的效果
 
 <details>
-<summary>只有工程文件</summary>
+<summary>电影感构建</summary>
 
 ```text
-用 $swarm-cursors-fx 为这个工程选择合适的软件界面，演示构建过程。
+用 $swarm-cursors-fx 在网页上 1:1 复刻 Blender UI，演示这个场景从无到有的过程。
+镜头跟着一队光标拉出主体结构，切到另一队装配细节的特写，再拉远，看材质和灯光依次亮起。
+每次落位都配上同步音效，输出有声 MP4 和离线 HTML 网页。
 ```
 
 </details>
 
 <details>
-<summary>工程文件 + 最终渲染图</summary>
+<summary>大规模蜂群协作</summary>
 
 ```text
-用 $swarm-cursors-fx 按工程结构安排构建步骤，最后一帧对齐这张渲染图。
-```
-
-</details>
-
-<details>
-<summary>模型文件（FBX、OBJ、GLB、USD）</summary>
-
-```text
-用 $swarm-cursors-fx 在 Maya 中组装这个模型，先搭主体，再补细节。
-```
-
-</details>
-
-<details>
-<summary>一张成图</summary>
-
-```text
-用 $swarm-cursors-fx 在 Photoshop 中画出这张图，从铺色到添加高光。
-```
-
-</details>
-
-<details>
-<summary>软件界面截图</summary>
-
-```text
-用 $swarm-cursors-fx 保留截图中的软件界面，只在视口内演示构建过程。
-```
-
-</details>
-
-<details>
-<summary>多张阶段图</summary>
-
-```text
-用 $swarm-cursors-fx 按顺序演示这些阶段，让光标跟着变化的区域移动。
+用 $swarm-cursors-fx 在网页上 1:1 复刻 Blender UI，让这座城市从零开始生长。
+两队光标拉开钢梁，另一队沿边装铆钉。楼群拔起时增援到 18 枚，最后让光标全部退场。
+配上同步音效，输出有声 MP4 和离线 HTML 网页。
 ```
 
 </details>
@@ -96,26 +63,70 @@ Blender 只是一个例子。你也可以使用来自 Maya、Cinema 4D、Houdini
 <summary>随机发挥</summary>
 
 ```text
-用 $swarm-cursors-fx 随机设计三种光标分工，保持结尾一致，附上各自的种子。
+用 $swarm-cursors-fx 为这个作品随机设计一场构建表演，1:1 还原对应软件的界面。
+光标如何分工、从哪里入场、镜头怎么走、音效怎么配，都给我一点惊喜。保留作品最终的样子，
+输出有声 MP4 和离线 HTML 网页，并附上这次的随机种子。
 ```
 
 </details>
 
-### 自定义效果
+<details>
+<summary>产品装配 · Cinema 4D</summary>
 
-可以补充时长、软件、界面语言、光标数量、风格或输出格式。例如：「用四枚光标，导出 20 秒的 MP4。」
+```text
+用 $swarm-cursors-fx 在网页上 1:1 复刻 Cinema 4D 的 UI，演示这个产品逐件装配的过程。
+让两队光标从两侧合拢外壳，另一队沿边排布紧固件。灰模切换到最终材质，用清脆的落锁音效收尾。
+输出有声 MP4 和离线 HTML 网页。
+```
 
-内置脚本只接收 PNG 或 JPEG 图片，生成 HTML 预览，不直接打开工程或模型。导出 MP4 需要浏览器和视频编码器。
+</details>
+
+<details>
+<summary>插画绘制 · Photoshop</summary>
+
+```text
+用 $swarm-cursors-fx 在网页上 1:1 复刻 Photoshop 的 UI，演示这张插画从草稿到完成的过程。
+让几组光标分别勾线、铺色和添加高光，避开人物的脸。配上与笔触同步的轻柔音效，输出有声 MP4 和离线 HTML 网页。
+```
+
+</details>
+
+<details>
+<summary>节点构建 · Houdini</summary>
+
+```text
+用 $swarm-cursors-fx 在网页上 1:1 复刻 Houdini 的 UI，让多组光标按依赖关系搭建这个节点网络。
+一组拉线，另一组调整参数，视口里的几何体随连接逐步长出来。让每次接通都有短促的音效，输出有声 MP4 和离线 HTML 网页。
+```
+
+</details>
+
+## 换一种素材怎么说
+
+**Blender 只是范例。** 也可以直接指定画面中出现的软件。新绘制的界面默认跟随提问语言，另有指定时按指定语言制作，原截图中的文字保持不变。
+
+工程无法读取时，可以提供导出文件或同机位阶段图。只有成图时做二维演绎，不声称恢复了原始几何或图层。
+
+| 素材 | 可以补充的要求 |
+|---|---|
+| 只有工程文件 | 沿用工程对应的软件界面，根据实际部件和材质安排顺序。 |
+| 工程 + 最终渲染图 | 按工程结构编排，最后一个镜头对齐渲染图。 |
+| FBX、OBJ、GLB 或 USD | 指定展示软件，先搭出轮廓，再装配实际存在的分件。 |
+| 一张成图 | 沿轮廓描绘、分区铺色、补高光，避开人脸和文字。 |
+| 软件截图 | 保留已有的完整界面；局部截图可另附匹配的全窗口参考。 |
+| 阶段图或视频 | 保持给定顺序与画幅，提供没有旧光标或字幕的干净底片。 |
 
 ## 不用 Agent，直接试试
 
-需要 Python 3 和现代浏览器。在仓库根目录运行，图片路径替换为自己的文件：
-
-新绘制的软件界面和播放器默认跟随你提问的语言，也可以单独指定界面语言。独立使用脚本时，省略 `--lang` 会跟随浏览器语言。原图中已有的文字保持不变。
+下面是单图二维预览。用 Python 3 在仓库根目录运行，换成自己的图片，再用现代浏览器打开网页。省略 `--lang` 时跟随浏览器语言。
 
 ```sh
 python3 swarm-cursors-fx/scripts/preview.py final.jpg --ui none --workspace blender --lang zh-CN --style sweep --seed 42 --out preview.html
 ```
+
+`--density minimal|classic|dense|chaos` 对应峰值 7、12（默认）、18、32 枚；也可用 `--count 1…48` 指定上限。只在需要无声输出时加 `--silent`。
+
+已有连续构建底片，用 MP4 配 `--score` 跟随投影；有对齐的透明 PNG 分件，用 `--assembly` 联动部件和镜头；普通 PNG/JPEG 阶段图可做二维描绘。脚本不直接读取工程。底片原声在播放器中静音，但仍包含在网页文件内。
 
 Agent 会先逐张查看输入，保留完整工作区，只在视口内逐步揭示作品。手动运行时，`--ui` 指的是**输入图里有没有界面**。浏览器会辅助检查控件特征，但不能替你识别软件和测量视口。
 
@@ -125,22 +136,19 @@ Agent 会先逐张查看输入，保留完整工作区，只在视口内逐步�
 
 打开 `preview.html`，点击「随机一版」即可改变编排。保持输入、样式和种子不变，即可重放同一方案。输入多张图时如 `rough.png detail.png final.png`，用同一画幅、相同机位，按希望的顺序列出。生成的网页内含原图，分享前请检查素材与隐私。
 
-### 使用软件原生界面
+### 将同一场景导出为有声视频
 
-指定软件后，优先使用获准采集的完整窗口画面。没有对应软件时，可提供同一工作区截图和希望演示的面板状态。内置 Blender 布局只用来预览节奏，不是精确复刻。
+需要 Node.js、Playwright、可解码素材的 Chromium 和 FFmpeg。帧率按实际素材调整。
 
-> 用 $swarm-cursors-fx 在这个工程的真实工作区里演示：一个光标选中外壳，另一个拖动倒角宽度，最后切到渲染视图。让模型形状和面板数值同步变化。
+```sh
+node swarm-cursors-fx/scripts/export.cjs preview.html finished.mp4 24
+```
 
-使用完整截图，或用 `--frame` 和 `--slot` 指定工作区，再给 `preview.py` 加上 `--ui-track track.json --seconds 12`。`--fidelity native` 要求轨道声明为实机采集，不会自动鉴别截图真伪。可选脚本 `capture_blender.py` 用独立 Blender 实例打开临时工程副本，采集属性页。其他软件使用各自的截图和相同的轨道格式。[采集流程与 JSON 示例](swarm-cursors-fx/references/ui-track.md)。
+[编排格式与示例](swarm-cursors-fx/references/build.md)
 
-## 可以怎么玩
+### 复用匹配的工作区
 
-- **手气不错**：`给我三个不同的方向：接力扫过、中心扩散、分区协作；锁定最后一帧，给每版记下种子。`
-- **小队接力**：`主光标处理结构，辅助光标只负责细节，最后一枚光标点亮场景。`
-- **节点魔术**：`按节点依赖顺序接线，每次连接后只更新对应结果，不随意打乱上下游。`
-- **从零上色**：`按我的线稿、平涂、光影和成图顺序分区协作，光标不要挡住人物的脸。`
-
-内置脚本支持接力扫过（`sweep`）、中心扩散（`radial`）和分区协作（`scatter`）。精确操作某个部件或避开人脸，需要 Agent 根据素材额外编排。
+优先复用获准使用的截图或视频。选中轮廓、阵列数量或着色切换就能点出工具的作用。内置 Blender 布局仅用于节奏预览。[面板轨道](swarm-cursors-fx/references/ui-track.md)是可选辅助，不用让整群光标等一次点击。
 
 想看 AI 在 Blender 里一步一步动手？可以试试 [无限之心 InfHeartOS](https://infheart.tripo3d.ai/)。
 

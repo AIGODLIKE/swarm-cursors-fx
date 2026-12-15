@@ -1,4 +1,4 @@
-"""Validate a single-focus UI timeline and inline its local pixel patches."""
+"""Validate a legacy shared-panel state lane and inline its local pixel patches."""
 import json
 import math
 from pathlib import Path
@@ -36,8 +36,8 @@ def load_track(path, data, seconds, image):
     require(name(spec['app']) and spec['source'] in ('native', 'reference'), 'describe app and source')
     require(spec['canvas'] == list(size) and all(type(i) is int for i in spec['canvas']), 'canvas must match the workspace in source pixels')
     roles, states = spec['roles'], spec['states']
-    require(isinstance(roles, list) and 1 <= len(roles) <= 7 and all(map(name, roles))
-            and len(set(roles)) == len(roles), 'use 1–7 unique role names')
+    require(isinstance(roles, list) and 1 <= len(roles) <= 48 and all(map(name, roles))
+            and len(set(roles)) == len(roles), 'use 1–48 unique role names')
     require(isinstance(states, dict) and all(map(name, states)), 'expected named states')
 
     def rect(r):
