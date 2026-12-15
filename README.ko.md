@@ -72,6 +72,40 @@ ComfyUI처럼 노드 기반 워크플로를 사용해 주세요. 모든 구성 �
 
 </details>
 
+<details open>
+<summary>Modo (개발 종료)</summary>
+
+```text
+Modo에 AI 도우미가 있다면 이 작품을 어떻게 만들까요?
+$swarm-cursors-fx로 Modo UI를 웹페이지에 1:1로 재현하고 프롬프트 한 줄을 입력하는 장면부터 시작해 주세요.
+여러 커서가 윤곽을 그리고 면을 돌출시킨 다음 모서리를 베벨 처리하는 작업을 나눠 맡게 해 주세요.
+이어서 Shader Tree로 전환해 각 부품에 재질을 입혀 주세요.
+동작에 효과음을 맞추고 소리가 있는 MP4와 오프라인 재생용 HTML로 만들어 주세요.
+```
+
+![Modo를 재현한 화면에서 커서들이 Bluecat 장면을 모델링하고 Shader Tree에서 각 부품에 재질을 입히는 모습입니다.](media/modo-demo.webp)
+
+[Modo 전체 데모 · Bluecat · 38초 · MP4](https://github.com/AIGODLIKE/swarm-cursors-fx/raw/refs/heads/main/media/modo-demo.mp4)
+
+</details>
+
+<details open>
+<summary>Softimage (개발 종료)</summary>
+
+```text
+Softimage의 ICE Tree에 AI 노드가 있다고 상상해 보세요.
+$swarm-cursors-fx로 Softimage UI를 웹페이지에 1:1로 재현해 주세요.
+한 팀이 화면 아래에서 노드를 연결하는 동안 다른 팀은 뷰포트에서 부품을 배치하고 조정해 주세요.
+노드를 연결할 때마다 해당 형상이나 재질, 조명이 바뀌는 모습을 보여 주세요.
+노드 연결과 부품 배치에 효과음을 맞추고 소리가 있는 MP4와 오프라인 재생용 HTML로 만들어 주세요.
+```
+
+![Softimage를 재현한 화면에서 커서들이 ICE Tree 노드를 연결하면서 흰색 모델이 완성된 Bluecat 장면으로 바뀌는 모습입니다.](media/softimage-demo.webp)
+
+[Softimage 전체 데모 · Bluecat · 38초 · MP4](https://github.com/AIGODLIKE/swarm-cursors-fx/raw/refs/heads/main/media/softimage-demo.mp4)
+
+</details>
+
 <details>
 <summary>영화 같은 카메라 연출</summary>
 

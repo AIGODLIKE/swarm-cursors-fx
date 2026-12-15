@@ -72,6 +72,40 @@ in parallel, then assemble them.
 
 </details>
 
+<details open>
+<summary>Modo (discontinued)</summary>
+
+```text
+How would an AI assistant in Modo build this piece?
+Use $swarm-cursors-fx to recreate Modo’s UI 1:1 on a webpage. Start with a single prompt.
+Have cursor teams trace outlines, extrude shapes and bevel edges. Then switch to the
+Shader Tree and assign materials one part at a time. Sync the sound effects to the
+animation and export it as a stereo MP4 and offline HTML.
+```
+
+![Cursor teams model the Bluecat scene and apply materials in the Shader Tree in a recreation of Modo’s UI.](media/modo-demo.webp)
+
+[Full Modo demo · Bluecat · 38 seconds · MP4](https://github.com/AIGODLIKE/swarm-cursors-fx/raw/refs/heads/main/media/modo-demo.mp4)
+
+</details>
+
+<details open>
+<summary>Softimage (discontinued)</summary>
+
+```text
+Imagine an AI node in Softimage’s ICE Tree.
+Use $swarm-cursors-fx to recreate Softimage’s UI 1:1 on a webpage. Have one cursor team
+wire nodes in the panel below while another positions and adjusts parts in the viewport.
+With each connection, show a change in the geometry, materials or lighting.
+Sync sound effects to the connections and placements. Export a stereo MP4 and offline HTML.
+```
+
+![In a recreation of Softimage, cursors connect ICE Tree nodes as the white model in the viewport becomes the finished Bluecat scene.](media/softimage-demo.webp)
+
+[Full Softimage demo · Bluecat · 38 seconds · MP4](https://github.com/AIGODLIKE/swarm-cursors-fx/raw/refs/heads/main/media/softimage-demo.mp4)
+
+</details>
+
 <details>
 <summary>Cinematic reveal</summary>
 

@@ -30,6 +30,12 @@ COMFYUI_TERMS = {
     'README.ja.md': ('ウェブページ', 'ノード', 'プロンプト', '画像', 'モデル', '並行', '組み立て'),
     'README.ko.md': ('웹페이지', '노드', '프롬프트', '이미지', '모델', '병렬', '조립'),
 }
+DISCONTINUED = {
+    'README.md': ' (discontinued)',
+    'README.zh-CN.md': '（已停更）',
+    'README.ja.md': '（開発終了）',
+    'README.ko.md': ' (개발 종료)',
+}
 
 
 def prompts(text):
@@ -52,7 +58,7 @@ class BriefTests(unittest.TestCase):
                 self.assertIn('.blend', doc[doc.index(install):doc.index(first)])
                 for term in ('Blender', build, teamwork, 'UI'):
                     self.assertIn(term, first)
-                self.assertGreaterEqual(len(examples), 8)
+                self.assertGreaterEqual(len(examples), 10)
                 # Keep both short prompts independent of their sample footage.
                 godot_prompt, comfy_prompt, *other_examples = examples
                 for term in ('Godot', 'UI', *GODOT_TERMS[name]):
@@ -62,10 +68,17 @@ class BriefTests(unittest.TestCase):
                     self.assertIn(term, comfy_prompt)
                 self.assertNotIn('bluecat', comfy_prompt.lower())
                 sections = re.findall(r'<details(?: open)?>(.*?)</details>', doc, re.S)
-                self.assertGreaterEqual(len(sections), 2)
+                apps = ('Godot', 'ComfyUI', 'Modo', 'Softimage')
+                self.assertGreaterEqual(len(sections), len(apps))
                 demos = {'blender': doc[:doc.index(install)]}
-                for section, app, prompt in zip(sections, ('Godot', 'ComfyUI'), (godot_prompt, comfy_prompt)):
-                    self.assertIn(f'<summary>{app}</summary>', section)
+                for section, app, prompt in zip(sections, apps, examples):
+                    label = app
+                    if app in ('Modo', 'Softimage'):
+                        label += DISCONTINUED[name]
+                        self.assertIn('Shader Tree' if app == 'Modo' else 'ICE Tree', prompt)
+                        self.assertNotIn('bluecat', prompt.lower())
+                    self.assertIn(f'<summary>{label}</summary>', section)
+                    self.assertIn(app, prompt)
                     self.assertEqual(prompts(section), [prompt])
                     demos[app.lower()] = section
                 for demo, section in demos.items():

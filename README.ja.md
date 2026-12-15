@@ -72,6 +72,40 @@ ComfyUI と同じように、ノードを使ったワークフローにしてく
 
 </details>
 
+<details open>
+<summary>Modo（開発終了）</summary>
+
+```text
+もし Modo に AI アシスタントがあったら、この作品をどう作るでしょうか？
+$swarm-cursors-fx で Modo の UI をウェブページ上に 1:1 で再現し、プロンプトを一文入力するところから始めてください。
+カーソルが手分けして輪郭を描き、押し出しで立体にし、エッジを面取りします。
+次に Shader Tree に切り替え、パーツごとにマテリアルを割り当ててください。
+動きに効果音を合わせ、音声付き MP4 とオフラインで再生できる HTML にしてください。
+```
+
+![Modo を再現した画面で、カーソルが Bluecat のシーンをモデリングし、Shader Tree でマテリアルを割り当てる様子。](media/modo-demo.webp)
+
+[Modo デモ全編 · Bluecat · 38 秒 · MP4](https://github.com/AIGODLIKE/swarm-cursors-fx/raw/refs/heads/main/media/modo-demo.mp4)
+
+</details>
+
+<details open>
+<summary>Softimage（開発終了）</summary>
+
+```text
+もし Softimage の ICE Tree に AI ノードがあったら、という設定です。
+$swarm-cursors-fx で Softimage の UI をウェブページ上に 1:1 で再現してください。
+一方のチームが画面下部でノードをつなぐ間に、もう一方がビューポートでパーツを配置、調整します。
+線をつなぐたびに、対応する形状やマテリアル、照明が変化するようにしてください。
+接続や配置に効果音を合わせ、音声付き MP4 とオフラインで再生できる HTML にしてください。
+```
+
+![Softimage を再現した画面で、カーソルが ICE Tree のノードをつなぎ、白いモデルから Bluecat のシーンを仕上げる様子。](media/softimage-demo.webp)
+
+[Softimage デモ全編 · Bluecat · 38 秒 · MP4](https://github.com/AIGODLIKE/swarm-cursors-fx/raw/refs/heads/main/media/softimage-demo.mp4)
+
+</details>
+
 <details>
 <summary>映画のようなカメラワーク</summary>
 

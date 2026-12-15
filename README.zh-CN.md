@@ -69,6 +69,38 @@ UI 使用 Godot（本机没装 Godot，用网页写一个一模一样的 UI）�
 
 </details>
 
+<details open>
+<summary>Modo（已停更）</summary>
+
+```text
+如果 Modo 有了 AI 助手，会怎样搭建这个作品？
+用 $swarm-cursors-fx 在网页上 1:1 复刻 Modo 的 UI，从输入一句提示词开始。
+让蜂群光标分组拉出轮廓、挤出成形、给边缘倒角，再切到 Shader Tree，逐件赋予材质。
+配上同步音效，输出有声 MP4 和离线 HTML 网页。
+```
+
+![在模拟的 Modo 界面中，蜂群光标从轮廓开始建模，再通过 Shader Tree 为 Bluecat 场景添加材质。](media/modo-demo.webp)
+
+[Modo 完整演示 · Bluecat · 38 秒 · MP4](https://github.com/AIGODLIKE/swarm-cursors-fx/raw/refs/heads/main/media/modo-demo.mp4)
+
+</details>
+
+<details open>
+<summary>Softimage（已停更）</summary>
+
+```text
+想象一下，如果 Softimage 的 ICE Tree 里有一个 AI 节点。
+用 $swarm-cursors-fx 在网页上 1:1 复刻 Softimage 的 UI，让一组光标在下方连接节点，
+另一组在视口里摆放和调整部件。每接通一条线，就让对应的模型、材质或灯光发生变化。
+给连线和部件落位配上同步音效，输出有声 MP4 和离线 HTML 网页。
+```
+
+![在模拟的 Softimage 界面中，蜂群光标连接 ICE Tree 节点，视口里的 Bluecat 场景从白模逐步变为成品。](media/softimage-demo.webp)
+
+[Softimage 完整演示 · Bluecat · 38 秒 · MP4](https://github.com/AIGODLIKE/swarm-cursors-fx/raw/refs/heads/main/media/softimage-demo.mp4)
+
+</details>
+
 <details>
 <summary>电影感构建</summary>
 
