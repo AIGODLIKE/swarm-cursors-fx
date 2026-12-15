@@ -42,19 +42,15 @@ Blender の UI をウェブページ上に見た目どおり 1:1 で再現し、
 ## ほかのアイデア
 
 <details open>
-<summary>Godot · 白いモデルからスクリプトで動く街へ</summary>
+<summary>Godot</summary>
 
 ```text
-この PC には Godot が入っていないので、$swarm-cursors-fx を使って
-Godot エディターの UI をウェブページ上に 1:1 で再現してください。
-白い無着色のモデルから始め、カーソルを 24 個に増やしてください。
-各カーソルの横に「組み立て中」「コーディング中」「テスト中」と現在の状態を表示してください。
-一方のチームが街を組み立てる間に、別のチームがスクリプトエディターで GDScript を書きます。
-テスト担当が「実行」を押すと、通りのネオン看板が順に点灯するようにしてください。
-動きに効果音を合わせ、同じ映像をステレオ音声付きの MP4 とオフラインで再生できる単一の HTML にしてください。
+Godot の UI を使ってください。この PC には Godot が入っていないので、ウェブページ上に同じ UI を再現してください。
+プログラミングの要素も入れて、カーソルの数を増やし、それぞれに状態を表示してください。
+白いモデルから始めて、動画とウェブページを作成してください。
 ```
 
-![再現された Godot エディターで、状態ラベル付きのカーソルが GDScript を書き、白いモデルから Bluecat の街とキャラクターを仕上げる様子。](media/godot-demo.webp)
+![再現した Godot の画面で、状態を表示したカーソルがコードを書き、白いモデルから Bluecat が完成するまでの様子。](media/godot-demo.webp)
 
 [Godot デモ全編 · Bluecat · 47 秒 · MP4](https://github.com/AIGODLIKE/swarm-cursors-fx/raw/refs/heads/main/media/godot-demo.mp4)
 

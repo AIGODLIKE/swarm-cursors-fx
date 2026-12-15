@@ -41,17 +41,15 @@ Blender 只是一个例子。你也可以使用来自 Maya、Cinema 4D、Houdini
 ## 更多 idea
 
 <details open>
-<summary>Godot · 从白模到脚本联动</summary>
+<summary>Godot</summary>
 
 ```text
-本机没装 Godot，请用 $swarm-cursors-fx 在网页上 1:1 复刻 Godot 编辑器的 UI。
-从白模开始，把蜂群增加到 24 枚光标，每枚光标旁都实时标注状态：搭建中、编程中或测试中。
-一组光标搭建城市，另一组同时在脚本编辑器里编写 GDScript。
-测试组点击「运行」后，让街道上的霓虹招牌依次亮起。
-配上同步音效，把同一段动画输出为带立体声的 MP4 和可离线播放的单文件 HTML 网页。
+UI 使用 Godot（本机没装 Godot，用网页写一个一模一样的 UI），并加入编程元素。
+增加指针数量，并在指针上标记状态。
+过程要从白模开始，然后生成视频和网页。
 ```
 
-![带状态标签的蜂群光标在复刻的 Godot 编辑器中编写 GDScript，从白模开始搭建城市和蓝猫角色。](media/godot-demo.webp)
+![带状态标签的指针在复刻的 Godot 界面中编写脚本，展示 Bluecat 从白模到成品的过程。](media/godot-demo.webp)
 
 [Godot 完整演示 · Bluecat · 47 秒 · MP4](https://github.com/AIGODLIKE/swarm-cursors-fx/raw/refs/heads/main/media/godot-demo.mp4)
 

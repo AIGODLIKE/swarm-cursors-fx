@@ -42,19 +42,15 @@ GitHub에서 스킬을 설치할 수 있는 에이전트에게 다음 문장을 
 ## 더 많은 아이디어
 
 <details open>
-<summary>Godot · 흰색 모델에서 스크립트로 움직이는 도시까지</summary>
+<summary>Godot</summary>
 
 ```text
-이 컴퓨터에는 Godot이 설치되어 있지 않으니 $swarm-cursors-fx로
-Godot 편집기 UI를 웹페이지에 1:1로 재현해 주세요.
-재질을 입히지 않은 흰색 모델에서 시작해 커서를 24개로 늘려 주세요.
-각 커서 옆에 ‘조립 중’, ‘코딩 중’, ‘테스트 중’처럼 현재 상태를 실시간으로 표시해 주세요.
-한 팀이 도시를 조립하는 동안 다른 팀은 스크립트 편집기에서 GDScript를 작성합니다.
-테스트 팀이 ‘실행’을 누르면 거리의 네온사인이 하나씩 켜지게 해 주세요.
-동작에 효과음을 맞추고 같은 영상을 스테레오 MP4와 오프라인 재생용 단일 HTML 파일로 만들어 주세요.
+Godot UI를 사용해 주세요. 이 컴퓨터에는 Godot이 설치되어 있지 않으니 웹페이지에 똑같은 UI를 구현해 주세요.
+프로그래밍 요소를 넣고 커서 수를 늘려 각 커서에 상태를 표시해 주세요.
+흰색 모델에서 시작해 영상과 웹페이지를 만들어 주세요.
 ```
 
-![재현한 Godot 편집기에서 상태 표시가 달린 커서들이 GDScript를 작성하고 흰색 모델에서 시작해 Bluecat의 도시와 캐릭터를 완성하는 모습입니다.](media/godot-demo.webp)
+![재현한 Godot 화면에서 상태가 표시된 커서들이 코드를 작성하고 흰색 모델에서 시작해 Bluecat을 완성하는 모습입니다.](media/godot-demo.webp)
 
 [Godot 전체 데모 · Bluecat · 47초 · MP4](https://github.com/AIGODLIKE/swarm-cursors-fx/raw/refs/heads/main/media/godot-demo.mp4)
 

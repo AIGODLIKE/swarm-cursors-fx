@@ -18,6 +18,12 @@ LANGUAGE_NAMES = {
     'README.ja.md': '日本語',
     'README.ko.md': '한국어',
 }
+GODOT_TERMS = {
+    'README.md': ('programming', 'cursors', 'status', 'white model', 'video', 'webpage'),
+    'README.zh-CN.md': ('编程', '指针', '状态', '白模', '视频', '网页'),
+    'README.ja.md': ('プログラミング', 'カーソル', '状態', '白いモデル', '動画', 'ウェブページ'),
+    'README.ko.md': ('프로그래밍', '커서', '상태', '흰색 모델', '영상', '웹페이지'),
+}
 
 
 def prompts(text):
@@ -41,9 +47,12 @@ class BriefTests(unittest.TestCase):
                 for term in ('Blender', build, teamwork, 'UI'):
                     self.assertIn(term, first)
                 self.assertGreaterEqual(len(examples), 7)
-                for term in ('Godot', 'GDScript', 'UI'):
-                    self.assertIn(term, examples[0])
-                godot = doc[doc.index(examples[0]):doc.index(examples[1])]
+                # The short Godot brief is reusable, not a shot list for the demo.
+                godot_prompt, *other_examples = examples
+                for term in ('Godot', 'UI', *GODOT_TERMS[name]):
+                    self.assertIn(term, godot_prompt)
+                self.assertNotRegex(godot_prompt, r'(?i)bluecat|city|neon|城市|霓虹|街|ネオン|도시|네온|24')
+                godot = doc[doc.index(godot_prompt):doc.index(other_examples[0])]
                 for demo, section in (('blender', doc[:doc.index(install)]), ('godot', godot)):
                     self.assertIn(f'(media/{demo}-demo.webp)', section)
                     video = f'media/{demo}-demo.mp4'
@@ -51,7 +60,7 @@ class BriefTests(unittest.TestCase):
                     self.assertTrue((ROOT / video).is_file(), video)
                 for app in ('Cinema 4D', 'Photoshop', 'Houdini'):
                     self.assertTrue(any(app in example for example in examples))
-                for prompt in [first, *examples]:
+                for prompt in [first, *other_examples]:
                     for term in ('$swarm-cursors-fx', '1:1', 'MP4', 'HTML', offline):
                         self.assertIn(term, prompt)
                     self.assertRegex(prompt.lower(), sound)

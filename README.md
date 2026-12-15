@@ -42,18 +42,15 @@ and a standalone offline HTML page.
 ## More ideas
 
 <details open>
-<summary>Godot · From a white model to a scripted scene</summary>
+<summary>Godot</summary>
 
 ```text
-I don’t have Godot installed. Use $swarm-cursors-fx to recreate the Godot editor UI
-1:1 on a webpage. Start with an untextured white model. Increase the swarm to 24 cursors
-and give each one a live status label: Building, Coding, or Testing.
-Have one team assemble the city while another writes GDScript in the script editor.
-When the testing team clicks Run, light up the neon signs one by one.
-Sync the sound effects and export the same animation as a stereo MP4 and offline HTML.
+Use the Godot UI. I don’t have Godot installed, so recreate the same UI on a webpage.
+Include programming elements. Use more cursors and label each one with its status.
+Start with a white model, then generate a video and a webpage.
 ```
 
-![Cursors with status labels write GDScript and turn a white model into the finished Bluecat scene in a recreation of the Godot editor.](media/godot-demo.webp)
+![Cursors with status labels write code in a recreation of the Godot UI as Bluecat goes from a white model to the finished scene.](media/godot-demo.webp)
 
 [Full Godot demo · Bluecat · 47 seconds · MP4](https://github.com/AIGODLIKE/swarm-cursors-fx/raw/refs/heads/main/media/godot-demo.mp4)
 
