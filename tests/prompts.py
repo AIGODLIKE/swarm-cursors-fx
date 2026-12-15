@@ -12,6 +12,12 @@ LOCALES = {
     'README.ja.md': ('ゼロから', '同時', '音', 'オフライン'),
     'README.ko.md': ('처음부터', '동시에', '소리|효과음|사운드', '오프라인'),
 }
+LANGUAGE_NAMES = {
+    'README.md': 'English',
+    'README.zh-CN.md': '简体中文',
+    'README.ja.md': '日本語',
+    'README.ko.md': '한국어',
+}
 
 
 def prompts(text):
@@ -23,12 +29,25 @@ class BriefTests(unittest.TestCase):
         for name, (build, teamwork, sound, offline) in LOCALES.items():
             with self.subTest(readme=name):
                 doc = (ROOT / name).read_text(encoding='utf8')
+                navigation = ' · '.join(
+                    f'**{label}**' if name == target else f'[{label}]({target})'
+                    for target, label in LANGUAGE_NAMES.items()
+                )
+                self.assertIn(navigation, doc)
+                self.assertLess(doc.index('> [!WARNING]'), doc.index('media/blender-demo.webp'))
                 install, first, *examples = prompts(doc)
                 self.assertIn('github.com/AIGODLIKE/swarm-cursors-fx/tree/main/swarm-cursors-fx', install)
                 self.assertIn('.blend', doc[doc.index(install):doc.index(first)])
                 for term in ('Blender', build, teamwork, 'UI'):
                     self.assertIn(term, first)
-                self.assertGreaterEqual(len(examples), 6)
+                self.assertGreaterEqual(len(examples), 7)
+                for term in ('Godot', 'GDScript', 'UI'):
+                    self.assertIn(term, examples[0])
+                self.assertIn('media/bluecat-demo.webp', doc[doc.index(examples[0]):doc.index(examples[1])])
+                for demo in ('blender', 'bluecat'):
+                    video = f'media/{demo}-demo.mp4'
+                    self.assertIn(f'/raw/refs/heads/main/{video})', doc)
+                    self.assertTrue((ROOT / video).is_file(), video)
                 for app in ('Cinema 4D', 'Photoshop', 'Houdini'):
                     self.assertTrue(any(app in example for example in examples))
                 for prompt in [first, *examples]:
@@ -41,7 +60,7 @@ class BriefTests(unittest.TestCase):
                 self.assertIn('This is a video effect', doc)
                 self.assertIn('https://infheart.tripo3d.ai/', doc)
                 if name == 'README.md':
-                    self.assertNotRegex(doc, r'[\u3040-\u30ff\u4e00-\u9fff\uac00-\ud7af]')
+                    self.assertNotRegex(doc.replace(navigation, '', 1), r'[\u3040-\u30ff\u4e00-\u9fff\uac00-\ud7af]')
 
     def test_generic_defaults(self):
         # The interface uses double-quoted scalars. Check the actual invocation,

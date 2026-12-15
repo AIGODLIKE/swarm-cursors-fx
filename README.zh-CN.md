@@ -2,6 +2,9 @@
 
 [English](README.md) · **简体中文** · [日本語](README.ja.md) · [한국어](README.ko.md)
 
+> [!WARNING]
+> **用视频特效去欺骗他人是可耻的。**
+
 ![彩色光标在 Blender 中依次搭建城市、装配角色，再从灰模切换到完成画面。](media/blender-demo.webp)
 
 [Blender 完整演示 · 36 秒 · MP4](https://github.com/AIGODLIKE/swarm-cursors-fx/raw/refs/heads/main/media/blender-demo.mp4)
@@ -35,7 +38,24 @@ Blender 只是一个例子。你也可以使用来自 Maya、Cinema 4D、Houdini
 
 **1:1 指视觉还原，不是重写 Blender。** 想匹配某个版本或布局，可以附上一张对应的全窗口截图。内置的模拟布局只用于预览节奏。
 
-## 选择你想要的效果
+## 更多 idea
+
+<details open>
+<summary>Godot · 从白模到脚本联动</summary>
+
+```text
+本机没装 Godot，请用 $swarm-cursors-fx 在网页上 1:1 复刻 Godot 编辑器的 UI。
+从白模开始，把蜂群增加到 24 枚光标，每枚光标旁都实时标注状态：搭建中、编程中或测试中。
+一组光标搭建城市，另一组同时在脚本编辑器里编写 GDScript。
+测试组点击「运行」后，让街道上的霓虹招牌依次亮起。
+配上同步音效，把同一段动画输出为带立体声的 MP4 和可离线播放的单文件 HTML 网页。
+```
+
+**画面参考：Bluecat 的 Blender 版** · [完整演示 · 32 秒 · MP4](https://github.com/AIGODLIKE/swarm-cursors-fx/raw/refs/heads/main/media/bluecat-demo.mp4)
+
+![彩色光标在 Blender 里搭起钢梁和城市，再组装出坐在梁上的蓝猫角色。](media/bluecat-demo.webp)
+
+</details>
 
 <details>
 <summary>电影感构建</summary>

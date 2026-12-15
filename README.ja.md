@@ -2,6 +2,9 @@
 
 [English](README.md) · [简体中文](README.zh-CN.md) · **日本語** · [한국어](README.ko.md)
 
+> [!WARNING]
+> **映像効果を使って人を欺くのは恥ずべき行為です。**
+
 ![複数のカーソルが Blender で街とキャラクターを組み立て、グレーのモデルから完成画面に切り替える様子。](media/blender-demo.webp)
 
 [Blender デモ全編 · 36 秒 · MP4](https://github.com/AIGODLIKE/swarm-cursors-fx/raw/refs/heads/main/media/blender-demo.mp4)
@@ -36,7 +39,26 @@ Blender の UI をウェブページ上に見た目どおり 1:1 で再現し、
 
 **1:1 は画面の見た目を指し、編集機能の再実装ではありません。** 特定のバージョンやレイアウトを再現したい場合は、ウィンドウ全体のスクリーンショットも添付してください。内蔵の簡易画面はタイミングの確認用です。
 
-## 演出を選ぶ
+## ほかのアイデア
+
+<details open>
+<summary>Godot · 白いモデルからスクリプトで動く街へ</summary>
+
+```text
+この PC には Godot が入っていないので、$swarm-cursors-fx を使って
+Godot エディターの UI をウェブページ上に 1:1 で再現してください。
+白い無着色のモデルから始め、カーソルを 24 個に増やしてください。
+各カーソルの横に「組み立て中」「コーディング中」「テスト中」と現在の状態を表示してください。
+一方のチームが街を組み立てる間に、別のチームがスクリプトエディターで GDScript を書きます。
+テスト担当が「実行」を押すと、通りのネオン看板が順に点灯するようにしてください。
+動きに効果音を合わせ、同じ映像をステレオ音声付きの MP4 とオフラインで再生できる単一の HTML にしてください。
+```
+
+**参考映像：Bluecat の Blender 版** · [デモ全編 · 32 秒 · MP4](https://github.com/AIGODLIKE/swarm-cursors-fx/raw/refs/heads/main/media/bluecat-demo.mp4)
+
+![カラフルなカーソルが Blender で鉄骨と街を組み立て、梁に座る Bluecat を仕上げる様子。](media/bluecat-demo.webp)
+
+</details>
 
 <details>
 <summary>映画のようなカメラワーク</summary>

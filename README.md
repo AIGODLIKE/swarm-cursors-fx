@@ -1,6 +1,9 @@
 # swarm-cursors-fx
 
-**English** · [Simplified Chinese](README.zh-CN.md) · [Japanese](README.ja.md) · [Korean](README.ko.md)
+**English** · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · [한국어](README.ko.md)
+
+> [!WARNING]
+> **Using video effects to deceive others is shameful.**
 
 ![Colorful cursors assemble a city and a character in Blender, then switch from a gray model to the finished scene.](media/blender-demo.webp)
 
@@ -36,7 +39,25 @@ and a standalone offline HTML page.
 
 **1:1 means visual fidelity, not a functioning editor.** If you want a specific layout, attach a full-window screenshot of that version of Blender. The built-in mockup is only for timing previews.
 
-## Choose a look
+## More ideas
+
+<details open>
+<summary>Godot · From a white model to a scripted scene</summary>
+
+```text
+I don’t have Godot installed. Use $swarm-cursors-fx to recreate the Godot editor UI
+1:1 on a webpage. Start with an untextured white model. Increase the swarm to 24 cursors
+and give each one a live status label: Building, Coding, or Testing.
+Have one team assemble the city while another writes GDScript in the script editor.
+When the testing team clicks Run, light up the neon signs one by one.
+Sync the sound effects and export the same animation as a stereo MP4 and offline HTML.
+```
+
+**Visual reference: Bluecat in Blender** · [Full demo · 32 seconds · MP4](https://github.com/AIGODLIKE/swarm-cursors-fx/raw/refs/heads/main/media/bluecat-demo.mp4)
+
+![Colored cursors assemble a steel beam, a city and the Bluecat character in Blender.](media/bluecat-demo.webp)
+
+</details>
 
 <details>
 <summary>Cinematic reveal</summary>
@@ -164,4 +185,4 @@ Want to watch AI actually work in Blender, step by step? Try [InfHeartOS](https:
 
 Inspired by [Joel Califa’s Swarm](https://califa.github.io/swarm-site/) and [Dhvanil Patel’s Swarm Rebuild](https://github.com/DhvanilPatel/swarm-cursors). This is an independent implementation. It includes no code or media from either project.
 
-The original code and documentation are available under the [MIT License](LICENSE). The demo video, animated preview, your artwork, and third-party assets are not covered by this license. See the [attribution notice](swarm-cursors-fx/NOTICE.md).
+The original code and documentation are available under the [MIT License](LICENSE). Demo videos, animated previews, your artwork, and third-party assets are not covered by this license. See the [attribution notice](swarm-cursors-fx/NOTICE.md).

@@ -2,6 +2,9 @@
 
 [English](README.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · **한국어**
 
+> [!WARNING]
+> **영상 특수 효과로 다른 사람을 속이는 것은 부끄러운 일입니다.**
+
 ![여러 커서가 Blender에서 도시와 캐릭터를 조립한 뒤 회색 모델을 완성된 장면으로 전환하는 모습입니다.](media/blender-demo.webp)
 
 [Blender 전체 데모 · 36초 · MP4](https://github.com/AIGODLIKE/swarm-cursors-fx/raw/refs/heads/main/media/blender-demo.mp4)
@@ -36,7 +39,26 @@ GitHub에서 스킬을 설치할 수 있는 에이전트에게 다음 문장을 
 
 **1:1은 화면의 모습을 뜻하며 편집 기능을 구현한다는 뜻은 아닙니다.** 특정 버전이나 레이아웃을 원하면 전체 창을 캡처해서 함께 첨부하세요. 내장 모의 화면은 타이밍 확인용입니다.
 
-## 원하는 연출 고르기
+## 더 많은 아이디어
+
+<details open>
+<summary>Godot · 흰색 모델에서 스크립트로 움직이는 도시까지</summary>
+
+```text
+이 컴퓨터에는 Godot이 설치되어 있지 않으니 $swarm-cursors-fx로
+Godot 편집기 UI를 웹페이지에 1:1로 재현해 주세요.
+재질을 입히지 않은 흰색 모델에서 시작해 커서를 24개로 늘려 주세요.
+각 커서 옆에 ‘조립 중’, ‘코딩 중’, ‘테스트 중’처럼 현재 상태를 실시간으로 표시해 주세요.
+한 팀이 도시를 조립하는 동안 다른 팀은 스크립트 편집기에서 GDScript를 작성합니다.
+테스트 팀이 ‘실행’을 누르면 거리의 네온사인이 하나씩 켜지게 해 주세요.
+동작에 효과음을 맞추고 같은 영상을 스테레오 MP4와 오프라인 재생용 단일 HTML 파일로 만들어 주세요.
+```
+
+**참고 영상: Bluecat의 Blender 버전** · [전체 데모 · 32초 · MP4](https://github.com/AIGODLIKE/swarm-cursors-fx/raw/refs/heads/main/media/bluecat-demo.mp4)
+
+![여러 색의 커서가 Blender에서 철골과 도시를 조립하고 철골 위에 앉은 Bluecat을 완성하는 모습입니다.](media/bluecat-demo.webp)
+
+</details>
 
 <details>
 <summary>영화 같은 카메라 연출</summary>
