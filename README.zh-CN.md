@@ -51,9 +51,9 @@ Blender 只是一个例子。你也可以使用来自 Maya、Cinema 4D、Houdini
 配上同步音效，把同一段动画输出为带立体声的 MP4 和可离线播放的单文件 HTML 网页。
 ```
 
-**画面参考：Bluecat 的 Blender 版** · [完整演示 · 32 秒 · MP4](https://github.com/AIGODLIKE/swarm-cursors-fx/raw/refs/heads/main/media/bluecat-demo.mp4)
+![带状态标签的蜂群光标在复刻的 Godot 编辑器中编写 GDScript，从白模开始搭建城市和蓝猫角色。](media/godot-demo.webp)
 
-![彩色光标在 Blender 里搭起钢梁和城市，再组装出坐在梁上的蓝猫角色。](media/bluecat-demo.webp)
+[Godot 完整演示 · Bluecat · 47 秒 · MP4](https://github.com/AIGODLIKE/swarm-cursors-fx/raw/refs/heads/main/media/godot-demo.mp4)
 
 </details>
 

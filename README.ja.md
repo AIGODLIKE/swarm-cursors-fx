@@ -54,9 +54,9 @@ Godot エディターの UI をウェブページ上に 1:1 で再現してく�
 動きに効果音を合わせ、同じ映像をステレオ音声付きの MP4 とオフラインで再生できる単一の HTML にしてください。
 ```
 
-**参考映像：Bluecat の Blender 版** · [デモ全編 · 32 秒 · MP4](https://github.com/AIGODLIKE/swarm-cursors-fx/raw/refs/heads/main/media/bluecat-demo.mp4)
+![再現された Godot エディターで、状態ラベル付きのカーソルが GDScript を書き、白いモデルから Bluecat の街とキャラクターを仕上げる様子。](media/godot-demo.webp)
 
-![カラフルなカーソルが Blender で鉄骨と街を組み立て、梁に座る Bluecat を仕上げる様子。](media/bluecat-demo.webp)
+[Godot デモ全編 · Bluecat · 47 秒 · MP4](https://github.com/AIGODLIKE/swarm-cursors-fx/raw/refs/heads/main/media/godot-demo.mp4)
 
 </details>
 

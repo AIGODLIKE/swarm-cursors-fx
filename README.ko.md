@@ -54,9 +54,9 @@ Godot 편집기 UI를 웹페이지에 1:1로 재현해 주세요.
 동작에 효과음을 맞추고 같은 영상을 스테레오 MP4와 오프라인 재생용 단일 HTML 파일로 만들어 주세요.
 ```
 
-**참고 영상: Bluecat의 Blender 버전** · [전체 데모 · 32초 · MP4](https://github.com/AIGODLIKE/swarm-cursors-fx/raw/refs/heads/main/media/bluecat-demo.mp4)
+![재현한 Godot 편집기에서 상태 표시가 달린 커서들이 GDScript를 작성하고 흰색 모델에서 시작해 Bluecat의 도시와 캐릭터를 완성하는 모습입니다.](media/godot-demo.webp)
 
-![여러 색의 커서가 Blender에서 철골과 도시를 조립하고 철골 위에 앉은 Bluecat을 완성하는 모습입니다.](media/bluecat-demo.webp)
+[Godot 전체 데모 · Bluecat · 47초 · MP4](https://github.com/AIGODLIKE/swarm-cursors-fx/raw/refs/heads/main/media/godot-demo.mp4)
 
 </details>
 

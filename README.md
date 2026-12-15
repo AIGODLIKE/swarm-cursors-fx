@@ -53,9 +53,9 @@ When the testing team clicks Run, light up the neon signs one by one.
 Sync the sound effects and export the same animation as a stereo MP4 and offline HTML.
 ```
 
-**Visual reference: Bluecat in Blender** · [Full demo · 32 seconds · MP4](https://github.com/AIGODLIKE/swarm-cursors-fx/raw/refs/heads/main/media/bluecat-demo.mp4)
+![Cursors with status labels write GDScript and turn a white model into the finished Bluecat scene in a recreation of the Godot editor.](media/godot-demo.webp)
 
-![Colored cursors assemble a steel beam, a city and the Bluecat character in Blender.](media/bluecat-demo.webp)
+[Full Godot demo · Bluecat · 47 seconds · MP4](https://github.com/AIGODLIKE/swarm-cursors-fx/raw/refs/heads/main/media/godot-demo.mp4)
 
 </details>
 

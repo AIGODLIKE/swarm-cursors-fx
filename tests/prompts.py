@@ -43,10 +43,11 @@ class BriefTests(unittest.TestCase):
                 self.assertGreaterEqual(len(examples), 7)
                 for term in ('Godot', 'GDScript', 'UI'):
                     self.assertIn(term, examples[0])
-                self.assertIn('media/bluecat-demo.webp', doc[doc.index(examples[0]):doc.index(examples[1])])
-                for demo in ('blender', 'bluecat'):
+                godot = doc[doc.index(examples[0]):doc.index(examples[1])]
+                for demo, section in (('blender', doc[:doc.index(install)]), ('godot', godot)):
+                    self.assertIn(f'(media/{demo}-demo.webp)', section)
                     video = f'media/{demo}-demo.mp4'
-                    self.assertIn(f'/raw/refs/heads/main/{video})', doc)
+                    self.assertIn(f'/raw/refs/heads/main/{video})', section)
                     self.assertTrue((ROOT / video).is_file(), video)
                 for app in ('Cinema 4D', 'Photoshop', 'Houdini'):
                     self.assertTrue(any(app in example for example in examples))
