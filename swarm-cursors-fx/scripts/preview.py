@@ -7,6 +7,8 @@ import re
 import secrets
 import struct
 
+from ui_track import load_track
+
 
 def jpeg_size(data):
     # Skip metadata/quantization segments up to the first frame header.
@@ -120,6 +122,9 @@ def main():
     workspace.add_argument('--workspace', choices=['studio', 'blender'], help='draw a workspace (default: neutral studio)')
     workspace.add_argument('--frame', type=Path, help='full workspace screenshot to host the artwork')
     parser.add_argument('--slot', type=rectangle, help='destination x,y,width,height in --frame')
+    parser.add_argument('--ui-track', type=Path, help='JSON of measured controls, gestures and captured UI states')
+    parser.add_argument('--fidelity', choices=['native', 'reference', 'mock'],
+                        help='require this declared workspace source; never substitute a mock')
     parser.add_argument('--seed', type=int, help='replayable unsigned 32-bit seed')
     parser.add_argument('--style', choices=['random','sweep','radial','scatter'], default='random')
     parser.add_argument('--position', choices=['top-left','top-right','bottom-left','bottom-right'], default='top-left')
@@ -131,7 +136,10 @@ def main():
     if not 0 <= seed < 2**32:
         parser.error('Seed must be between 0 and 4294967295.')
     duration = args.seconds if args.seconds is not None else max(8, len(args.images)*5)
-    if not (2*len(args.images) <= duration <= 300):
+    if args.ui_track:
+        if args.seconds is None or not (2 <= duration <= 300):
+            parser.error('Specify --seconds (2 to 300) for a UI track.')
+    elif not (2*len(args.images) <= duration <= 300):
         parser.error('Allow at least two seconds per image and at most 300 seconds total.')
     if args.out.suffix.lower() != '.html':
         parser.error('--out must end in .html')
@@ -139,15 +147,23 @@ def main():
         lang, ui = player_ui(args.lang, args.labels)
         data = dict(lang=lang, ui=ui, seed=seed, style=args.style, position=args.position, seconds=duration,
                     **preflight(args))
+        if args.ui_track:
+            data['track'] = load_track(args.ui_track, data, duration, image)
+        captured = data['workspace'] in ('source', 'reference')
+        data['fidelity'] = data['track']['source'] if args.ui_track else ('reference' if captured else 'mock')
+        if args.fidelity and args.fidelity != data['fidelity']:
+            raise ValueError('Workspace source mismatch. For native, supply a native --ui-track with captures.')
         template = (ASSETS / 'player.html').read_text(encoding='utf8')
         template = template.replace('/*SWARM_WORKSPACE*/', (ASSETS / 'workspace.js').read_text(encoding='utf8'))
+        timeline = (ASSETS / 'ui_track.js').read_text(encoding='utf8') if args.ui_track else ''
+        template = template.replace('/*SWARM_TRACK*/', timeline)
         config = json.dumps(data, separators=(',', ':')).replace('<', r'\u003c')
         with args.out.open('x', encoding='utf8') as out:
             out.write(template.replace('/*SWARM_CONFIG*/null', config))
     except (OSError, ValueError) as e:
         parser.error(str(e))
     print(f'{args.out} | input UI={args.ui} (declared) | workspace={data["workspace"]} | '
-          f'lang={lang} | seed={seed} | style={args.style} | seconds={duration:g}')
+          f'fidelity={data["fidelity"]} (declared) | lang={lang} | seed={seed} | style={args.style} | seconds={duration:g}')
 
 
 if __name__ == '__main__':

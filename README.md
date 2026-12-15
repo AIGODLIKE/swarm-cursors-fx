@@ -10,7 +10,7 @@ Turn a project, model, or image into a short animation of colorful cursors build
 
 Blender is one example. You can also work with material from Maya, Cinema 4D, Houdini, ZBrush, Photoshop, Krita, Nuke, and other creative apps.
 
-The agent checks each image before placing cursors. It reuses a complete workspace, crops partial screenshots to the artwork, or places a standalone render inside a workspace. Only the viewport is revealed in stages. The demo uses custom cursor paths. It’s a video effect, not a recording of live editing or a reconstruction of the artist’s actual steps. Previews and exported videos display `This is a video effect` throughout.
+The agent checks each image before placing cursors. It reuses a complete workspace, crops partial screenshots to the artwork, or places a standalone render inside a workspace. Artwork changes stay inside the viewport; captured UI states can change in sync. The demo uses custom cursor paths. It’s a video effect, not a recording of live editing or a reconstruction of the artist’s actual steps. Previews and exported videos display `This is a video effect` throughout.
 
 ## Install with one prompt
 
@@ -133,6 +133,14 @@ python3 swarm-cursors-fx/scripts/preview.py final.jpg --ui none --workspace blen
 Open `preview.html` and click **Randomize** to try a new arrangement. Use the same input, style, and seed to replay a result. For multiple stages, replace `final.jpg` with `rough.png detail.png final.png` in that order. Keep the framing and aspect ratio consistent.
 
 The HTML file embeds your original images. Check what’s included before sharing it.
+
+### Use the actual app interface
+
+For a named app, start with authorized full-window captures. If the app is unavailable, supply a matching screenshot and any panel states you want to animate. The built-in Blender layout is a timing mockup, not a replica.
+
+> Use $swarm-cursors-fx with this project’s actual workspace. Have one cursor select the housing, another drag the bevel width, then switch to rendered shading. Keep the geometry and panel values in sync.
+
+`preview.py` accepts `--ui-track track.json --seconds 12` with full screenshots or a measured `--frame` and `--slot`. Use `--fidelity native` to require a track declared as native; this checks the declaration, not the authenticity of a screenshot. The optional `capture_blender.py` opens a separate Blender instance on a temporary project copy to capture Properties tabs. Other apps use the same track format with their own screenshots. [Capture workflow and JSON example](swarm-cursors-fx/references/ui-track.md).
 
 ## Prompts to try
 

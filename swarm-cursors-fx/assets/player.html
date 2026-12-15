@@ -30,6 +30,7 @@ function rng(seed){return ()=>{seed=(seed+0x6D2B79F5)>>>0;let r=Math.imul(seed^(
 let W,H,imgs,style,tracks,seed,seconds,clock=0,start,playing=false,request=0;
 let background,view,art;
 /*SWARM_WORKSPACE*/
+/*SWARM_TRACK*/
 // A sanity check, not an app classifier: look for runs of flat UI chrome
 // interrupted by repeated high-contrast glyphs, outside the declared artwork.
 function checkChrome(image, rect) {
@@ -77,6 +78,7 @@ function layout(){
  const scale=Math.min(1,1920/Math.max(source.width,source.height));
  W=c.width=builtIn?1600:Math.max(2,Math.round(source.width*scale/2)*2);
  H=c.height=builtIn?900:Math.max(2,Math.round(source.height*scale/2)*2);
+ if(cfg.track){W=c.width=source.width;H=c.height=source.height}
  if(builtIn)view=studioView;
  else {
   const [x,y,w,h]=cfg.slot||cfg.viewport;
@@ -97,7 +99,14 @@ function artwork(k){
 function arrange(s,kind){
  seed=s>>>0;const rnd=rng(seed);style=kind==='random'?styles[Math.floor(rnd()*styles.length)]:kind;
  const [left,top,W,H]=art;
- const N=4+Math.floor(rnd()*4),cols=Math.max(5,Math.round(11*W/Math.max(W,H))),rows=Math.max(5,Math.round(11*H/Math.max(W,H)));
+ const N=cfg.track?.roles.length??(4+Math.floor(rnd()*4));
+ if(cfg.track)planTrack(rnd);
+ else planTiles(rnd,N,left,top,W,H);
+ window.fxState={seed,style,count:N,seconds,inputUI:cfg.inputUI,workspace:cfg.workspace,fidelity:cfg.fidelity,view:[...view],art:[...art]};
+ $('#info').textContent=ui[style]+' · '+ui.count.replace('{n}',N)+' · #'+seed;
+}
+function planTiles(rnd,N,left,top,W,H){
+ const cols=Math.max(5,Math.round(11*W/Math.max(W,H))),rows=Math.max(5,Math.round(11*H/Math.max(W,H)));
  tracks=imgs.map(()=>{
   const offX=.36+rnd()*.28,offY=.36+rnd()*.28,reverse=rnd()>.5;
   let cells=[];
@@ -109,11 +118,15 @@ function arrange(s,kind){
   cells.sort((a,b)=>a.rank-b.rank);const result=Array.from({length:N},()=>[]);
   cells.forEach((cell,i)=>result[i%N].push(cell));return result;
  });
- window.fxState={seed,style,count:N,seconds,inputUI:cfg.inputUI,workspace:cfg.workspace,view:[...view],art:[...art]};$('#info').textContent=ui[style]+' · '+ui.count.replace('{n}',N)+' · #'+seed;
 }
 function pointer(x,y,index,press,opacity){g.save();g.globalAlpha=opacity;g.translate(x,y);let s=Math.max(W,H)/1350*(1-.16*press);g.scale(s,s);g.lineJoin='round';g.fillStyle=palette[index];g.strokeStyle='#fff';g.lineWidth=2.2;g.shadowColor='#000a';g.shadowBlur=4;g.shadowOffsetY=1;g.beginPath();g.moveTo(0,0);g.lineTo(8,27);g.lineTo(14,15);g.lineTo(25,11);g.closePath();g.fill();g.stroke();g.restore()}
 function draw(t){
  clock=Math.max(0,Math.min(seconds,t));$('#time').value=clock;
+ if(cfg.track)drawTrack(clock);
+ else drawTiles();
+ disclosure();
+}
+function drawTiles(){
  const k=Math.min(imgs.length-1,Math.floor(clock/seconds*imgs.length)),u=clock/seconds*imgs.length-k;
  const lead=builtIn?workspaceAt(k,u):null;
  if(!builtIn){box(0,0,W,H,'#202020');g.drawImage(background||imgs[k],0,0,W,H)}
@@ -142,6 +155,9 @@ function draw(t){
  g.restore();
  if(lead&&progressInView<0)pointer(...lead.at,0,lead.press,lead.opacity);
  else if(lead&&cursors[0]?.[2]===0)pointer(...cursors[0]);
+}
+function disclosure(){
+ const [vx,vy,vw,vh]=view;
  const text='This is a video effect',size=Math.min(vw/14,vh/4,Math.max(13,Math.max(W,H)/78)),pad=size*.6;
  g.font=`600 ${size}px Arial,sans-serif`;g.textBaseline='middle';g.textAlign='left';const bw=g.measureText(text).width+pad*2,bh=size*1.85;
  const x=vx+(cfg.position.endsWith('right')?vw-bw-pad:pad),y=vy+(cfg.position.startsWith('bottom')?vh-bh-pad:pad);
@@ -159,6 +175,7 @@ async function init(){
  if(cfg.inputUI!=='partial')imgs.forEach((im,i)=>{
   try{checkChrome(im,cfg.viewport)}catch(e){throw Error(`#${i+1}: ${e.message}`)}
  });
+ if(cfg.track)await loadPatches(mismatch);
  layout();
  $('#time').max=seconds;arrange(cfg.seed,cfg.style);draw(0);window.drawAt=t=>{pause();draw(t)};window.playFX=play;window.pauseFX=pause;
  window.remix=(s,kind='random')=>{pause();arrange(s,kind);draw(0);play()};

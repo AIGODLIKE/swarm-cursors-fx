@@ -106,6 +106,58 @@ async function run(browser) {
     window.remix(43);window.drawAt(4);const other=c.toDataURL();
     window.remix(42);window.drawAt(4);return before!==other&&before===c.toDataURL();
   }));
+  // A neutral fixture exercises the same path as real app captures; no host UI ships here.
+  const trackPath=join(dir,'track.json');
+  const spec={version:1,source:'native',app:'Paint',canvas:[960,540],initial:'empty',roles:['layout','paint'],
+    protect:[[55,150,24,24]],states:{
+      empty:{stage:0,targets:{show:[900,80,20,20]}},
+      edit:{stage:1,object:'A',panel:'Brush',targets:{size:[880,160,30,20]}},
+      drag:{stage:1,object:'A',panel:'Brush',layers:[{image:'patch.png',x:804,y:300}]},
+      done:{stage:2,object:'B',panel:'Color'}},
+    actions:[{start:.25,at:1,role:'layout',from:'empty',target:'show',to:'edit'},
+      {start:2,at:3,role:'paint',from:'edit',target:'size',to:'done',drag:[
+        {at:3.5,x:910,y:170,state:'drag'},{at:4,x:940,y:170}]}]};
+  writeFileSync(join(dir,'patch.png'),Buffer.from(await p.evaluate(()=>{
+    const canvas=document.createElement('canvas');canvas.width=canvas.height=20;
+    const ctx=canvas.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,20,20);
+    return canvas.toDataURL().split(',')[1];
+  }),'base64'));
+  const cmd=[early,image,'--ui','none','--frame',screen,'--slot','0,40,800,460',
+    '--ui-track',trackPath,'--seconds','6','--lang','en','--fidelity','native'];
+  for(const mutate of [s=>s.canvas[0]++,s=>s.actions[1].start=.8,s=>s.actions[0].target='size',
+    s=>s.actions[0].role='missing',s=>s.actions[1].from='empty',s=>s.actions[1].drag[1].x=960,
+    s=>s.states.drag.layers[0].y=530,s=>s.states.drag.layers[0].image='../patch.png',
+    s=>s.states.edit.stage=3,s=>s.actions[1].drag[0].at=4,s=>s.actions[1].drag[0].state='missing',
+    s=>s.protect[0][0]=-1,s=>s.source='reference',s=>s.states.empty.targets.show[0]=950]) {
+    const bad=structuredClone(spec);mutate(bad);writeFileSync(trackPath,JSON.stringify(bad));generate(cmd,true);
+  }
+  writeFileSync(trackPath,JSON.stringify(spec));
+  generate([early,'--ui','none','--workspace','blender','--fidelity','native'],true);
+  generate([early,image,'--ui','none','--ui-track',trackPath,'--seconds','6'],true);
+  const tracked=await open(cmd);assert.equal(tracked.count,2);assert.equal(tracked.fidelity,'native');
+  async function sample(t){
+    await draw(t);
+    return p.evaluate(()=>{
+      const c=document.querySelector('canvas'),g=c.getContext('2d');
+      const at=(x,y)=>[...g.getImageData(x,y,1,1).data].slice(0,3);
+      return {...fxState.ui,patch:at(809,305),protected:at(60,155),center:at(400,270),pixels:c.toDataURL()};
+    });
+  }
+  assert.equal((await sample(.95)).cursors[0].phase,'hover');
+  const hit=await sample(1);assert.deepEqual(hit.cursors[0].tip,[910,90]);assert.equal(hit.focus,'layout');
+  assert.deepEqual(hit.center,[255,0,0]);assert.deepEqual(hit.protected,[0,221,153]);
+  const drag=await sample(3.75);assert.deepEqual(drag.cursors[1].tip,[925,170]);
+  assert.equal(drag.cursors[1].phase,'drag');assert.deepEqual(drag.patch,[255,255,255]);
+  const final=await sample(6);assert.equal(final.object,'B');assert.equal(final.focus,null);
+  assert.deepEqual(final.patch,[34,34,34]);assert.deepEqual(final.center,[0,221,153]);
+  assert.ok(final.cursors.every(q=>!q.opacity));assert.deepEqual(await sample(3.75),drag);
+  await p.evaluate(()=>window.fxHideCursors=true);
+  assert.notEqual((await sample(3.75)).pixels,drag.pixels);
+  delete spec.protect;spec.initial='edit';delete spec.states.empty;spec.actions.shift();
+  writeFileSync(trackPath,JSON.stringify(spec));
+  await open([screen,screen,...full,'--ui-track',trackPath,'--seconds','5']);
+  assert.equal((await sample(4)).id,'done');
+  console.log('Passed: focus, state-specific controls, drag feedback, protected overlays, source locks and seeking');
   await p.setViewportSize({width:390,height:844});
   assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=390));
   assert.deepEqual(errors,[]);
