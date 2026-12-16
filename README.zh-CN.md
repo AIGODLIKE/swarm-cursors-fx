@@ -73,8 +73,7 @@ UI 使用 Godot（本机没装 Godot，用网页写一个一模一样的 UI）�
 <summary>Modo（已停更）</summary>
 
 ```text
-如果 Modo 有了 AI 助手，会怎样搭建这个作品？
-用 $swarm-cursors-fx 在网页上 1:1 复刻 Modo 的 UI，从输入一句提示词开始。
+用 $swarm-cursors-fx 在网页上 1:1 复刻 Modo 的 UI，演示这个模型的制作过程。
 让蜂群光标分组拉出轮廓、挤出成形、给边缘倒角，再切到 Shader Tree，逐件赋予材质。
 配上同步音效，输出有声 MP4 和离线 HTML 网页。
 ```
@@ -89,8 +88,7 @@ UI 使用 Godot（本机没装 Godot，用网页写一个一模一样的 UI）�
 <summary>Softimage（已停更）</summary>
 
 ```text
-想象一下，如果 Softimage 的 ICE Tree 里有一个 AI 节点。
-用 $swarm-cursors-fx 在网页上 1:1 复刻 Softimage 的 UI，让一组光标在下方连接节点，
+用 $swarm-cursors-fx 在网页上 1:1 复刻 Softimage 的 UI，让一组光标在 ICE Tree 中连接节点，
 另一组在视口里摆放和调整部件。每接通一条线，就让对应的模型、材质或灯光发生变化。
 给连线和部件落位配上同步音效，输出有声 MP4 和离线 HTML 网页。
 ```
@@ -105,8 +103,7 @@ UI 使用 Godot（本机没装 Godot，用网页写一个一模一样的 UI）�
 <summary>trueSpace（已停更）</summary>
 
 ```text
-如果一群 AI 能在 trueSpace 的 Shared Space 里一起建模，会是什么样？
-用 $swarm-cursors-fx 在网页上 1:1 复刻 trueSpace 的界面，从四视口布局开始。
+用 $swarm-cursors-fx 在网页上 1:1 复刻 trueSpace 的 Shared Space 界面，从四视口布局开始。
 让蜂群光标分组，同时搭建不同部件的白模，再从右侧材质库拖出材质球，给各自的部件上色。
 切回单视口，让各组把部件对齐、拼合，最后拉远镜头展示完整作品。
 给拖放和拼合配上同步音效，输出有声 MP4 和离线 HTML 网页。
@@ -117,6 +114,272 @@ UI 使用 Godot（本机没装 Godot，用网页写一个一模一样的 UI）�
 [trueSpace 完整演示 · Bluecat · 38 秒 · MP4](https://github.com/AIGODLIKE/swarm-cursors-fx/raw/refs/heads/main/media/truespace-demo.mp4)
 
 </details>
+
+### 建模与雕刻
+
+<details>
+<summary>Maya</summary>
+
+```text
+用 $swarm-cursors-fx 在网页上 1:1 复刻 Maya 的界面，让蜂群光标分步还原我提供的作品。
+一组光标在大纲视图里选取部件，另一组在视口里把它们吸附到位。
+转动部件时显示轴心，最后收起操纵柄，展示完整作品。
+配上与操作同步的音效，输出带立体声的 MP4 和可离线播放的单文件 HTML 网页。
+```
+
+![蜂群光标在模拟的 Maya 界面中分步还原 Bluecat 作品。](media/maya-demo.webp)
+
+[Maya 完整演示 · Bluecat · 25 秒 · MP4](https://github.com/AIGODLIKE/swarm-cursors-fx/raw/refs/heads/main/media/maya-demo.mp4)
+
+</details>
+
+<details>
+<summary>3ds Max</summary>
+
+```text
+用 $swarm-cursors-fx 在网页上 1:1 复刻 3ds Max 的界面，让蜂群光标分步还原我提供的作品。
+让几组光标分别调整不同部件的形体，另一组在修改器堆栈里调参数。
+依次关掉再打开各个修改器，让人看清每一步改变了哪里，最后展示成品。
+配上与操作同步的音效，输出带立体声的 MP4 和可离线播放的单文件 HTML 网页。
+```
+
+![蜂群光标在模拟的 3ds Max 界面中分步还原 Bluecat 作品。](media/3dsmax-demo.webp)
+
+[3ds Max 完整演示 · Bluecat · 25 秒 · MP4](https://github.com/AIGODLIKE/swarm-cursors-fx/raw/refs/heads/main/media/3dsmax-demo.mp4)
+
+</details>
+
+<details>
+<summary>Cinema 4D</summary>
+
+```text
+用 $swarm-cursors-fx 在网页上 1:1 复刻 Cinema 4D 的界面，让蜂群光标分步还原我提供的作品。
+让一组光标在对象管理器里整理层级，其他光标同时在视口里摆放对象。
+把材质球拖到对应对象上，松开鼠标的瞬间，让表面显出材质。
+配上与操作同步的音效，输出带立体声的 MP4 和可离线播放的单文件 HTML 网页。
+```
+
+![蜂群光标在模拟的 Cinema 4D 界面中分步还原 Bluecat 作品。](media/cinema4d-demo.webp)
+
+[Cinema 4D 完整演示 · Bluecat · 25 秒 · MP4](https://github.com/AIGODLIKE/swarm-cursors-fx/raw/refs/heads/main/media/cinema4d-demo.mp4)
+
+</details>
+
+<details>
+<summary>Houdini</summary>
+
+```text
+用 $swarm-cursors-fx 在网页上 1:1 复刻 Houdini 的界面，让蜂群光标分步还原我提供的作品。
+让几组光标并行搭建几何节点网络的不同分支，切换显示标记，逐支预览。
+最后把各分支接入 Merge 节点，调整视角，让合并后的完整结果正好填满视口。
+配上与操作同步的音效，输出带立体声的 MP4 和可离线播放的单文件 HTML 网页。
+```
+
+![蜂群光标在模拟的 Houdini 界面中分步还原 Bluecat 作品。](media/houdini-demo.webp)
+
+[Houdini 完整演示 · Bluecat · 25 秒 · MP4](https://github.com/AIGODLIKE/swarm-cursors-fx/raw/refs/heads/main/media/houdini-demo.mp4)
+
+</details>
+
+<details>
+<summary>ZBrush</summary>
+
+```text
+用 $swarm-cursors-fx 在网页上 1:1 复刻 ZBrush 的界面，让蜂群光标分步还原我提供的作品。
+让光标分组选取 SubTool，先用大笔刷推拉出整体轮廓。
+另一组沿边缘画遮罩、刻出细节，最后清除遮罩，转动模型展示成品。
+配上与操作同步的音效，输出带立体声的 MP4 和可离线播放的单文件 HTML 网页。
+```
+
+![蜂群光标在模拟的 ZBrush 界面中分步还原 Bluecat 作品。](media/zbrush-demo.webp)
+
+[ZBrush 完整演示 · Bluecat · 25 秒 · MP4](https://github.com/AIGODLIKE/swarm-cursors-fx/raw/refs/heads/main/media/zbrush-demo.mp4)
+
+</details>
+
+### 制图与曲面
+
+<details>
+<summary>AutoCAD</summary>
+
+```text
+用 $swarm-cursors-fx 在网页上 1:1 复刻 AutoCAD 的界面，让蜂群光标分步还原我提供的作品。
+让光标分组用多段线勾出主要轮廓，另一组开启对象捕捉，对齐端点。
+命令行同步显示当前命令，再逐层单独显示，最后合起来展示整张图。
+配上与操作同步的音效，输出带立体声的 MP4 和可离线播放的单文件 HTML 网页。
+```
+
+![蜂群光标在模拟的 AutoCAD 界面中分步还原 Bluecat 作品。](media/autocad-demo.webp)
+
+[AutoCAD 完整演示 · Bluecat · 25 秒 · MP4](https://github.com/AIGODLIKE/swarm-cursors-fx/raw/refs/heads/main/media/autocad-demo.mp4)
+
+</details>
+
+<details>
+<summary>SketchUp</summary>
+
+```text
+用 $swarm-cursors-fx 在网页上 1:1 复刻 SketchUp 的界面，让蜂群光标分步还原我提供的作品。
+让几组光标同时勾出闭合轮廓，形成面后用推拉工具拉出体积。
+沿推断辅助线对齐各组，最后环绕模型，让人看清它们如何衔接。
+配上与操作同步的音效，输出带立体声的 MP4 和可离线播放的单文件 HTML 网页。
+```
+
+![蜂群光标在模拟的 SketchUp 界面中分步还原 Bluecat 作品。](media/sketchup-demo.webp)
+
+[SketchUp 完整演示 · Bluecat · 25 秒 · MP4](https://github.com/AIGODLIKE/swarm-cursors-fx/raw/refs/heads/main/media/sketchup-demo.mp4)
+
+</details>
+
+<details>
+<summary>Rhino</summary>
+
+```text
+用 $swarm-cursors-fx 在网页上 1:1 复刻 Rhino 的界面，让蜂群光标分步还原我提供的作品。
+让多组光标在不同视图里画截面曲线、调控制点。
+按顺序选中曲线，用 Loft 放样出曲面，再从线框切到着色视图查看曲面走势。
+配上与操作同步的音效，输出带立体声的 MP4 和可离线播放的单文件 HTML 网页。
+```
+
+![蜂群光标在模拟的 Rhino 界面中分步还原 Bluecat 作品。](media/rhino-demo.webp)
+
+[Rhino 完整演示 · Bluecat · 25 秒 · MP4](https://github.com/AIGODLIKE/swarm-cursors-fx/raw/refs/heads/main/media/rhino-demo.mp4)
+
+</details>
+
+### 场景与动画
+
+<details>
+<summary>Unity</summary>
+
+```text
+用 $swarm-cursors-fx 在网页上 1:1 复刻 Unity 的界面，让蜂群光标分步还原我提供的作品。
+让一组光标从 Project 窗口拖入素材，另一组在 Inspector 里调位置、旋转和缩放。
+每次调整都在 Hierarchy 里高亮对应对象，最后按下播放键，切到 Game 视图。
+配上与操作同步的音效，输出带立体声的 MP4 和可离线播放的单文件 HTML 网页。
+```
+
+![蜂群光标在模拟的 Unity 界面中分步还原 Bluecat 作品。](media/unity-demo.webp)
+
+[Unity 完整演示 · Bluecat · 25 秒 · MP4](https://github.com/AIGODLIKE/swarm-cursors-fx/raw/refs/heads/main/media/unity-demo.mp4)
+
+</details>
+
+<details>
+<summary>Unreal Engine 6（概念界面）</summary>
+
+```text
+用 $swarm-cursors-fx 在网页上 1:1 复刻 Unreal Engine 6 的概念界面，让蜂群光标分步还原我提供的作品。
+让光标从内容浏览器拖入资源，另一组同时在细节面板里调整它们在关卡中的位置。
+选中的对象在大纲里同步高亮，最后从无光照视图切换到光照视图，展示成品。
+配上与操作同步的音效，输出带立体声的 MP4 和可离线播放的单文件 HTML 网页。
+```
+
+![蜂群光标在Unreal Engine 6 的概念界面中分步还原 Bluecat 作品。](media/ue6-demo.webp)
+
+[Unreal Engine 6 概念界面完整演示 · Bluecat · 25 秒 · MP4](https://github.com/AIGODLIKE/swarm-cursors-fx/raw/refs/heads/main/media/ue6-demo.mp4)
+
+</details>
+
+<details>
+<summary>MikuMikuDance (MMD)</summary>
+
+```text
+用 $swarm-cursors-fx 在网页上 1:1 复刻 MikuMikuDance (MMD) 的界面，让蜂群光标分步还原我提供的作品。
+让一组光标摆出关键姿势，另一组同时为镜头和灯光登记关键帧。
+拖动插值曲线调整节奏，来回拖动时间轴检查过渡，再隐藏辅助线播放整段动作。
+配上与操作同步的音效，输出带立体声的 MP4 和可离线播放的单文件 HTML 网页。
+```
+
+![蜂群光标在模拟的 MikuMikuDance (MMD) 界面中分步还原 Bluecat 作品。](media/mmd-demo.webp)
+
+[MikuMikuDance (MMD) 完整演示 · Bluecat · 25 秒 · MP4](https://github.com/AIGODLIKE/swarm-cursors-fx/raw/refs/heads/main/media/mmd-demo.mp4)
+
+</details>
+
+### 绘制、特效与剪辑
+
+<details>
+<summary>Photoshop</summary>
+
+```text
+用 $swarm-cursors-fx 在网页上 1:1 复刻 Photoshop 的界面，让蜂群光标分步还原我提供的作品。
+让光标分组在各自的图层蒙版上涂抹，逐区显出画面。
+蒙版缩略图随笔触同步更新，最后切换调整图层的可见性，对比调色前后的效果。
+配上与操作同步的音效，输出带立体声的 MP4 和可离线播放的单文件 HTML 网页。
+```
+
+![蜂群光标在模拟的 Photoshop 界面中分步还原 Bluecat 作品。](media/photoshop-demo.webp)
+
+[Photoshop 完整演示 · Bluecat · 25 秒 · MP4](https://github.com/AIGODLIKE/swarm-cursors-fx/raw/refs/heads/main/media/photoshop-demo.mp4)
+
+</details>
+
+<details>
+<summary>Aseprite</summary>
+
+```text
+用 $swarm-cursors-fx 在网页上 1:1 复刻 Aseprite 的界面，让蜂群光标分步还原我提供的作品。
+放大到能看清像素网格，让一组光标从调色板选色，其他光标分区铺色、修整边缘。
+时间轴上同步高亮当前帧的对应格子，最后回到原始大小展示像素画。
+配上与操作同步的音效，输出带立体声的 MP4 和可离线播放的单文件 HTML 网页。
+```
+
+![蜂群光标在模拟的 Aseprite 界面中分步还原 Bluecat 作品。](media/aseprite-demo.webp)
+
+[Aseprite 完整演示 · Bluecat · 25 秒 · MP4](https://github.com/AIGODLIKE/swarm-cursors-fx/raw/refs/heads/main/media/aseprite-demo.mp4)
+
+</details>
+
+<details>
+<summary>IlluGen</summary>
+
+```text
+用 $swarm-cursors-fx 在网页上 1:1 复刻 IlluGen 的界面，让蜂群光标分步还原我提供的作品。
+让几组光标在节点图里连接噪声和遮罩，另一组同时调整渐变颜色与混合强度。
+每接通一个节点就更新纹理预览，最后把效果叠到我提供的素材上。
+配上与操作同步的音效，输出带立体声的 MP4 和可离线播放的单文件 HTML 网页。
+```
+
+![蜂群光标在模拟的 IlluGen 界面中分步还原 Bluecat 作品。](media/illugen-demo.webp)
+
+[IlluGen 完整演示 · Bluecat · 25 秒 · MP4](https://github.com/AIGODLIKE/swarm-cursors-fx/raw/refs/heads/main/media/illugen-demo.mp4)
+
+</details>
+
+<details>
+<summary>After Effects</summary>
+
+```text
+用 $swarm-cursors-fx 在网页上 1:1 复刻 After Effects 的界面，让蜂群光标分步还原我提供的作品。
+让一组光标在时间轴上错开各图层的入场时间，另一组给位置和不透明度打关键帧。
+在图表编辑器里拉动曲线手柄调节缓动，最后完整播放一次合成。
+配上与操作同步的音效，输出带立体声的 MP4 和可离线播放的单文件 HTML 网页。
+```
+
+![蜂群光标在模拟的 After Effects 界面中分步还原 Bluecat 作品。](media/aftereffects-demo.webp)
+
+[After Effects 完整演示 · Bluecat · 25 秒 · MP4](https://github.com/AIGODLIKE/swarm-cursors-fx/raw/refs/heads/main/media/aftereffects-demo.mp4)
+
+</details>
+
+<details>
+<summary>VideoStudio</summary>
+
+```text
+用 $swarm-cursors-fx 在网页上 1:1 复刻 VideoStudio 的界面，让蜂群光标分步还原我提供的作品。
+让几组光标从素材库拖出片段，分别放上不同轨道，裁掉多余部分并对齐剪切点。
+跟着音频波形调整剪辑节奏，最后在预览窗口连贯播放剪好的片段。
+配上与操作同步的音效，输出带立体声的 MP4 和可离线播放的单文件 HTML 网页。
+```
+
+![蜂群光标在模拟的 VideoStudio 界面中分步还原 Bluecat 作品。](media/videostudio-demo.webp)
+
+[VideoStudio 完整演示 · Bluecat · 25 秒 · MP4](https://github.com/AIGODLIKE/swarm-cursors-fx/raw/refs/heads/main/media/videostudio-demo.mp4)
+
+</details>
+
+### 更多演出方式
 
 <details>
 <summary>电影感构建</summary>

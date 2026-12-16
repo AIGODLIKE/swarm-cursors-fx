@@ -76,8 +76,7 @@ in parallel, then assemble them.
 <summary>Modo (discontinued)</summary>
 
 ```text
-How would an AI assistant in Modo build this piece?
-Use $swarm-cursors-fx to recreate Modo’s UI 1:1 on a webpage. Start with a single prompt.
+Use $swarm-cursors-fx to recreate Modo’s UI 1:1 on a webpage.
 Have cursor teams trace outlines, extrude shapes and bevel edges. Then switch to the
 Shader Tree and assign materials one part at a time. Sync the sound effects to the
 animation and export it as a stereo MP4 and offline HTML.
@@ -93,9 +92,8 @@ animation and export it as a stereo MP4 and offline HTML.
 <summary>Softimage (discontinued)</summary>
 
 ```text
-Imagine an AI node in Softimage’s ICE Tree.
 Use $swarm-cursors-fx to recreate Softimage’s UI 1:1 on a webpage. Have one cursor team
-wire nodes in the panel below while another positions and adjusts parts in the viewport.
+wire nodes in the ICE Tree while another positions and adjusts parts in the viewport.
 With each connection, show a change in the geometry, materials or lighting.
 Sync sound effects to the connections and placements. Export a stereo MP4 and offline HTML.
 ```
@@ -110,8 +108,7 @@ Sync sound effects to the connections and placements. Export a stereo MP4 and of
 <summary>trueSpace (discontinued)</summary>
 
 ```text
-What if a team of AI artists could model together in trueSpace’s Shared Space?
-Use $swarm-cursors-fx to recreate the trueSpace UI 1:1 on a webpage. Start with four
+Use $swarm-cursors-fx to recreate trueSpace’s Shared Space UI 1:1 on a webpage. Start with four
 viewports. Have cursor teams model different parts in parallel, starting in plain white.
 Drag material spheres from the library on the right onto the parts. Switch to a single
 viewport, align the pieces and snap them together. Pull back to show the finished work.
@@ -123,6 +120,288 @@ Sync sound effects to each drop and snap. Export a stereo MP4 and offline HTML.
 [Full trueSpace demo · Bluecat · 38 seconds · MP4](https://github.com/AIGODLIKE/swarm-cursors-fx/raw/refs/heads/main/media/truespace-demo.mp4)
 
 </details>
+
+### Modeling and sculpting
+
+<details>
+<summary>Maya</summary>
+
+```text
+Use $swarm-cursors-fx to recreate the Maya UI 1:1 on a webpage.
+Show a swarm of cursors building my project. Have one cursor team pick parts in the
+Outliner while another snaps them into place. Show each pivot as the part turns, then
+hide the handles to reveal the result.
+Sync sound to the actions. Export a stereo MP4 and a single offline HTML file.
+```
+
+![A swarm of cursors builds Bluecat in a simulated Maya workspace.](media/maya-demo.webp)
+
+[Full Maya demo · Bluecat · 25 seconds · MP4](https://github.com/AIGODLIKE/swarm-cursors-fx/raw/refs/heads/main/media/maya-demo.mp4)
+
+</details>
+
+<details>
+<summary>3ds Max</summary>
+
+```text
+Use $swarm-cursors-fx to recreate the 3ds Max UI 1:1 on a webpage.
+Show a swarm of cursors building my project. Have cursor teams shape separate parts
+while others adjust the modifier stack. Toggle each modifier off and on so its effect is
+clear before showing the final model.
+Sync sound to the actions. Export a stereo MP4 and a single offline HTML file.
+```
+
+![A swarm of cursors builds Bluecat in a simulated 3ds Max workspace.](media/3dsmax-demo.webp)
+
+[Full 3ds Max demo · Bluecat · 25 seconds · MP4](https://github.com/AIGODLIKE/swarm-cursors-fx/raw/refs/heads/main/media/3dsmax-demo.mp4)
+
+</details>
+
+<details>
+<summary>Cinema 4D</summary>
+
+```text
+Use $swarm-cursors-fx to recreate the Cinema 4D UI 1:1 on a webpage.
+Show a swarm of cursors building my project. Have one team arrange objects in the Object
+Manager while others place them in the viewport. Drag material swatches onto the objects
+and show each surface change on contact.
+Sync sound to the actions. Export a stereo MP4 and a single offline HTML file.
+```
+
+![A swarm of cursors builds Bluecat in a simulated Cinema 4D workspace.](media/cinema4d-demo.webp)
+
+[Full Cinema 4D demo · Bluecat · 25 seconds · MP4](https://github.com/AIGODLIKE/swarm-cursors-fx/raw/refs/heads/main/media/cinema4d-demo.mp4)
+
+</details>
+
+<details>
+<summary>Houdini</summary>
+
+```text
+Use $swarm-cursors-fx to recreate the Houdini UI 1:1 on a webpage.
+Show a swarm of cursors building my project. Let teams build separate branches of a
+geometry network and preview each with its display flag. Have the cursors wire them into
+a Merge node and frame the combined result.
+Sync sound to the actions. Export a stereo MP4 and a single offline HTML file.
+```
+
+![A swarm of cursors builds Bluecat in a simulated Houdini workspace.](media/houdini-demo.webp)
+
+[Full Houdini demo · Bluecat · 25 seconds · MP4](https://github.com/AIGODLIKE/swarm-cursors-fx/raw/refs/heads/main/media/houdini-demo.mp4)
+
+</details>
+
+<details>
+<summary>ZBrush</summary>
+
+```text
+Use $swarm-cursors-fx to recreate the ZBrush UI 1:1 on a webpage.
+Show a swarm of cursors building my project. Have cursors select SubTools and use broad
+brush strokes to establish the silhouette. Let other teams mask edges and refine the
+forms. Clear the masks for the final turntable.
+Sync sound to the actions. Export a stereo MP4 and a single offline HTML file.
+```
+
+![A swarm of cursors builds Bluecat in a simulated ZBrush workspace.](media/zbrush-demo.webp)
+
+[Full ZBrush demo · Bluecat · 25 seconds · MP4](https://github.com/AIGODLIKE/swarm-cursors-fx/raw/refs/heads/main/media/zbrush-demo.mp4)
+
+</details>
+
+### CAD and surfaces
+
+<details>
+<summary>AutoCAD</summary>
+
+```text
+Use $swarm-cursors-fx to recreate the AutoCAD UI 1:1 on a webpage.
+Show a swarm of cursors building my project. Have cursors trace the main outlines as
+polylines while others snap the endpoints together. Show the active command on the
+command line and isolate each layer before revealing the drawing.
+Sync sound to the actions. Export a stereo MP4 and a single offline HTML file.
+```
+
+![A swarm of cursors builds Bluecat in a simulated AutoCAD workspace.](media/autocad-demo.webp)
+
+[Full AutoCAD demo · Bluecat · 25 seconds · MP4](https://github.com/AIGODLIKE/swarm-cursors-fx/raw/refs/heads/main/media/autocad-demo.mp4)
+
+</details>
+
+<details>
+<summary>SketchUp</summary>
+
+```text
+Use $swarm-cursors-fx to recreate the SketchUp UI 1:1 on a webpage.
+Show a swarm of cursors building my project. Let cursor teams close outlines into faces,
+then pull them into shape with Push/Pull. Use inference guides to line up groups and
+orbit the view to check the fit.
+Sync sound to the actions. Export a stereo MP4 and a single offline HTML file.
+```
+
+![A swarm of cursors builds Bluecat in a simulated SketchUp workspace.](media/sketchup-demo.webp)
+
+[Full SketchUp demo · Bluecat · 25 seconds · MP4](https://github.com/AIGODLIKE/swarm-cursors-fx/raw/refs/heads/main/media/sketchup-demo.mp4)
+
+</details>
+
+<details>
+<summary>Rhino</summary>
+
+```text
+Use $swarm-cursors-fx to recreate the Rhino UI 1:1 on a webpage.
+Show a swarm of cursors building my project. Have cursor teams draw section curves and
+adjust control points in different views. Loft through the curves in order, then switch
+from wireframe to shaded view to inspect the surface.
+Sync sound to the actions. Export a stereo MP4 and a single offline HTML file.
+```
+
+![A swarm of cursors builds Bluecat in a simulated Rhino workspace.](media/rhino-demo.webp)
+
+[Full Rhino demo · Bluecat · 25 seconds · MP4](https://github.com/AIGODLIKE/swarm-cursors-fx/raw/refs/heads/main/media/rhino-demo.mp4)
+
+</details>
+
+### Scene layout and animation
+
+<details>
+<summary>Unity</summary>
+
+```text
+Use $swarm-cursors-fx to recreate the Unity UI 1:1 on a webpage.
+Show a swarm of cursors building my project. Have one cursor team drag assets from
+Project into the Scene view while another edits Transforms in the Inspector. Highlight
+the matching Hierarchy entry for each change, then press Play to show the Game view.
+Sync sound to the actions. Export a stereo MP4 and a single offline HTML file.
+```
+
+![A swarm of cursors builds Bluecat in a simulated Unity workspace.](media/unity-demo.webp)
+
+[Full Unity demo · Bluecat · 25 seconds · MP4](https://github.com/AIGODLIKE/swarm-cursors-fx/raw/refs/heads/main/media/unity-demo.mp4)
+
+</details>
+
+<details>
+<summary>Unreal Engine 6 (concept UI)</summary>
+
+```text
+Use $swarm-cursors-fx to recreate the Unreal Engine 6 concept UI 1:1 on a webpage.
+Show a swarm of cursors building my project. Have cursors drag assets from the Content
+Browser into the level while another team positions them in Details. Highlight each
+selection in the Outliner and switch from unlit to lit view for the reveal.
+Sync sound to the actions. Export a stereo MP4 and a single offline HTML file.
+```
+
+![A swarm of cursors builds Bluecat in a concept workspace for Unreal Engine 6.](media/ue6-demo.webp)
+
+[Full Unreal Engine 6 (concept UI) demo · Bluecat · 25 seconds · MP4](https://github.com/AIGODLIKE/swarm-cursors-fx/raw/refs/heads/main/media/ue6-demo.mp4)
+
+</details>
+
+<details>
+<summary>MikuMikuDance (MMD)</summary>
+
+```text
+Use $swarm-cursors-fx to recreate the MikuMikuDance (MMD) UI 1:1 on a webpage.
+Show a swarm of cursors building my project. Have one team of cursors set key poses
+while others register camera and lighting keyframes. Adjust the interpolation curves,
+scrub between poses, then play the motion without overlays.
+Sync sound to the actions. Export a stereo MP4 and a single offline HTML file.
+```
+
+![A swarm of cursors builds Bluecat in a simulated MikuMikuDance (MMD) workspace.](media/mmd-demo.webp)
+
+[Full MikuMikuDance (MMD) demo · Bluecat · 25 seconds · MP4](https://github.com/AIGODLIKE/swarm-cursors-fx/raw/refs/heads/main/media/mmd-demo.mp4)
+
+</details>
+
+### Drawing, effects and editing
+
+<details>
+<summary>Photoshop</summary>
+
+```text
+Use $swarm-cursors-fx to recreate the Photoshop UI 1:1 on a webpage.
+Show a swarm of cursors building my project. Let cursor teams reveal different parts of
+the artwork by painting on layer masks. Show each mask thumbnail changing with the
+strokes. Toggle the adjustment layers to compare the colors.
+Sync sound to the actions. Export a stereo MP4 and a single offline HTML file.
+```
+
+![A swarm of cursors builds Bluecat in a simulated Photoshop workspace.](media/photoshop-demo.webp)
+
+[Full Photoshop demo · Bluecat · 25 seconds · MP4](https://github.com/AIGODLIKE/swarm-cursors-fx/raw/refs/heads/main/media/photoshop-demo.mp4)
+
+</details>
+
+<details>
+<summary>Aseprite</summary>
+
+```text
+Use $swarm-cursors-fx to recreate the Aseprite UI 1:1 on a webpage.
+Show a swarm of cursors building my project. Zoom in to the pixel grid. Have one team
+pick palette colors as others block in shapes and refine edges. Show the active cel on
+the timeline, then zoom back to actual size to reveal the pixel art.
+Sync sound to the actions. Export a stereo MP4 and a single offline HTML file.
+```
+
+![A swarm of cursors builds Bluecat in a simulated Aseprite workspace.](media/aseprite-demo.webp)
+
+[Full Aseprite demo · Bluecat · 25 seconds · MP4](https://github.com/AIGODLIKE/swarm-cursors-fx/raw/refs/heads/main/media/aseprite-demo.mp4)
+
+</details>
+
+<details>
+<summary>IlluGen</summary>
+
+```text
+Use $swarm-cursors-fx to recreate the IlluGen UI 1:1 on a webpage.
+Show a swarm of cursors building my project. Have cursor teams connect Noise and Mask
+nodes while others tune the Gradient and Blend settings. Update the texture preview with
+each connection, then show the result on the supplied artwork.
+Sync sound to the actions. Export a stereo MP4 and a single offline HTML file.
+```
+
+![A swarm of cursors builds Bluecat in a simulated IlluGen workspace.](media/illugen-demo.webp)
+
+[Full IlluGen demo · Bluecat · 25 seconds · MP4](https://github.com/AIGODLIKE/swarm-cursors-fx/raw/refs/heads/main/media/illugen-demo.mp4)
+
+</details>
+
+<details>
+<summary>After Effects</summary>
+
+```text
+Use $swarm-cursors-fx to recreate the After Effects UI 1:1 on a webpage.
+Show a swarm of cursors building my project. Have one team stagger layers in the
+timeline while others keyframe position and opacity. Shape the easing in the Graph
+Editor and let the composition play through once without stopping.
+Sync sound to the actions. Export a stereo MP4 and a single offline HTML file.
+```
+
+![A swarm of cursors builds Bluecat in a simulated After Effects workspace.](media/aftereffects-demo.webp)
+
+[Full After Effects demo · Bluecat · 25 seconds · MP4](https://github.com/AIGODLIKE/swarm-cursors-fx/raw/refs/heads/main/media/aftereffects-demo.mp4)
+
+</details>
+
+<details>
+<summary>VideoStudio</summary>
+
+```text
+Use $swarm-cursors-fx to recreate the VideoStudio UI 1:1 on a webpage.
+Show a swarm of cursors building my project. Have cursor teams drag media from the
+library onto separate tracks, trim the clips and line up the cuts. Use the audio
+waveform to time the edits, then play the sequence in the preview window.
+Sync sound to the actions. Export a stereo MP4 and a single offline HTML file.
+```
+
+![A swarm of cursors builds Bluecat in a simulated VideoStudio workspace.](media/videostudio-demo.webp)
+
+[Full VideoStudio demo · Bluecat · 25 seconds · MP4](https://github.com/AIGODLIKE/swarm-cursors-fx/raw/refs/heads/main/media/videostudio-demo.mp4)
+
+</details>
+
+### More ways to stage the build
 
 <details>
 <summary>Cinematic reveal</summary>

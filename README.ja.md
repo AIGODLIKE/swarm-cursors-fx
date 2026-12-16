@@ -76,8 +76,7 @@ ComfyUI と同じように、ノードを使ったワークフローにしてく
 <summary>Modo（開発終了）</summary>
 
 ```text
-もし Modo に AI アシスタントがあったら、この作品をどう作るでしょうか？
-$swarm-cursors-fx で Modo の UI をウェブページ上に 1:1 で再現し、プロンプトを一文入力するところから始めてください。
+$swarm-cursors-fx で Modo の UI をウェブ上に 1:1 で再現し、モデリングの過程を見せてください。
 カーソルが手分けして輪郭を描き、押し出しで立体にし、エッジを面取りします。
 次に Shader Tree に切り替え、パーツごとにマテリアルを割り当ててください。
 動きに効果音を合わせ、音声付き MP4 とオフラインで再生できる HTML にしてください。
@@ -93,9 +92,8 @@ $swarm-cursors-fx で Modo の UI をウェブページ上に 1:1 で再現し�
 <summary>Softimage（開発終了）</summary>
 
 ```text
-もし Softimage の ICE Tree に AI ノードがあったら、という設定です。
-$swarm-cursors-fx で Softimage の UI をウェブページ上に 1:1 で再現してください。
-一方のチームが画面下部でノードをつなぐ間に、もう一方がビューポートでパーツを配置、調整します。
+$swarm-cursors-fx で Softimage の UI をウェブ上に 1:1 で再現してください。
+一方のチームがICE Tree でノードをつなぐ間に、もう一方がビューポートでパーツを配置、調整します。
 線をつなぐたびに、対応する形状やマテリアル、照明が変化するようにしてください。
 接続や配置に効果音を合わせ、音声付き MP4 とオフラインで再生できる HTML にしてください。
 ```
@@ -110,8 +108,7 @@ $swarm-cursors-fx で Softimage の UI をウェブページ上に 1:1 で再現
 <summary>trueSpace（開発終了）</summary>
 
 ```text
-もし複数の AI が trueSpace の Shared Space で一緒にモデリングできたら？
-$swarm-cursors-fx で trueSpace の UI をウェブページ上に 1:1 で再現し、4 分割の画面から始めてください。
+$swarm-cursors-fx で trueSpace の Shared Space をウェブ上に 1:1 で再現し、4 分割の画面から始めてください。
 カーソルが手分けして各ビューで別々のパーツを白いモデルから作り、右側のライブラリから
 マテリアルの球をドラッグして、それぞれのパーツに色を付けます。
 画面を 1 つに戻し、パーツの位置を合わせて組み立てたら、カメラを引いて完成した作品を見せてください。
@@ -123,6 +120,272 @@ $swarm-cursors-fx で trueSpace の UI をウェブページ上に 1:1 で再現
 [trueSpace デモ全編 · Bluecat · 38 秒 · MP4](https://github.com/AIGODLIKE/swarm-cursors-fx/raw/refs/heads/main/media/truespace-demo.mp4)
 
 </details>
+
+### モデリングとスカルプト
+
+<details>
+<summary>Maya</summary>
+
+```text
+$swarm-cursors-fx で Maya の UI をウェブ上に 1:1 で再現し、カーソルの群れで私の作品の制作過程を見せてください。
+一方のカーソル群がアウトライナでパーツを選び、もう一方がビュー内で所定の位置にスナップさせます。
+回転中はピボットを表示し、最後にハンドルを隠して完成形を見せてください。
+操作に効果音を合わせ、ステレオ音声付きの MP4 とオフライン再生できる単一の HTML ファイルを書き出してください。
+```
+
+![Maya を再現した画面でカーソルが分担して Bluecat を仕上げる様子。](media/maya-demo.webp)
+
+[Maya デモ全編 · Bluecat · 25 秒 · MP4](https://github.com/AIGODLIKE/swarm-cursors-fx/raw/refs/heads/main/media/maya-demo.mp4)
+
+</details>
+
+<details>
+<summary>3ds Max</summary>
+
+```text
+$swarm-cursors-fx で 3ds Max の UI をウェブ上に 1:1 で再現し、カーソルの群れで私の作品の制作過程を見せてください。
+カーソルが分担して各パーツを形作り、別のチームがモディファイヤスタックで値を調整します。
+各モディファイヤを一度オフにしてからオンに戻し、変化を見せて完成形で締めてください。
+操作に効果音を合わせ、ステレオ音声付きの MP4 とオフライン再生できる単一の HTML ファイルを書き出してください。
+```
+
+![3ds Max を再現した画面でカーソルが分担して Bluecat を仕上げる様子。](media/3dsmax-demo.webp)
+
+[3ds Max デモ全編 · Bluecat · 25 秒 · MP4](https://github.com/AIGODLIKE/swarm-cursors-fx/raw/refs/heads/main/media/3dsmax-demo.mp4)
+
+</details>
+
+<details>
+<summary>Cinema 4D</summary>
+
+```text
+$swarm-cursors-fx で Cinema 4D の UI をウェブ上に 1:1 で再現し、カーソルの群れで私の作品の制作過程を見せてください。
+一方のカーソル群がオブジェクトマネージャで階層を整理し、ほかのカーソルがビューで配置を整えます。
+マテリアルを各オブジェクトにドラッグし、ドロップと同時に表面が変わる様子を見せてください。
+操作に効果音を合わせ、ステレオ音声付きの MP4 とオフライン再生できる単一の HTML ファイルを書き出してください。
+```
+
+![Cinema 4D を再現した画面でカーソルが分担して Bluecat を仕上げる様子。](media/cinema4d-demo.webp)
+
+[Cinema 4D デモ全編 · Bluecat · 25 秒 · MP4](https://github.com/AIGODLIKE/swarm-cursors-fx/raw/refs/heads/main/media/cinema4d-demo.mp4)
+
+</details>
+
+<details>
+<summary>Houdini</summary>
+
+```text
+$swarm-cursors-fx で Houdini の UI をウェブ上に 1:1 で再現し、カーソルの群れで私の作品の制作過程を見せてください。
+カーソルが分担してジオメトリのノード網を枝ごとに組み、表示フラグを切り替えて順に確認します。
+最後に各枝を Merge ノードにつなぎ、統合した形全体がビューに収まるようにしてください。
+操作に効果音を合わせ、ステレオ音声付きの MP4 とオフライン再生できる単一の HTML ファイルを書き出してください。
+```
+
+![Houdini を再現した画面でカーソルが分担して Bluecat を仕上げる様子。](media/houdini-demo.webp)
+
+[Houdini デモ全編 · Bluecat · 25 秒 · MP4](https://github.com/AIGODLIKE/swarm-cursors-fx/raw/refs/heads/main/media/houdini-demo.mp4)
+
+</details>
+
+<details>
+<summary>ZBrush</summary>
+
+```text
+$swarm-cursors-fx で ZBrush の UI をウェブ上に 1:1 で再現し、カーソルの群れで私の作品の制作過程を見せてください。
+カーソルが分担して SubTool を選び、大きなブラシで全体のシルエットを整えます。
+別のチームが輪郭に沿ってマスクを描き、細部を彫り込みます。最後にマスクを外してモデルを回してください。
+操作に効果音を合わせ、ステレオ音声付きの MP4 とオフライン再生できる単一の HTML ファイルを書き出してください。
+```
+
+![ZBrush を再現した画面でカーソルが分担して Bluecat を仕上げる様子。](media/zbrush-demo.webp)
+
+[ZBrush デモ全編 · Bluecat · 25 秒 · MP4](https://github.com/AIGODLIKE/swarm-cursors-fx/raw/refs/heads/main/media/zbrush-demo.mp4)
+
+</details>
+
+### 製図と曲面
+
+<details>
+<summary>AutoCAD</summary>
+
+```text
+$swarm-cursors-fx で AutoCAD の UI をウェブ上に 1:1 で再現し、カーソルの群れで私の作品の制作過程を見せてください。
+カーソルが分担してポリラインで輪郭を引き、別のチームがオブジェクトスナップで端点を合わせます。
+コマンドラインも連動させ、画層を一つずつ見せてから図面全体を表示してください。
+操作に効果音を合わせ、ステレオ音声付きの MP4 とオフライン再生できる単一の HTML ファイルを書き出してください。
+```
+
+![AutoCAD を再現した画面でカーソルが分担して Bluecat を仕上げる様子。](media/autocad-demo.webp)
+
+[AutoCAD デモ全編 · Bluecat · 25 秒 · MP4](https://github.com/AIGODLIKE/swarm-cursors-fx/raw/refs/heads/main/media/autocad-demo.mp4)
+
+</details>
+
+<details>
+<summary>SketchUp</summary>
+
+```text
+$swarm-cursors-fx で SketchUp の UI をウェブ上に 1:1 で再現し、カーソルの群れで私の作品の制作過程を見せてください。
+カーソルが分担して輪郭を閉じ、できた面をプッシュ／プルで立体にします。
+推定機能のガイドに沿ってグループをそろえ、最後に視点を回してつなぎ目を見せてください。
+操作に効果音を合わせ、ステレオ音声付きの MP4 とオフライン再生できる単一の HTML ファイルを書き出してください。
+```
+
+![SketchUp を再現した画面でカーソルが分担して Bluecat を仕上げる様子。](media/sketchup-demo.webp)
+
+[SketchUp デモ全編 · Bluecat · 25 秒 · MP4](https://github.com/AIGODLIKE/swarm-cursors-fx/raw/refs/heads/main/media/sketchup-demo.mp4)
+
+</details>
+
+<details>
+<summary>Rhino</summary>
+
+```text
+$swarm-cursors-fx で Rhino の UI をウェブ上に 1:1 で再現し、カーソルの群れで私の作品の制作過程を見せてください。
+複数のビューでカーソルが分担して断面曲線を描き、制御点を調整します。
+曲線を順に選択して Loft で面を張り、ワイヤフレームからシェーディングに切り替えて曲面を見せてください。
+操作に効果音を合わせ、ステレオ音声付きの MP4 とオフライン再生できる単一の HTML ファイルを書き出してください。
+```
+
+![Rhino を再現した画面でカーソルが分担して Bluecat を仕上げる様子。](media/rhino-demo.webp)
+
+[Rhino デモ全編 · Bluecat · 25 秒 · MP4](https://github.com/AIGODLIKE/swarm-cursors-fx/raw/refs/heads/main/media/rhino-demo.mp4)
+
+</details>
+
+### シーンとアニメーション
+
+<details>
+<summary>Unity</summary>
+
+```text
+$swarm-cursors-fx で Unity の UI をウェブ上に 1:1 で再現し、カーソルの群れで私の作品の制作過程を見せてください。
+一方のカーソル群が Project から Scene ビューに素材をドラッグし、別のチームが Inspector で Transform を調整します。
+変更のたびに Hierarchy の該当項目を強調し、最後に再生して Game ビューを見せてください。
+操作に効果音を合わせ、ステレオ音声付きの MP4 とオフライン再生できる単一の HTML ファイルを書き出してください。
+```
+
+![Unity を再現した画面でカーソルが分担して Bluecat を仕上げる様子。](media/unity-demo.webp)
+
+[Unity デモ全編 · Bluecat · 25 秒 · MP4](https://github.com/AIGODLIKE/swarm-cursors-fx/raw/refs/heads/main/media/unity-demo.mp4)
+
+</details>
+
+<details>
+<summary>Unreal Engine 6（コンセプト UI）</summary>
+
+```text
+$swarm-cursors-fx で Unreal Engine 6 のコンセプト UI をウェブ上に 1:1 で再現し、カーソルの群れで私の作品の制作過程を見せてください。
+カーソルがコンテンツブラウザからレベルにアセットを配置し、別のチームが詳細パネルで位置を調整します。
+選択中の項目をアウトライナーで強調し、最後にライティングなしの表示からありの表示に切り替えてください。
+操作に効果音を合わせ、ステレオ音声付きの MP4 とオフライン再生できる単一の HTML ファイルを書き出してください。
+```
+
+![Unreal Engine 6 のコンセプト UI を再現した画面でカーソルが分担して Bluecat を仕上げる様子。](media/ue6-demo.webp)
+
+[Unreal Engine 6（コンセプト UI） デモ全編 · Bluecat · 25 秒 · MP4](https://github.com/AIGODLIKE/swarm-cursors-fx/raw/refs/heads/main/media/ue6-demo.mp4)
+
+</details>
+
+<details>
+<summary>MikuMikuDance (MMD)</summary>
+
+```text
+$swarm-cursors-fx で MikuMikuDance (MMD) の UI をウェブ上に 1:1 で再現し、カーソルの群れで私の作品の制作過程を見せてください。
+カーソルが分担してポーズを決め、同時にカメラと照明のキーフレームを登録します。
+補間曲線を調整し、フレームを前後に動かしてつながりを確認してから、ガイドを隠して再生してください。
+操作に効果音を合わせ、ステレオ音声付きの MP4 とオフライン再生できる単一の HTML ファイルを書き出してください。
+```
+
+![MikuMikuDance (MMD) を再現した画面でカーソルが分担して Bluecat を仕上げる様子。](media/mmd-demo.webp)
+
+[MikuMikuDance (MMD) デモ全編 · Bluecat · 25 秒 · MP4](https://github.com/AIGODLIKE/swarm-cursors-fx/raw/refs/heads/main/media/mmd-demo.mp4)
+
+</details>
+
+### 作画・エフェクト・編集
+
+<details>
+<summary>Photoshop</summary>
+
+```text
+$swarm-cursors-fx で Photoshop の UI をウェブ上に 1:1 で再現し、カーソルの群れで私の作品の制作過程を見せてください。
+カーソルが別々のレイヤーマスクを塗り、作品を少しずつ浮かび上がらせます。
+筆の動きに合わせてマスクのサムネイルを更新し、調整レイヤーの表示を切り替えて色の変化を見せてください。
+操作に効果音を合わせ、ステレオ音声付きの MP4 とオフライン再生できる単一の HTML ファイルを書き出してください。
+```
+
+![Photoshop を再現した画面でカーソルが分担して Bluecat を仕上げる様子。](media/photoshop-demo.webp)
+
+[Photoshop デモ全編 · Bluecat · 25 秒 · MP4](https://github.com/AIGODLIKE/swarm-cursors-fx/raw/refs/heads/main/media/photoshop-demo.mp4)
+
+</details>
+
+<details>
+<summary>Aseprite</summary>
+
+```text
+$swarm-cursors-fx で Aseprite の UI をウェブ上に 1:1 で再現し、カーソルの群れで私の作品の制作過程を見せてください。
+ピクセルグリッドまで拡大し、カーソルがパレットでの色選び、塗り分け、輪郭の修正を分担します。
+タイムラインで編集中のセルを強調し、最後に等倍に戻してドット絵全体を見せてください。
+操作に効果音を合わせ、ステレオ音声付きの MP4 とオフライン再生できる単一の HTML ファイルを書き出してください。
+```
+
+![Aseprite を再現した画面でカーソルが分担して Bluecat を仕上げる様子。](media/aseprite-demo.webp)
+
+[Aseprite デモ全編 · Bluecat · 25 秒 · MP4](https://github.com/AIGODLIKE/swarm-cursors-fx/raw/refs/heads/main/media/aseprite-demo.mp4)
+
+</details>
+
+<details>
+<summary>IlluGen</summary>
+
+```text
+$swarm-cursors-fx で IlluGen の UI をウェブ上に 1:1 で再現し、カーソルの群れで私の作品の制作過程を見せてください。
+一方のカーソル群がノイズとマスクのノードをつなぎ、別のチームがグラデーションと合成の強さを調整します。
+接続のたびにテクスチャのプレビューを更新し、最後に元の素材に効果を重ねてください。
+操作に効果音を合わせ、ステレオ音声付きの MP4 とオフライン再生できる単一の HTML ファイルを書き出してください。
+```
+
+![IlluGen を再現した画面でカーソルが分担して Bluecat を仕上げる様子。](media/illugen-demo.webp)
+
+[IlluGen デモ全編 · Bluecat · 25 秒 · MP4](https://github.com/AIGODLIKE/swarm-cursors-fx/raw/refs/heads/main/media/illugen-demo.mp4)
+
+</details>
+
+<details>
+<summary>After Effects</summary>
+
+```text
+$swarm-cursors-fx で After Effects の UI をウェブ上に 1:1 で再現し、カーソルの群れで私の作品の制作過程を見せてください。
+一方のカーソル群がタイムラインでレイヤーの開始位置をずらし、別のチームが位置と不透明度にキーフレームを打ちます。
+グラフエディターで緩急をつけ、最後にコンポジションを通して再生してください。
+操作に効果音を合わせ、ステレオ音声付きの MP4 とオフライン再生できる単一の HTML ファイルを書き出してください。
+```
+
+![After Effects を再現した画面でカーソルが分担して Bluecat を仕上げる様子。](media/aftereffects-demo.webp)
+
+[After Effects デモ全編 · Bluecat · 25 秒 · MP4](https://github.com/AIGODLIKE/swarm-cursors-fx/raw/refs/heads/main/media/aftereffects-demo.mp4)
+
+</details>
+
+<details>
+<summary>VideoStudio</summary>
+
+```text
+$swarm-cursors-fx で VideoStudio の UI をウェブ上に 1:1 で再現し、カーソルの群れで私の作品の制作過程を見せてください。
+カーソルが分担してライブラリの素材を別々のトラックに置き、前後をトリミングしてカット位置をそろえます。
+音声波形に合わせてタイミングを調整し、最後にプレビュー画面で通して再生してください。
+操作に効果音を合わせ、ステレオ音声付きの MP4 とオフライン再生できる単一の HTML ファイルを書き出してください。
+```
+
+![VideoStudio を再現した画面でカーソルが分担して Bluecat を仕上げる様子。](media/videostudio-demo.webp)
+
+[VideoStudio デモ全編 · Bluecat · 25 秒 · MP4](https://github.com/AIGODLIKE/swarm-cursors-fx/raw/refs/heads/main/media/videostudio-demo.mp4)
+
+</details>
+
+### 演出のバリエーション
 
 <details>
 <summary>映画のようなカメラワーク</summary>

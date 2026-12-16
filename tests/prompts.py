@@ -41,6 +41,14 @@ LEGACY_FEATURES = {
     'Softimage': 'ICE Tree',
     'trueSpace': 'Shared Space',
 }
+STUDIO_DEMOS = {
+    'maya': 'Maya', '3dsmax': '3ds Max', 'cinema4d': 'Cinema 4D',
+    'houdini': 'Houdini', 'zbrush': 'ZBrush', 'autocad': 'AutoCAD',
+    'sketchup': 'SketchUp', 'rhino': 'Rhino', 'unity': 'Unity',
+    'ue6': 'Unreal Engine 6', 'mmd': 'MikuMikuDance (MMD)',
+    'photoshop': 'Photoshop', 'aseprite': 'Aseprite', 'illugen': 'IlluGen',
+    'aftereffects': 'After Effects', 'videostudio': 'VideoStudio',
+}
 
 
 def prompts(text):
@@ -73,9 +81,23 @@ class BriefTests(unittest.TestCase):
                     self.assertIn(term, comfy_prompt)
                 self.assertNotIn('bluecat', comfy_prompt.lower())
                 sections = re.findall(r'<details(?: open)?>(.*?)</details>', doc, re.S)
+                demos = {'blender': doc[:doc.index(install)]}
+                # Match new demos by media, not order: some tools also have older text-only ideas.
+                for slug, app in STUDIO_DEMOS.items():
+                    preview = f'(media/{slug}-demo.webp)'
+                    matches = [s for s in sections if preview in s]
+                    self.assertEqual(len(matches), 1, app)
+                    section = matches[0]
+                    self.assertIn(f'<summary>{app}', section)
+                    if slug == 'ue6':
+                        self.assertRegex(section.split('</summary>')[0], r'concept|概念|コンセプト|콘셉트')
+                    self.assertEqual(len(prompts(section)), 1, app)
+                    brief = prompts(section)[0]
+                    self.assertIn(app, brief)
+                    self.assertNotRegex(brief, r'(?i)bluecat|\bcity\b|neon|城市|霓虹|街|ネオン|도시|네온')
+                    demos[slug] = section
                 apps = ('Godot', 'ComfyUI', *LEGACY_FEATURES)
                 self.assertGreaterEqual(len(sections), len(apps))
-                demos = {'blender': doc[:doc.index(install)]}
                 for section, app, prompt in zip(sections, apps, examples):
                     label = app
                     if app in LEGACY_FEATURES:
@@ -94,6 +116,7 @@ class BriefTests(unittest.TestCase):
                 for app in ('Cinema 4D', 'Photoshop', 'Houdini'):
                     self.assertTrue(any(app in example for example in examples))
                 for prompt in [first, *other_examples]:
+                    self.assertNotRegex(prompt, r'(?i)^(?:imagine\b|what if\b|how would\b|如果|想象|もし)|[?？]|상상해')
                     for term in ('$swarm-cursors-fx', '1:1', 'MP4', 'HTML', offline):
                         self.assertIn(term, prompt)
                     self.assertRegex(prompt.lower(), sound)

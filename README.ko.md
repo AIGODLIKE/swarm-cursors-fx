@@ -76,8 +76,7 @@ ComfyUI처럼 노드 기반 워크플로를 사용해 주세요. 모든 구성 �
 <summary>Modo (개발 종료)</summary>
 
 ```text
-Modo에 AI 도우미가 있다면 이 작품을 어떻게 만들까요?
-$swarm-cursors-fx로 Modo UI를 웹페이지에 1:1로 재현하고 프롬프트 한 줄을 입력하는 장면부터 시작해 주세요.
+$swarm-cursors-fx로 웹에 Modo UI를 1:1로 재현하고 모델링 과정을 보여 주세요.
 여러 커서가 윤곽을 그리고 면을 돌출시킨 다음 모서리를 베벨 처리하는 작업을 나눠 맡게 해 주세요.
 이어서 Shader Tree로 전환해 각 부품에 재질을 입혀 주세요.
 동작에 효과음을 맞추고 소리가 있는 MP4와 오프라인 재생용 HTML로 만들어 주세요.
@@ -93,9 +92,8 @@ $swarm-cursors-fx로 Modo UI를 웹페이지에 1:1로 재현하고 프롬프트
 <summary>Softimage (개발 종료)</summary>
 
 ```text
-Softimage의 ICE Tree에 AI 노드가 있다고 상상해 보세요.
-$swarm-cursors-fx로 Softimage UI를 웹페이지에 1:1로 재현해 주세요.
-한 팀이 화면 아래에서 노드를 연결하는 동안 다른 팀은 뷰포트에서 부품을 배치하고 조정해 주세요.
+$swarm-cursors-fx로 웹에 Softimage UI를 1:1로 재현해 주세요.
+한 팀이 ICE Tree에서 노드를 연결하는 동안 다른 팀은 뷰포트에서 부품을 배치하고 조정해 주세요.
 노드를 연결할 때마다 해당 형상이나 재질, 조명이 바뀌는 모습을 보여 주세요.
 노드 연결과 부품 배치에 효과음을 맞추고 소리가 있는 MP4와 오프라인 재생용 HTML로 만들어 주세요.
 ```
@@ -110,8 +108,7 @@ $swarm-cursors-fx로 Softimage UI를 웹페이지에 1:1로 재현해 주세요.
 <summary>trueSpace (개발 종료)</summary>
 
 ```text
-여러 AI가 trueSpace의 Shared Space에서 함께 모델링한다면 어떤 모습일까요?
-$swarm-cursors-fx로 trueSpace UI를 웹페이지에 1:1로 재현하고 4분할 화면에서 시작해 주세요.
+$swarm-cursors-fx로 웹에 trueSpace의 Shared Space를 1:1로 재현하고 4분할 화면에서 시작해 주세요.
 커서 팀들이 각 뷰포트에서 서로 다른 부품을 흰색 모델로 동시에 만들고,
 오른쪽 라이브러리에서 재질 구체를 끌어와 각 부품에 색을 입히게 해 주세요.
 하나의 뷰포트로 전환해 부품을 정렬하고 조립한 뒤 카메라를 뒤로 빼서 완성된 작품을 보여 주세요.
@@ -123,6 +120,272 @@ $swarm-cursors-fx로 trueSpace UI를 웹페이지에 1:1로 재현하고 4분할
 [trueSpace 전체 데모 · Bluecat · 38초 · MP4](https://github.com/AIGODLIKE/swarm-cursors-fx/raw/refs/heads/main/media/truespace-demo.mp4)
 
 </details>
+
+### 모델링과 조형
+
+<details>
+<summary>Maya</summary>
+
+```text
+$swarm-cursors-fx로 웹에 Maya UI를 1:1로 재현하고 여러 커서가 제 작품을 만드는 과정을 보여 주세요.
+한 팀은 아웃라이너에서 부품을 선택하고 다른 팀은 뷰포트에서 제자리에 맞춰 주세요.
+회전할 때는 피벗을 표시하고 마지막에 조작 핸들을 숨겨 완성된 모습을 보여 주세요.
+동작에 맞춰 효과음을 넣고 스테레오 MP4와 오프라인에서 재생할 수 있는 단일 HTML 파일로 내보내 주세요.
+```
+
+![Maya 화면을 재현한 영상에서 여러 커서가 Bluecat을 단계별로 완성합니다.](media/maya-demo.webp)
+
+[Maya 전체 데모 · Bluecat · 25초 · MP4](https://github.com/AIGODLIKE/swarm-cursors-fx/raw/refs/heads/main/media/maya-demo.mp4)
+
+</details>
+
+<details>
+<summary>3ds Max</summary>
+
+```text
+$swarm-cursors-fx로 웹에 3ds Max UI를 1:1로 재현하고 여러 커서가 제 작품을 만드는 과정을 보여 주세요.
+커서들이 나눠서 각 부분의 형태를 잡는 동안 다른 팀은 모디파이어 스택에서 값을 조정해 주세요.
+모디파이어를 하나씩 껐다 켜서 차이를 보여 준 뒤 완성된 모델로 마무리해 주세요.
+동작에 맞춰 효과음을 넣고 스테레오 MP4와 오프라인에서 재생할 수 있는 단일 HTML 파일로 내보내 주세요.
+```
+
+![3ds Max 화면을 재현한 영상에서 여러 커서가 Bluecat을 단계별로 완성합니다.](media/3dsmax-demo.webp)
+
+[3ds Max 전체 데모 · Bluecat · 25초 · MP4](https://github.com/AIGODLIKE/swarm-cursors-fx/raw/refs/heads/main/media/3dsmax-demo.mp4)
+
+</details>
+
+<details>
+<summary>Cinema 4D</summary>
+
+```text
+$swarm-cursors-fx로 웹에 Cinema 4D UI를 1:1로 재현하고 여러 커서가 제 작품을 만드는 과정을 보여 주세요.
+한 팀은 오브젝트 매니저에서 계층을 정리하고 다른 커서들은 뷰포트에 오브젝트를 배치해 주세요.
+재질을 해당 오브젝트 위로 드래그하고 놓는 순간 표면이 바뀌게 해 주세요.
+동작에 맞춰 효과음을 넣고 스테레오 MP4와 오프라인에서 재생할 수 있는 단일 HTML 파일로 내보내 주세요.
+```
+
+![Cinema 4D 화면을 재현한 영상에서 여러 커서가 Bluecat을 단계별로 완성합니다.](media/cinema4d-demo.webp)
+
+[Cinema 4D 전체 데모 · Bluecat · 25초 · MP4](https://github.com/AIGODLIKE/swarm-cursors-fx/raw/refs/heads/main/media/cinema4d-demo.mp4)
+
+</details>
+
+<details>
+<summary>Houdini</summary>
+
+```text
+$swarm-cursors-fx로 웹에 Houdini UI를 1:1로 재현하고 여러 커서가 제 작품을 만드는 과정을 보여 주세요.
+여러 팀이 지오메트리 노드의 각 분기를 동시에 만들고 표시 플래그를 바꿔 가며 하나씩 보여 주세요.
+마지막에 모든 분기를 Merge 노드에 연결하고 결과가 화면에 한눈에 들어오게 해 주세요.
+동작에 맞춰 효과음을 넣고 스테레오 MP4와 오프라인에서 재생할 수 있는 단일 HTML 파일로 내보내 주세요.
+```
+
+![Houdini 화면을 재현한 영상에서 여러 커서가 Bluecat을 단계별로 완성합니다.](media/houdini-demo.webp)
+
+[Houdini 전체 데모 · Bluecat · 25초 · MP4](https://github.com/AIGODLIKE/swarm-cursors-fx/raw/refs/heads/main/media/houdini-demo.mp4)
+
+</details>
+
+<details>
+<summary>ZBrush</summary>
+
+```text
+$swarm-cursors-fx로 웹에 ZBrush UI를 1:1로 재현하고 여러 커서가 제 작품을 만드는 과정을 보여 주세요.
+각 팀이 SubTool을 선택하고 큰 브러시로 전체 윤곽을 잡아 주세요.
+다른 팀이 가장자리를 마스킹하고 세부를 조각한 뒤 마스크를 지우고 모델을 돌려 보여 주세요.
+동작에 맞춰 효과음을 넣고 스테레오 MP4와 오프라인에서 재생할 수 있는 단일 HTML 파일로 내보내 주세요.
+```
+
+![ZBrush 화면을 재현한 영상에서 여러 커서가 Bluecat을 단계별로 완성합니다.](media/zbrush-demo.webp)
+
+[ZBrush 전체 데모 · Bluecat · 25초 · MP4](https://github.com/AIGODLIKE/swarm-cursors-fx/raw/refs/heads/main/media/zbrush-demo.mp4)
+
+</details>
+
+### 도면과 곡면
+
+<details>
+<summary>AutoCAD</summary>
+
+```text
+$swarm-cursors-fx로 웹에 AutoCAD UI를 1:1로 재현하고 여러 커서가 제 작품을 만드는 과정을 보여 주세요.
+커서들이 폴리선으로 윤곽을 그리고 다른 팀이 객체 스냅으로 끝점을 맞춰 주세요.
+명령행에 현재 명령을 표시하고 도면층을 하나씩 보여 준 뒤 전체 도면을 펼쳐 주세요.
+동작에 맞춰 효과음을 넣고 스테레오 MP4와 오프라인에서 재생할 수 있는 단일 HTML 파일로 내보내 주세요.
+```
+
+![AutoCAD 화면을 재현한 영상에서 여러 커서가 Bluecat을 단계별로 완성합니다.](media/autocad-demo.webp)
+
+[AutoCAD 전체 데모 · Bluecat · 25초 · MP4](https://github.com/AIGODLIKE/swarm-cursors-fx/raw/refs/heads/main/media/autocad-demo.mp4)
+
+</details>
+
+<details>
+<summary>SketchUp</summary>
+
+```text
+$swarm-cursors-fx로 웹에 SketchUp UI를 1:1로 재현하고 여러 커서가 제 작품을 만드는 과정을 보여 주세요.
+각 팀이 윤곽선을 닫아 면을 만들고 밀기·끌기로 입체감을 만들어 주세요.
+추론 안내선을 따라 그룹을 정렬하고 시점을 돌려 연결 부분을 보여 주세요.
+동작에 맞춰 효과음을 넣고 스테레오 MP4와 오프라인에서 재생할 수 있는 단일 HTML 파일로 내보내 주세요.
+```
+
+![SketchUp 화면을 재현한 영상에서 여러 커서가 Bluecat을 단계별로 완성합니다.](media/sketchup-demo.webp)
+
+[SketchUp 전체 데모 · Bluecat · 25초 · MP4](https://github.com/AIGODLIKE/swarm-cursors-fx/raw/refs/heads/main/media/sketchup-demo.mp4)
+
+</details>
+
+<details>
+<summary>Rhino</summary>
+
+```text
+$swarm-cursors-fx로 웹에 Rhino UI를 1:1로 재현하고 여러 커서가 제 작품을 만드는 과정을 보여 주세요.
+여러 뷰에서 커서들이 단면 곡선을 그리고 제어점을 조정해 주세요.
+곡선을 순서대로 선택해 Loft로 곡면을 만들고 와이어프레임에서 음영 보기로 전환해 곡면을 보여 주세요.
+동작에 맞춰 효과음을 넣고 스테레오 MP4와 오프라인에서 재생할 수 있는 단일 HTML 파일로 내보내 주세요.
+```
+
+![Rhino 화면을 재현한 영상에서 여러 커서가 Bluecat을 단계별로 완성합니다.](media/rhino-demo.webp)
+
+[Rhino 전체 데모 · Bluecat · 25초 · MP4](https://github.com/AIGODLIKE/swarm-cursors-fx/raw/refs/heads/main/media/rhino-demo.mp4)
+
+</details>
+
+### 장면 구성과 애니메이션
+
+<details>
+<summary>Unity</summary>
+
+```text
+$swarm-cursors-fx로 웹에 Unity UI를 1:1로 재현하고 여러 커서가 제 작품을 만드는 과정을 보여 주세요.
+한 팀이 Project 창에서 Scene 뷰로 에셋을 끌어오고 다른 팀이 Inspector에서 Transform을 조정해 주세요.
+변경할 때마다 Hierarchy에서 해당 항목을 강조하고 재생 버튼을 눌러 Game 뷰를 보여 주세요.
+동작에 맞춰 효과음을 넣고 스테레오 MP4와 오프라인에서 재생할 수 있는 단일 HTML 파일로 내보내 주세요.
+```
+
+![Unity 화면을 재현한 영상에서 여러 커서가 Bluecat을 단계별로 완성합니다.](media/unity-demo.webp)
+
+[Unity 전체 데모 · Bluecat · 25초 · MP4](https://github.com/AIGODLIKE/swarm-cursors-fx/raw/refs/heads/main/media/unity-demo.mp4)
+
+</details>
+
+<details>
+<summary>Unreal Engine 6 (콘셉트 UI)</summary>
+
+```text
+$swarm-cursors-fx로 웹에 Unreal Engine 6 콘셉트 UI를 1:1로 재현하고 여러 커서가 제 작품을 만드는 과정을 보여 주세요.
+커서들이 콘텐츠 브라우저의 에셋을 레벨에 배치하고 다른 팀이 디테일 패널에서 위치를 조정해 주세요.
+선택 항목을 아웃라이너에서 강조하고 마지막에 조명이 적용된 화면으로 전환해 주세요.
+동작에 맞춰 효과음을 넣고 스테레오 MP4와 오프라인에서 재생할 수 있는 단일 HTML 파일로 내보내 주세요.
+```
+
+![Unreal Engine 6 (콘셉트 UI) 화면을 재현한 영상에서 여러 커서가 Bluecat을 단계별로 완성합니다.](media/ue6-demo.webp)
+
+[Unreal Engine 6 (콘셉트 UI) 전체 데모 · Bluecat · 25초 · MP4](https://github.com/AIGODLIKE/swarm-cursors-fx/raw/refs/heads/main/media/ue6-demo.mp4)
+
+</details>
+
+<details>
+<summary>MikuMikuDance (MMD)</summary>
+
+```text
+$swarm-cursors-fx로 웹에 MikuMikuDance (MMD) UI를 1:1로 재현하고 여러 커서가 제 작품을 만드는 과정을 보여 주세요.
+한 팀은 주요 포즈를 잡고 다른 팀은 카메라와 조명 키프레임을 등록해 주세요.
+보간 곡선을 조절하고 프레임을 앞뒤로 움직여 연결 동작을 확인한 뒤 안내선을 숨기고 재생해 주세요.
+동작에 맞춰 효과음을 넣고 스테레오 MP4와 오프라인에서 재생할 수 있는 단일 HTML 파일로 내보내 주세요.
+```
+
+![MikuMikuDance (MMD) 화면을 재현한 영상에서 여러 커서가 Bluecat을 단계별로 완성합니다.](media/mmd-demo.webp)
+
+[MikuMikuDance (MMD) 전체 데모 · Bluecat · 25초 · MP4](https://github.com/AIGODLIKE/swarm-cursors-fx/raw/refs/heads/main/media/mmd-demo.mp4)
+
+</details>
+
+### 드로잉, 효과, 편집
+
+<details>
+<summary>Photoshop</summary>
+
+```text
+$swarm-cursors-fx로 웹에 Photoshop UI를 1:1로 재현하고 여러 커서가 제 작품을 만드는 과정을 보여 주세요.
+커서들이 각자 레이어 마스크를 칠하면서 화면을 부분별로 드러내 주세요.
+붓질에 맞춰 마스크 썸네일도 바뀌게 하고 조정 레이어를 껐다 켜서 색 보정 전후를 비교해 주세요.
+동작에 맞춰 효과음을 넣고 스테레오 MP4와 오프라인에서 재생할 수 있는 단일 HTML 파일로 내보내 주세요.
+```
+
+![Photoshop 화면을 재현한 영상에서 여러 커서가 Bluecat을 단계별로 완성합니다.](media/photoshop-demo.webp)
+
+[Photoshop 전체 데모 · Bluecat · 25초 · MP4](https://github.com/AIGODLIKE/swarm-cursors-fx/raw/refs/heads/main/media/photoshop-demo.mp4)
+
+</details>
+
+<details>
+<summary>Aseprite</summary>
+
+```text
+$swarm-cursors-fx로 웹에 Aseprite UI를 1:1로 재현하고 여러 커서가 제 작품을 만드는 과정을 보여 주세요.
+픽셀 격자가 보이게 확대하고 한 팀이 팔레트에서 색을 고르면 다른 팀은 영역을 채우고 테두리를 다듬어 주세요.
+타임라인에서 작업 중인 셀을 강조하고 마지막에 실제 크기로 돌아와 픽셀 아트를 보여 주세요.
+동작에 맞춰 효과음을 넣고 스테레오 MP4와 오프라인에서 재생할 수 있는 단일 HTML 파일로 내보내 주세요.
+```
+
+![Aseprite 화면을 재현한 영상에서 여러 커서가 Bluecat을 단계별로 완성합니다.](media/aseprite-demo.webp)
+
+[Aseprite 전체 데모 · Bluecat · 25초 · MP4](https://github.com/AIGODLIKE/swarm-cursors-fx/raw/refs/heads/main/media/aseprite-demo.mp4)
+
+</details>
+
+<details>
+<summary>IlluGen</summary>
+
+```text
+$swarm-cursors-fx로 웹에 IlluGen UI를 1:1로 재현하고 여러 커서가 제 작품을 만드는 과정을 보여 주세요.
+한 팀은 노이즈와 마스크 노드를 연결하고 다른 팀은 그라디언트 색상과 혼합 강도를 조정해 주세요.
+노드를 연결할 때마다 텍스처 미리보기를 갱신하고 마지막에 제공한 자료에 효과를 합성해 주세요.
+동작에 맞춰 효과음을 넣고 스테레오 MP4와 오프라인에서 재생할 수 있는 단일 HTML 파일로 내보내 주세요.
+```
+
+![IlluGen 화면을 재현한 영상에서 여러 커서가 Bluecat을 단계별로 완성합니다.](media/illugen-demo.webp)
+
+[IlluGen 전체 데모 · Bluecat · 25초 · MP4](https://github.com/AIGODLIKE/swarm-cursors-fx/raw/refs/heads/main/media/illugen-demo.mp4)
+
+</details>
+
+<details>
+<summary>After Effects</summary>
+
+```text
+$swarm-cursors-fx로 웹에 After Effects UI를 1:1로 재현하고 여러 커서가 제 작품을 만드는 과정을 보여 주세요.
+한 팀이 타임라인에서 레이어 시작점을 어긋나게 배치하고 다른 팀은 위치와 불투명도에 키프레임을 찍어 주세요.
+그래프 편집기에서 속도 변화를 다듬고 마지막에 컴포지션을 처음부터 끝까지 재생해 주세요.
+동작에 맞춰 효과음을 넣고 스테레오 MP4와 오프라인에서 재생할 수 있는 단일 HTML 파일로 내보내 주세요.
+```
+
+![After Effects 화면을 재현한 영상에서 여러 커서가 Bluecat을 단계별로 완성합니다.](media/aftereffects-demo.webp)
+
+[After Effects 전체 데모 · Bluecat · 25초 · MP4](https://github.com/AIGODLIKE/swarm-cursors-fx/raw/refs/heads/main/media/aftereffects-demo.mp4)
+
+</details>
+
+<details>
+<summary>VideoStudio</summary>
+
+```text
+$swarm-cursors-fx로 웹에 VideoStudio UI를 1:1로 재현하고 여러 커서가 제 작품을 만드는 과정을 보여 주세요.
+여러 팀이 라이브러리의 클립을 각 트랙에 끌어다 놓고 앞뒤를 다듬어 편집점을 맞춰 주세요.
+오디오 파형을 보며 컷의 타이밍을 조정한 뒤 미리보기 창에서 편집한 영상을 이어서 재생해 주세요.
+동작에 맞춰 효과음을 넣고 스테레오 MP4와 오프라인에서 재생할 수 있는 단일 HTML 파일로 내보내 주세요.
+```
+
+![VideoStudio 화면을 재현한 영상에서 여러 커서가 Bluecat을 단계별로 완성합니다.](media/videostudio-demo.webp)
+
+[VideoStudio 전체 데모 · Bluecat · 25초 · MP4](https://github.com/AIGODLIKE/swarm-cursors-fx/raw/refs/heads/main/media/videostudio-demo.mp4)
+
+</details>
+
+### 다른 연출 방식
 
 <details>
 <summary>영화 같은 카메라 연출</summary>
