@@ -36,6 +36,11 @@ DISCONTINUED = {
     'README.ja.md': '（開発終了）',
     'README.ko.md': ' (개발 종료)',
 }
+LEGACY_FEATURES = {
+    'Modo': 'Shader Tree',
+    'Softimage': 'ICE Tree',
+    'trueSpace': 'Shared Space',
+}
 
 
 def prompts(text):
@@ -58,7 +63,7 @@ class BriefTests(unittest.TestCase):
                 self.assertIn('.blend', doc[doc.index(install):doc.index(first)])
                 for term in ('Blender', build, teamwork, 'UI'):
                     self.assertIn(term, first)
-                self.assertGreaterEqual(len(examples), 10)
+                self.assertGreaterEqual(len(examples), 11)
                 # Keep both short prompts independent of their sample footage.
                 godot_prompt, comfy_prompt, *other_examples = examples
                 for term in ('Godot', 'UI', *GODOT_TERMS[name]):
@@ -68,14 +73,14 @@ class BriefTests(unittest.TestCase):
                     self.assertIn(term, comfy_prompt)
                 self.assertNotIn('bluecat', comfy_prompt.lower())
                 sections = re.findall(r'<details(?: open)?>(.*?)</details>', doc, re.S)
-                apps = ('Godot', 'ComfyUI', 'Modo', 'Softimage')
+                apps = ('Godot', 'ComfyUI', *LEGACY_FEATURES)
                 self.assertGreaterEqual(len(sections), len(apps))
                 demos = {'blender': doc[:doc.index(install)]}
                 for section, app, prompt in zip(sections, apps, examples):
                     label = app
-                    if app in ('Modo', 'Softimage'):
+                    if app in LEGACY_FEATURES:
                         label += DISCONTINUED[name]
-                        self.assertIn('Shader Tree' if app == 'Modo' else 'ICE Tree', prompt)
+                        self.assertIn(LEGACY_FEATURES[app], prompt)
                         self.assertNotIn('bluecat', prompt.lower())
                     self.assertIn(f'<summary>{label}</summary>', section)
                     self.assertIn(app, prompt)

@@ -101,6 +101,23 @@ UI 使用 Godot（本机没装 Godot，用网页写一个一模一样的 UI）�
 
 </details>
 
+<details open>
+<summary>trueSpace（已停更）</summary>
+
+```text
+如果一群 AI 能在 trueSpace 的 Shared Space 里一起建模，会是什么样？
+用 $swarm-cursors-fx 在网页上 1:1 复刻 trueSpace 的界面，从四视口布局开始。
+让蜂群光标分组，同时搭建不同部件的白模，再从右侧材质库拖出材质球，给各自的部件上色。
+切回单视口，让各组把部件对齐、拼合，最后拉远镜头展示完整作品。
+给拖放和拼合配上同步音效，输出有声 MP4 和离线 HTML 网页。
+```
+
+![蜂群光标在模拟的 trueSpace 四个视口里分别制作部件，再回到同一视口组装出完整的 Bluecat 场景。](media/truespace-demo.webp)
+
+[trueSpace 完整演示 · Bluecat · 38 秒 · MP4](https://github.com/AIGODLIKE/swarm-cursors-fx/raw/refs/heads/main/media/truespace-demo.mp4)
+
+</details>
+
 <details>
 <summary>电影感构建</summary>
 

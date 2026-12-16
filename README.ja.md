@@ -106,6 +106,24 @@ $swarm-cursors-fx で Softimage の UI をウェブページ上に 1:1 で再現
 
 </details>
 
+<details open>
+<summary>trueSpace（開発終了）</summary>
+
+```text
+もし複数の AI が trueSpace の Shared Space で一緒にモデリングできたら？
+$swarm-cursors-fx で trueSpace の UI をウェブページ上に 1:1 で再現し、4 分割の画面から始めてください。
+カーソルが手分けして各ビューで別々のパーツを白いモデルから作り、右側のライブラリから
+マテリアルの球をドラッグして、それぞれのパーツに色を付けます。
+画面を 1 つに戻し、パーツの位置を合わせて組み立てたら、カメラを引いて完成した作品を見せてください。
+ドラッグ＆ドロップや組み立てに効果音を合わせ、音声付き MP4 とオフラインで再生できる HTML にしてください。
+```
+
+![trueSpace を再現した 4 分割画面でカーソルが別々のパーツを作り、1 つのビューで Bluecat のシーンを組み立てる様子。](media/truespace-demo.webp)
+
+[trueSpace デモ全編 · Bluecat · 38 秒 · MP4](https://github.com/AIGODLIKE/swarm-cursors-fx/raw/refs/heads/main/media/truespace-demo.mp4)
+
+</details>
+
 <details>
 <summary>映画のようなカメラワーク</summary>
 

@@ -106,6 +106,24 @@ Sync sound effects to the connections and placements. Export a stereo MP4 and of
 
 </details>
 
+<details open>
+<summary>trueSpace (discontinued)</summary>
+
+```text
+What if a team of AI artists could model together in trueSpace’s Shared Space?
+Use $swarm-cursors-fx to recreate the trueSpace UI 1:1 on a webpage. Start with four
+viewports. Have cursor teams model different parts in parallel, starting in plain white.
+Drag material spheres from the library on the right onto the parts. Switch to a single
+viewport, align the pieces and snap them together. Pull back to show the finished work.
+Sync sound effects to each drop and snap. Export a stereo MP4 and offline HTML.
+```
+
+![Cursor teams build parts in four simulated trueSpace viewports, then assemble the Bluecat scene in one viewport.](media/truespace-demo.webp)
+
+[Full trueSpace demo · Bluecat · 38 seconds · MP4](https://github.com/AIGODLIKE/swarm-cursors-fx/raw/refs/heads/main/media/truespace-demo.mp4)
+
+</details>
+
 <details>
 <summary>Cinematic reveal</summary>
 
