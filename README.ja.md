@@ -41,8 +41,7 @@ Blender の UI をウェブページ上に見た目どおり 1:1 で再現し、
 
 ## ほかのアイデア
 
-<details open>
-<summary>Godot</summary>
+### Godot
 
 ```text
 Godot の UI を使ってください。この PC には Godot が入っていないので、ウェブページ上に同じ UI を再現してください。
@@ -54,10 +53,7 @@ Godot の UI を使ってください。この PC には Godot が入ってい�
 
 [Godot デモ全編 · Bluecat · 47 秒 · MP4](https://github.com/AIGODLIKE/swarm-cursors-fx/raw/refs/heads/main/media/godot-demo.mp4)
 
-</details>
-
-<details open>
-<summary>ComfyUI</summary>
+### ComfyUI
 
 ```text
 この PC には ComfyUI が入っていないので、ウェブページを自作してください。
@@ -70,10 +66,7 @@ ComfyUI と同じように、ノードを使ったワークフローにしてく
 
 [ComfyUI デモ全編 · Bluecat · 70 秒 · MP4](https://github.com/AIGODLIKE/swarm-cursors-fx/raw/refs/heads/main/media/comfyui-demo.mp4)
 
-</details>
-
-<details open>
-<summary>Modo（開発終了）</summary>
+### Modo（開発終了）
 
 ```text
 $swarm-cursors-fx で Modo の UI をウェブ上に 1:1 で再現し、モデリングの過程を見せてください。
@@ -86,10 +79,7 @@ $swarm-cursors-fx で Modo の UI をウェブ上に 1:1 で再現し、モデ�
 
 [Modo デモ全編 · Bluecat · 38 秒 · MP4](https://github.com/AIGODLIKE/swarm-cursors-fx/raw/refs/heads/main/media/modo-demo.mp4)
 
-</details>
-
-<details open>
-<summary>Softimage（開発終了）</summary>
+### Softimage（開発終了）
 
 ```text
 $swarm-cursors-fx で Softimage の UI をウェブ上に 1:1 で再現してください。
@@ -102,10 +92,7 @@ $swarm-cursors-fx で Softimage の UI をウェブ上に 1:1 で再現してく
 
 [Softimage デモ全編 · Bluecat · 38 秒 · MP4](https://github.com/AIGODLIKE/swarm-cursors-fx/raw/refs/heads/main/media/softimage-demo.mp4)
 
-</details>
-
-<details open>
-<summary>trueSpace（開発終了）</summary>
+### trueSpace（開発終了）
 
 ```text
 $swarm-cursors-fx で trueSpace の Shared Space をウェブ上に 1:1 で再現し、4 分割の画面から始めてください。
@@ -119,12 +106,9 @@ $swarm-cursors-fx で trueSpace の Shared Space をウェブ上に 1:1 で再�
 
 [trueSpace デモ全編 · Bluecat · 38 秒 · MP4](https://github.com/AIGODLIKE/swarm-cursors-fx/raw/refs/heads/main/media/truespace-demo.mp4)
 
-</details>
-
 ### モデリングとスカルプト
 
-<details>
-<summary>Maya</summary>
+#### Maya
 
 ```text
 $swarm-cursors-fx で Maya の UI をウェブ上に 1:1 で再現し、カーソルの群れで私の作品の制作過程を見せてください。
@@ -137,10 +121,7 @@ $swarm-cursors-fx で Maya の UI をウェブ上に 1:1 で再現し、カー�
 
 [Maya デモ全編 · Bluecat · 25 秒 · MP4](https://github.com/AIGODLIKE/swarm-cursors-fx/raw/refs/heads/main/media/maya-demo.mp4)
 
-</details>
-
-<details>
-<summary>3ds Max</summary>
+#### 3ds Max
 
 ```text
 $swarm-cursors-fx で 3ds Max の UI をウェブ上に 1:1 で再現し、カーソルの群れで私の作品の制作過程を見せてください。
@@ -153,10 +134,7 @@ $swarm-cursors-fx で 3ds Max の UI をウェブ上に 1:1 で再現し、カ�
 
 [3ds Max デモ全編 · Bluecat · 25 秒 · MP4](https://github.com/AIGODLIKE/swarm-cursors-fx/raw/refs/heads/main/media/3dsmax-demo.mp4)
 
-</details>
-
-<details>
-<summary>Cinema 4D</summary>
+#### Cinema 4D
 
 ```text
 $swarm-cursors-fx で Cinema 4D の UI をウェブ上に 1:1 で再現し、カーソルの群れで私の作品の制作過程を見せてください。
@@ -169,10 +147,7 @@ $swarm-cursors-fx で Cinema 4D の UI をウェブ上に 1:1 で再現し、カ
 
 [Cinema 4D デモ全編 · Bluecat · 25 秒 · MP4](https://github.com/AIGODLIKE/swarm-cursors-fx/raw/refs/heads/main/media/cinema4d-demo.mp4)
 
-</details>
-
-<details>
-<summary>Houdini</summary>
+#### Houdini
 
 ```text
 $swarm-cursors-fx で Houdini の UI をウェブ上に 1:1 で再現し、カーソルの群れで私の作品の制作過程を見せてください。
@@ -185,10 +160,7 @@ $swarm-cursors-fx で Houdini の UI をウェブ上に 1:1 で再現し、カ�
 
 [Houdini デモ全編 · Bluecat · 25 秒 · MP4](https://github.com/AIGODLIKE/swarm-cursors-fx/raw/refs/heads/main/media/houdini-demo.mp4)
 
-</details>
-
-<details>
-<summary>ZBrush</summary>
+#### ZBrush
 
 ```text
 $swarm-cursors-fx で ZBrush の UI をウェブ上に 1:1 で再現し、カーソルの群れで私の作品の制作過程を見せてください。
@@ -201,12 +173,9 @@ $swarm-cursors-fx で ZBrush の UI をウェブ上に 1:1 で再現し、カー
 
 [ZBrush デモ全編 · Bluecat · 25 秒 · MP4](https://github.com/AIGODLIKE/swarm-cursors-fx/raw/refs/heads/main/media/zbrush-demo.mp4)
 
-</details>
-
 ### 製図と曲面
 
-<details>
-<summary>AutoCAD</summary>
+#### AutoCAD
 
 ```text
 $swarm-cursors-fx で AutoCAD の UI をウェブ上に 1:1 で再現し、カーソルの群れで私の作品の制作過程を見せてください。
@@ -219,10 +188,7 @@ $swarm-cursors-fx で AutoCAD の UI をウェブ上に 1:1 で再現し、カ�
 
 [AutoCAD デモ全編 · Bluecat · 25 秒 · MP4](https://github.com/AIGODLIKE/swarm-cursors-fx/raw/refs/heads/main/media/autocad-demo.mp4)
 
-</details>
-
-<details>
-<summary>SketchUp</summary>
+#### SketchUp
 
 ```text
 $swarm-cursors-fx で SketchUp の UI をウェブ上に 1:1 で再現し、カーソルの群れで私の作品の制作過程を見せてください。
@@ -235,10 +201,7 @@ $swarm-cursors-fx で SketchUp の UI をウェブ上に 1:1 で再現し、カ�
 
 [SketchUp デモ全編 · Bluecat · 25 秒 · MP4](https://github.com/AIGODLIKE/swarm-cursors-fx/raw/refs/heads/main/media/sketchup-demo.mp4)
 
-</details>
-
-<details>
-<summary>Rhino</summary>
+#### Rhino
 
 ```text
 $swarm-cursors-fx で Rhino の UI をウェブ上に 1:1 で再現し、カーソルの群れで私の作品の制作過程を見せてください。
@@ -251,12 +214,9 @@ $swarm-cursors-fx で Rhino の UI をウェブ上に 1:1 で再現し、カー�
 
 [Rhino デモ全編 · Bluecat · 25 秒 · MP4](https://github.com/AIGODLIKE/swarm-cursors-fx/raw/refs/heads/main/media/rhino-demo.mp4)
 
-</details>
-
 ### シーンとアニメーション
 
-<details>
-<summary>Unity</summary>
+#### Unity
 
 ```text
 $swarm-cursors-fx で Unity の UI をウェブ上に 1:1 で再現し、カーソルの群れで私の作品の制作過程を見せてください。
@@ -269,10 +229,7 @@ $swarm-cursors-fx で Unity の UI をウェブ上に 1:1 で再現し、カー�
 
 [Unity デモ全編 · Bluecat · 25 秒 · MP4](https://github.com/AIGODLIKE/swarm-cursors-fx/raw/refs/heads/main/media/unity-demo.mp4)
 
-</details>
-
-<details>
-<summary>Unreal Engine 6（コンセプト UI）</summary>
+#### Unreal Engine 6（コンセプト UI）
 
 ```text
 $swarm-cursors-fx で Unreal Engine 6 のコンセプト UI をウェブ上に 1:1 で再現し、カーソルの群れで私の作品の制作過程を見せてください。
@@ -285,10 +242,7 @@ $swarm-cursors-fx で Unreal Engine 6 のコンセプト UI をウェブ上に 1
 
 [Unreal Engine 6（コンセプト UI） デモ全編 · Bluecat · 25 秒 · MP4](https://github.com/AIGODLIKE/swarm-cursors-fx/raw/refs/heads/main/media/ue6-demo.mp4)
 
-</details>
-
-<details>
-<summary>MikuMikuDance (MMD)</summary>
+#### MikuMikuDance (MMD)
 
 ```text
 $swarm-cursors-fx で MikuMikuDance (MMD) の UI をウェブ上に 1:1 で再現し、カーソルの群れで私の作品の制作過程を見せてください。
@@ -301,12 +255,9 @@ $swarm-cursors-fx で MikuMikuDance (MMD) の UI をウェブ上に 1:1 で再�
 
 [MikuMikuDance (MMD) デモ全編 · Bluecat · 25 秒 · MP4](https://github.com/AIGODLIKE/swarm-cursors-fx/raw/refs/heads/main/media/mmd-demo.mp4)
 
-</details>
-
 ### 作画・エフェクト・編集
 
-<details>
-<summary>Photoshop</summary>
+#### Photoshop
 
 ```text
 $swarm-cursors-fx で Photoshop の UI をウェブ上に 1:1 で再現し、カーソルの群れで私の作品の制作過程を見せてください。
@@ -319,10 +270,7 @@ $swarm-cursors-fx で Photoshop の UI をウェブ上に 1:1 で再現し、カ
 
 [Photoshop デモ全編 · Bluecat · 25 秒 · MP4](https://github.com/AIGODLIKE/swarm-cursors-fx/raw/refs/heads/main/media/photoshop-demo.mp4)
 
-</details>
-
-<details>
-<summary>Aseprite</summary>
+#### Aseprite
 
 ```text
 $swarm-cursors-fx で Aseprite の UI をウェブ上に 1:1 で再現し、カーソルの群れで私の作品の制作過程を見せてください。
@@ -335,10 +283,7 @@ $swarm-cursors-fx で Aseprite の UI をウェブ上に 1:1 で再現し、カ�
 
 [Aseprite デモ全編 · Bluecat · 25 秒 · MP4](https://github.com/AIGODLIKE/swarm-cursors-fx/raw/refs/heads/main/media/aseprite-demo.mp4)
 
-</details>
-
-<details>
-<summary>IlluGen</summary>
+#### IlluGen
 
 ```text
 $swarm-cursors-fx で IlluGen の UI をウェブ上に 1:1 で再現し、カーソルの群れで私の作品の制作過程を見せてください。
@@ -351,10 +296,7 @@ $swarm-cursors-fx で IlluGen の UI をウェブ上に 1:1 で再現し、カ�
 
 [IlluGen デモ全編 · Bluecat · 25 秒 · MP4](https://github.com/AIGODLIKE/swarm-cursors-fx/raw/refs/heads/main/media/illugen-demo.mp4)
 
-</details>
-
-<details>
-<summary>After Effects</summary>
+#### After Effects
 
 ```text
 $swarm-cursors-fx で After Effects の UI をウェブ上に 1:1 で再現し、カーソルの群れで私の作品の制作過程を見せてください。
@@ -367,10 +309,7 @@ $swarm-cursors-fx で After Effects の UI をウェブ上に 1:1 で再現し�
 
 [After Effects デモ全編 · Bluecat · 25 秒 · MP4](https://github.com/AIGODLIKE/swarm-cursors-fx/raw/refs/heads/main/media/aftereffects-demo.mp4)
 
-</details>
-
-<details>
-<summary>VideoStudio</summary>
+#### VideoStudio
 
 ```text
 $swarm-cursors-fx で VideoStudio の UI をウェブ上に 1:1 で再現し、カーソルの群れで私の作品の制作過程を見せてください。
@@ -383,12 +322,9 @@ $swarm-cursors-fx で VideoStudio の UI をウェブ上に 1:1 で再現し、�
 
 [VideoStudio デモ全編 · Bluecat · 25 秒 · MP4](https://github.com/AIGODLIKE/swarm-cursors-fx/raw/refs/heads/main/media/videostudio-demo.mp4)
 
-</details>
-
 ### 演出のバリエーション
 
-<details>
-<summary>映画のようなカメラワーク</summary>
+#### 映画のようなカメラワーク
 
 ```text
 $swarm-cursors-fx で Blender の UI を 1:1 で再現し、シーンがゼロから組み上がる様子を見せてください。
@@ -396,57 +332,40 @@ $swarm-cursors-fx で Blender の UI を 1:1 で再現し、シーンがゼロ�
 動きに合わせて効果音を付け、音声付き MP4 とオフライン HTML にしてください。
 ```
 
-</details>
-
-<details>
-<summary>大勢のカーソルで街を作る</summary>
+#### 大勢のカーソルで街を作る
 
 ```text
 $swarm-cursors-fx で Blender の UI を 1:1 で再現してください。2 チームで梁を伸ばし、別のチームがリベットを打ちます。
 ビルが立ち上がる場面でカーソルを最大 18 個に増やし、最後は全員退場。動きに効果音を合わせて、音声付き MP4 とオフライン HTML にしてください。
 ```
 
-</details>
-
-<details>
-<summary>おまかせの演出</summary>
+#### おまかせの演出
 
 ```text
 $swarm-cursors-fx で元のアプリの UI を 1:1 で再現し、作品の組み立て方を自由に演出してください。
 分担、登場の仕方、カメラワーク、効果音はおまかせします。完成形は変えず、音声付き MP4 とオフライン HTML にしてシード値も教えてください。
 ```
 
-</details>
-
-<details>
-<summary>製品の組み立て · Cinema 4D</summary>
+#### 製品の組み立て · Cinema 4D
 
 ```text
 $swarm-cursors-fx で Cinema 4D の UI を 1:1 で再現してください。左右から外装を閉じながら、別のチームが留め具を並べます。
 グレーのモデルから最終的な材質に切り替え、最後にはまる音を付けて、音声付き MP4 とオフライン HTML にしてください。
 ```
 
-</details>
-
-<details>
-<summary>イラスト制作 · Photoshop</summary>
+#### イラスト制作 · Photoshop
 
 ```text
 $swarm-cursors-fx で Photoshop の UI を 1:1 で再現し、この絵が下描きから完成するまでを見せてください。
 顔を隠さないように線画、下塗り、ハイライトを分担し、筆の動きに音を合わせて、音声付き MP4 とオフライン HTML にしてください。
 ```
 
-</details>
-
-<details>
-<summary>ノードの構築 · Houdini</summary>
+#### ノードの構築 · Houdini
 
 ```text
 $swarm-cursors-fx で Houdini の UI を 1:1 で再現し、複数のチームで依存関係に沿ってノードをつないでください。
 接続のたびに短い音を鳴らし、ビューポートの形状が変化する様子を音声付き MP4 とオフライン HTML にしてください。
 ```
-
-</details>
 
 ## 素材に合わせた指示の例
 

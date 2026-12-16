@@ -40,8 +40,7 @@ Blender 只是一个例子。你也可以使用来自 Maya、Cinema 4D、Houdini
 
 ## 更多 idea
 
-<details open>
-<summary>Godot</summary>
+### Godot
 
 ```text
 UI 使用 Godot（本机没装 Godot，用网页写一个一模一样的 UI），并加入编程元素。
@@ -53,10 +52,7 @@ UI 使用 Godot（本机没装 Godot，用网页写一个一模一样的 UI）�
 
 [Godot 完整演示 · Bluecat · 47 秒 · MP4](https://github.com/AIGODLIKE/swarm-cursors-fx/raw/refs/heads/main/media/godot-demo.mp4)
 
-</details>
-
-<details open>
-<summary>ComfyUI</summary>
+### ComfyUI
 
 ```text
 本机没有装comfyui所以你需要自己写网页搞定，但注意这里要采用的是节点工作流，
@@ -67,10 +63,7 @@ UI 使用 Godot（本机没装 Godot，用网页写一个一模一样的 UI）�
 
 [ComfyUI 完整演示 · Bluecat · 70 秒 · MP4](https://github.com/AIGODLIKE/swarm-cursors-fx/raw/refs/heads/main/media/comfyui-demo.mp4)
 
-</details>
-
-<details open>
-<summary>Modo（已停更）</summary>
+### Modo（已停更）
 
 ```text
 用 $swarm-cursors-fx 在网页上 1:1 复刻 Modo 的 UI，演示这个模型的制作过程。
@@ -82,10 +75,7 @@ UI 使用 Godot（本机没装 Godot，用网页写一个一模一样的 UI）�
 
 [Modo 完整演示 · Bluecat · 38 秒 · MP4](https://github.com/AIGODLIKE/swarm-cursors-fx/raw/refs/heads/main/media/modo-demo.mp4)
 
-</details>
-
-<details open>
-<summary>Softimage（已停更）</summary>
+### Softimage（已停更）
 
 ```text
 用 $swarm-cursors-fx 在网页上 1:1 复刻 Softimage 的 UI，让一组光标在 ICE Tree 中连接节点，
@@ -97,10 +87,7 @@ UI 使用 Godot（本机没装 Godot，用网页写一个一模一样的 UI）�
 
 [Softimage 完整演示 · Bluecat · 38 秒 · MP4](https://github.com/AIGODLIKE/swarm-cursors-fx/raw/refs/heads/main/media/softimage-demo.mp4)
 
-</details>
-
-<details open>
-<summary>trueSpace（已停更）</summary>
+### trueSpace（已停更）
 
 ```text
 用 $swarm-cursors-fx 在网页上 1:1 复刻 trueSpace 的 Shared Space 界面，从四视口布局开始。
@@ -113,12 +100,9 @@ UI 使用 Godot（本机没装 Godot，用网页写一个一模一样的 UI）�
 
 [trueSpace 完整演示 · Bluecat · 38 秒 · MP4](https://github.com/AIGODLIKE/swarm-cursors-fx/raw/refs/heads/main/media/truespace-demo.mp4)
 
-</details>
-
 ### 建模与雕刻
 
-<details>
-<summary>Maya</summary>
+#### Maya
 
 ```text
 用 $swarm-cursors-fx 在网页上 1:1 复刻 Maya 的界面，让蜂群光标分步还原我提供的作品。
@@ -131,10 +115,7 @@ UI 使用 Godot（本机没装 Godot，用网页写一个一模一样的 UI）�
 
 [Maya 完整演示 · Bluecat · 25 秒 · MP4](https://github.com/AIGODLIKE/swarm-cursors-fx/raw/refs/heads/main/media/maya-demo.mp4)
 
-</details>
-
-<details>
-<summary>3ds Max</summary>
+#### 3ds Max
 
 ```text
 用 $swarm-cursors-fx 在网页上 1:1 复刻 3ds Max 的界面，让蜂群光标分步还原我提供的作品。
@@ -147,10 +128,7 @@ UI 使用 Godot（本机没装 Godot，用网页写一个一模一样的 UI）�
 
 [3ds Max 完整演示 · Bluecat · 25 秒 · MP4](https://github.com/AIGODLIKE/swarm-cursors-fx/raw/refs/heads/main/media/3dsmax-demo.mp4)
 
-</details>
-
-<details>
-<summary>Cinema 4D</summary>
+#### Cinema 4D
 
 ```text
 用 $swarm-cursors-fx 在网页上 1:1 复刻 Cinema 4D 的界面，让蜂群光标分步还原我提供的作品。
@@ -163,10 +141,7 @@ UI 使用 Godot（本机没装 Godot，用网页写一个一模一样的 UI）�
 
 [Cinema 4D 完整演示 · Bluecat · 25 秒 · MP4](https://github.com/AIGODLIKE/swarm-cursors-fx/raw/refs/heads/main/media/cinema4d-demo.mp4)
 
-</details>
-
-<details>
-<summary>Houdini</summary>
+#### Houdini
 
 ```text
 用 $swarm-cursors-fx 在网页上 1:1 复刻 Houdini 的界面，让蜂群光标分步还原我提供的作品。
@@ -179,10 +154,7 @@ UI 使用 Godot（本机没装 Godot，用网页写一个一模一样的 UI）�
 
 [Houdini 完整演示 · Bluecat · 25 秒 · MP4](https://github.com/AIGODLIKE/swarm-cursors-fx/raw/refs/heads/main/media/houdini-demo.mp4)
 
-</details>
-
-<details>
-<summary>ZBrush</summary>
+#### ZBrush
 
 ```text
 用 $swarm-cursors-fx 在网页上 1:1 复刻 ZBrush 的界面，让蜂群光标分步还原我提供的作品。
@@ -195,12 +167,9 @@ UI 使用 Godot（本机没装 Godot，用网页写一个一模一样的 UI）�
 
 [ZBrush 完整演示 · Bluecat · 25 秒 · MP4](https://github.com/AIGODLIKE/swarm-cursors-fx/raw/refs/heads/main/media/zbrush-demo.mp4)
 
-</details>
-
 ### 制图与曲面
 
-<details>
-<summary>AutoCAD</summary>
+#### AutoCAD
 
 ```text
 用 $swarm-cursors-fx 在网页上 1:1 复刻 AutoCAD 的界面，让蜂群光标分步还原我提供的作品。
@@ -213,10 +182,7 @@ UI 使用 Godot（本机没装 Godot，用网页写一个一模一样的 UI）�
 
 [AutoCAD 完整演示 · Bluecat · 25 秒 · MP4](https://github.com/AIGODLIKE/swarm-cursors-fx/raw/refs/heads/main/media/autocad-demo.mp4)
 
-</details>
-
-<details>
-<summary>SketchUp</summary>
+#### SketchUp
 
 ```text
 用 $swarm-cursors-fx 在网页上 1:1 复刻 SketchUp 的界面，让蜂群光标分步还原我提供的作品。
@@ -229,10 +195,7 @@ UI 使用 Godot（本机没装 Godot，用网页写一个一模一样的 UI）�
 
 [SketchUp 完整演示 · Bluecat · 25 秒 · MP4](https://github.com/AIGODLIKE/swarm-cursors-fx/raw/refs/heads/main/media/sketchup-demo.mp4)
 
-</details>
-
-<details>
-<summary>Rhino</summary>
+#### Rhino
 
 ```text
 用 $swarm-cursors-fx 在网页上 1:1 复刻 Rhino 的界面，让蜂群光标分步还原我提供的作品。
@@ -245,12 +208,9 @@ UI 使用 Godot（本机没装 Godot，用网页写一个一模一样的 UI）�
 
 [Rhino 完整演示 · Bluecat · 25 秒 · MP4](https://github.com/AIGODLIKE/swarm-cursors-fx/raw/refs/heads/main/media/rhino-demo.mp4)
 
-</details>
-
 ### 场景与动画
 
-<details>
-<summary>Unity</summary>
+#### Unity
 
 ```text
 用 $swarm-cursors-fx 在网页上 1:1 复刻 Unity 的界面，让蜂群光标分步还原我提供的作品。
@@ -263,10 +223,7 @@ UI 使用 Godot（本机没装 Godot，用网页写一个一模一样的 UI）�
 
 [Unity 完整演示 · Bluecat · 25 秒 · MP4](https://github.com/AIGODLIKE/swarm-cursors-fx/raw/refs/heads/main/media/unity-demo.mp4)
 
-</details>
-
-<details>
-<summary>Unreal Engine 6（概念界面）</summary>
+#### Unreal Engine 6（概念界面）
 
 ```text
 用 $swarm-cursors-fx 在网页上 1:1 复刻 Unreal Engine 6 的概念界面，让蜂群光标分步还原我提供的作品。
@@ -279,10 +236,7 @@ UI 使用 Godot（本机没装 Godot，用网页写一个一模一样的 UI）�
 
 [Unreal Engine 6 概念界面完整演示 · Bluecat · 25 秒 · MP4](https://github.com/AIGODLIKE/swarm-cursors-fx/raw/refs/heads/main/media/ue6-demo.mp4)
 
-</details>
-
-<details>
-<summary>MikuMikuDance (MMD)</summary>
+#### MikuMikuDance (MMD)
 
 ```text
 用 $swarm-cursors-fx 在网页上 1:1 复刻 MikuMikuDance (MMD) 的界面，让蜂群光标分步还原我提供的作品。
@@ -295,12 +249,9 @@ UI 使用 Godot（本机没装 Godot，用网页写一个一模一样的 UI）�
 
 [MikuMikuDance (MMD) 完整演示 · Bluecat · 25 秒 · MP4](https://github.com/AIGODLIKE/swarm-cursors-fx/raw/refs/heads/main/media/mmd-demo.mp4)
 
-</details>
-
 ### 绘制、特效与剪辑
 
-<details>
-<summary>Photoshop</summary>
+#### Photoshop
 
 ```text
 用 $swarm-cursors-fx 在网页上 1:1 复刻 Photoshop 的界面，让蜂群光标分步还原我提供的作品。
@@ -313,10 +264,7 @@ UI 使用 Godot（本机没装 Godot，用网页写一个一模一样的 UI）�
 
 [Photoshop 完整演示 · Bluecat · 25 秒 · MP4](https://github.com/AIGODLIKE/swarm-cursors-fx/raw/refs/heads/main/media/photoshop-demo.mp4)
 
-</details>
-
-<details>
-<summary>Aseprite</summary>
+#### Aseprite
 
 ```text
 用 $swarm-cursors-fx 在网页上 1:1 复刻 Aseprite 的界面，让蜂群光标分步还原我提供的作品。
@@ -329,10 +277,7 @@ UI 使用 Godot（本机没装 Godot，用网页写一个一模一样的 UI）�
 
 [Aseprite 完整演示 · Bluecat · 25 秒 · MP4](https://github.com/AIGODLIKE/swarm-cursors-fx/raw/refs/heads/main/media/aseprite-demo.mp4)
 
-</details>
-
-<details>
-<summary>IlluGen</summary>
+#### IlluGen
 
 ```text
 用 $swarm-cursors-fx 在网页上 1:1 复刻 IlluGen 的界面，让蜂群光标分步还原我提供的作品。
@@ -345,10 +290,7 @@ UI 使用 Godot（本机没装 Godot，用网页写一个一模一样的 UI）�
 
 [IlluGen 完整演示 · Bluecat · 25 秒 · MP4](https://github.com/AIGODLIKE/swarm-cursors-fx/raw/refs/heads/main/media/illugen-demo.mp4)
 
-</details>
-
-<details>
-<summary>After Effects</summary>
+#### After Effects
 
 ```text
 用 $swarm-cursors-fx 在网页上 1:1 复刻 After Effects 的界面，让蜂群光标分步还原我提供的作品。
@@ -361,10 +303,7 @@ UI 使用 Godot（本机没装 Godot，用网页写一个一模一样的 UI）�
 
 [After Effects 完整演示 · Bluecat · 25 秒 · MP4](https://github.com/AIGODLIKE/swarm-cursors-fx/raw/refs/heads/main/media/aftereffects-demo.mp4)
 
-</details>
-
-<details>
-<summary>VideoStudio</summary>
+#### VideoStudio
 
 ```text
 用 $swarm-cursors-fx 在网页上 1:1 复刻 VideoStudio 的界面，让蜂群光标分步还原我提供的作品。
@@ -377,12 +316,9 @@ UI 使用 Godot（本机没装 Godot，用网页写一个一模一样的 UI）�
 
 [VideoStudio 完整演示 · Bluecat · 25 秒 · MP4](https://github.com/AIGODLIKE/swarm-cursors-fx/raw/refs/heads/main/media/videostudio-demo.mp4)
 
-</details>
-
 ### 更多演出方式
 
-<details>
-<summary>电影感构建</summary>
+#### 电影感构建
 
 ```text
 用 $swarm-cursors-fx 在网页上 1:1 复刻 Blender UI，演示这个场景从无到有的过程。
@@ -390,10 +326,7 @@ UI 使用 Godot（本机没装 Godot，用网页写一个一模一样的 UI）�
 每次落位都配上同步音效，输出有声 MP4 和离线 HTML 网页。
 ```
 
-</details>
-
-<details>
-<summary>大规模蜂群协作</summary>
+#### 大规模蜂群协作
 
 ```text
 用 $swarm-cursors-fx 在网页上 1:1 复刻 Blender UI，让这座城市从零开始生长。
@@ -401,10 +334,7 @@ UI 使用 Godot（本机没装 Godot，用网页写一个一模一样的 UI）�
 配上同步音效，输出有声 MP4 和离线 HTML 网页。
 ```
 
-</details>
-
-<details>
-<summary>随机发挥</summary>
+#### 随机发挥
 
 ```text
 用 $swarm-cursors-fx 为这个作品随机设计一场构建表演，1:1 还原对应软件的界面。
@@ -412,10 +342,7 @@ UI 使用 Godot（本机没装 Godot，用网页写一个一模一样的 UI）�
 输出有声 MP4 和离线 HTML 网页，并附上这次的随机种子。
 ```
 
-</details>
-
-<details>
-<summary>产品装配 · Cinema 4D</summary>
+#### 产品装配 · Cinema 4D
 
 ```text
 用 $swarm-cursors-fx 在网页上 1:1 复刻 Cinema 4D 的 UI，演示这个产品逐件装配的过程。
@@ -423,27 +350,19 @@ UI 使用 Godot（本机没装 Godot，用网页写一个一模一样的 UI）�
 输出有声 MP4 和离线 HTML 网页。
 ```
 
-</details>
-
-<details>
-<summary>插画绘制 · Photoshop</summary>
+#### 插画绘制 · Photoshop
 
 ```text
 用 $swarm-cursors-fx 在网页上 1:1 复刻 Photoshop 的 UI，演示这张插画从草稿到完成的过程。
 让几组光标分别勾线、铺色和添加高光，避开人物的脸。配上与笔触同步的轻柔音效，输出有声 MP4 和离线 HTML 网页。
 ```
 
-</details>
-
-<details>
-<summary>节点构建 · Houdini</summary>
+#### 节点构建 · Houdini
 
 ```text
 用 $swarm-cursors-fx 在网页上 1:1 复刻 Houdini 的 UI，让多组光标按依赖关系搭建这个节点网络。
 一组拉线，另一组调整参数，视口里的几何体随连接逐步长出来。让每次接通都有短促的音效，输出有声 MP4 和离线 HTML 网页。
 ```
-
-</details>
 
 ## 换一种素材怎么说
 

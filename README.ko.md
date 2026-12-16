@@ -41,8 +41,7 @@ GitHub에서 스킬을 설치할 수 있는 에이전트에게 다음 문장을 
 
 ## 더 많은 아이디어
 
-<details open>
-<summary>Godot</summary>
+### Godot
 
 ```text
 Godot UI를 사용해 주세요. 이 컴퓨터에는 Godot이 설치되어 있지 않으니 웹페이지에 똑같은 UI를 구현해 주세요.
@@ -54,10 +53,7 @@ Godot UI를 사용해 주세요. 이 컴퓨터에는 Godot이 설치되어 있�
 
 [Godot 전체 데모 · Bluecat · 47초 · MP4](https://github.com/AIGODLIKE/swarm-cursors-fx/raw/refs/heads/main/media/godot-demo.mp4)
 
-</details>
-
-<details open>
-<summary>ComfyUI</summary>
+### ComfyUI
 
 ```text
 이 컴퓨터에는 ComfyUI가 설치되어 있지 않으니 웹페이지를 직접 만들어 주세요.
@@ -70,10 +66,7 @@ ComfyUI처럼 노드 기반 워크플로를 사용해 주세요. 모든 구성 �
 
 [ComfyUI 전체 데모 · Bluecat · 70초 · MP4](https://github.com/AIGODLIKE/swarm-cursors-fx/raw/refs/heads/main/media/comfyui-demo.mp4)
 
-</details>
-
-<details open>
-<summary>Modo (개발 종료)</summary>
+### Modo (개발 종료)
 
 ```text
 $swarm-cursors-fx로 웹에 Modo UI를 1:1로 재현하고 모델링 과정을 보여 주세요.
@@ -86,10 +79,7 @@ $swarm-cursors-fx로 웹에 Modo UI를 1:1로 재현하고 모델링 과정을 �
 
 [Modo 전체 데모 · Bluecat · 38초 · MP4](https://github.com/AIGODLIKE/swarm-cursors-fx/raw/refs/heads/main/media/modo-demo.mp4)
 
-</details>
-
-<details open>
-<summary>Softimage (개발 종료)</summary>
+### Softimage (개발 종료)
 
 ```text
 $swarm-cursors-fx로 웹에 Softimage UI를 1:1로 재현해 주세요.
@@ -102,10 +92,7 @@ $swarm-cursors-fx로 웹에 Softimage UI를 1:1로 재현해 주세요.
 
 [Softimage 전체 데모 · Bluecat · 38초 · MP4](https://github.com/AIGODLIKE/swarm-cursors-fx/raw/refs/heads/main/media/softimage-demo.mp4)
 
-</details>
-
-<details open>
-<summary>trueSpace (개발 종료)</summary>
+### trueSpace (개발 종료)
 
 ```text
 $swarm-cursors-fx로 웹에 trueSpace의 Shared Space를 1:1로 재현하고 4분할 화면에서 시작해 주세요.
@@ -119,12 +106,9 @@ $swarm-cursors-fx로 웹에 trueSpace의 Shared Space를 1:1로 재현하고 4�
 
 [trueSpace 전체 데모 · Bluecat · 38초 · MP4](https://github.com/AIGODLIKE/swarm-cursors-fx/raw/refs/heads/main/media/truespace-demo.mp4)
 
-</details>
-
 ### 모델링과 조형
 
-<details>
-<summary>Maya</summary>
+#### Maya
 
 ```text
 $swarm-cursors-fx로 웹에 Maya UI를 1:1로 재현하고 여러 커서가 제 작품을 만드는 과정을 보여 주세요.
@@ -137,10 +121,7 @@ $swarm-cursors-fx로 웹에 Maya UI를 1:1로 재현하고 여러 커서가 제 
 
 [Maya 전체 데모 · Bluecat · 25초 · MP4](https://github.com/AIGODLIKE/swarm-cursors-fx/raw/refs/heads/main/media/maya-demo.mp4)
 
-</details>
-
-<details>
-<summary>3ds Max</summary>
+#### 3ds Max
 
 ```text
 $swarm-cursors-fx로 웹에 3ds Max UI를 1:1로 재현하고 여러 커서가 제 작품을 만드는 과정을 보여 주세요.
@@ -153,10 +134,7 @@ $swarm-cursors-fx로 웹에 3ds Max UI를 1:1로 재현하고 여러 커서가 �
 
 [3ds Max 전체 데모 · Bluecat · 25초 · MP4](https://github.com/AIGODLIKE/swarm-cursors-fx/raw/refs/heads/main/media/3dsmax-demo.mp4)
 
-</details>
-
-<details>
-<summary>Cinema 4D</summary>
+#### Cinema 4D
 
 ```text
 $swarm-cursors-fx로 웹에 Cinema 4D UI를 1:1로 재현하고 여러 커서가 제 작품을 만드는 과정을 보여 주세요.
@@ -169,10 +147,7 @@ $swarm-cursors-fx로 웹에 Cinema 4D UI를 1:1로 재현하고 여러 커서가
 
 [Cinema 4D 전체 데모 · Bluecat · 25초 · MP4](https://github.com/AIGODLIKE/swarm-cursors-fx/raw/refs/heads/main/media/cinema4d-demo.mp4)
 
-</details>
-
-<details>
-<summary>Houdini</summary>
+#### Houdini
 
 ```text
 $swarm-cursors-fx로 웹에 Houdini UI를 1:1로 재현하고 여러 커서가 제 작품을 만드는 과정을 보여 주세요.
@@ -185,10 +160,7 @@ $swarm-cursors-fx로 웹에 Houdini UI를 1:1로 재현하고 여러 커서가 �
 
 [Houdini 전체 데모 · Bluecat · 25초 · MP4](https://github.com/AIGODLIKE/swarm-cursors-fx/raw/refs/heads/main/media/houdini-demo.mp4)
 
-</details>
-
-<details>
-<summary>ZBrush</summary>
+#### ZBrush
 
 ```text
 $swarm-cursors-fx로 웹에 ZBrush UI를 1:1로 재현하고 여러 커서가 제 작품을 만드는 과정을 보여 주세요.
@@ -201,12 +173,9 @@ $swarm-cursors-fx로 웹에 ZBrush UI를 1:1로 재현하고 여러 커서가 �
 
 [ZBrush 전체 데모 · Bluecat · 25초 · MP4](https://github.com/AIGODLIKE/swarm-cursors-fx/raw/refs/heads/main/media/zbrush-demo.mp4)
 
-</details>
-
 ### 도면과 곡면
 
-<details>
-<summary>AutoCAD</summary>
+#### AutoCAD
 
 ```text
 $swarm-cursors-fx로 웹에 AutoCAD UI를 1:1로 재현하고 여러 커서가 제 작품을 만드는 과정을 보여 주세요.
@@ -219,10 +188,7 @@ $swarm-cursors-fx로 웹에 AutoCAD UI를 1:1로 재현하고 여러 커서가 �
 
 [AutoCAD 전체 데모 · Bluecat · 25초 · MP4](https://github.com/AIGODLIKE/swarm-cursors-fx/raw/refs/heads/main/media/autocad-demo.mp4)
 
-</details>
-
-<details>
-<summary>SketchUp</summary>
+#### SketchUp
 
 ```text
 $swarm-cursors-fx로 웹에 SketchUp UI를 1:1로 재현하고 여러 커서가 제 작품을 만드는 과정을 보여 주세요.
@@ -235,10 +201,7 @@ $swarm-cursors-fx로 웹에 SketchUp UI를 1:1로 재현하고 여러 커서가 
 
 [SketchUp 전체 데모 · Bluecat · 25초 · MP4](https://github.com/AIGODLIKE/swarm-cursors-fx/raw/refs/heads/main/media/sketchup-demo.mp4)
 
-</details>
-
-<details>
-<summary>Rhino</summary>
+#### Rhino
 
 ```text
 $swarm-cursors-fx로 웹에 Rhino UI를 1:1로 재현하고 여러 커서가 제 작품을 만드는 과정을 보여 주세요.
@@ -251,12 +214,9 @@ $swarm-cursors-fx로 웹에 Rhino UI를 1:1로 재현하고 여러 커서가 제
 
 [Rhino 전체 데모 · Bluecat · 25초 · MP4](https://github.com/AIGODLIKE/swarm-cursors-fx/raw/refs/heads/main/media/rhino-demo.mp4)
 
-</details>
-
 ### 장면 구성과 애니메이션
 
-<details>
-<summary>Unity</summary>
+#### Unity
 
 ```text
 $swarm-cursors-fx로 웹에 Unity UI를 1:1로 재현하고 여러 커서가 제 작품을 만드는 과정을 보여 주세요.
@@ -269,10 +229,7 @@ $swarm-cursors-fx로 웹에 Unity UI를 1:1로 재현하고 여러 커서가 제
 
 [Unity 전체 데모 · Bluecat · 25초 · MP4](https://github.com/AIGODLIKE/swarm-cursors-fx/raw/refs/heads/main/media/unity-demo.mp4)
 
-</details>
-
-<details>
-<summary>Unreal Engine 6 (콘셉트 UI)</summary>
+#### Unreal Engine 6 (콘셉트 UI)
 
 ```text
 $swarm-cursors-fx로 웹에 Unreal Engine 6 콘셉트 UI를 1:1로 재현하고 여러 커서가 제 작품을 만드는 과정을 보여 주세요.
@@ -285,10 +242,7 @@ $swarm-cursors-fx로 웹에 Unreal Engine 6 콘셉트 UI를 1:1로 재현하고 
 
 [Unreal Engine 6 (콘셉트 UI) 전체 데모 · Bluecat · 25초 · MP4](https://github.com/AIGODLIKE/swarm-cursors-fx/raw/refs/heads/main/media/ue6-demo.mp4)
 
-</details>
-
-<details>
-<summary>MikuMikuDance (MMD)</summary>
+#### MikuMikuDance (MMD)
 
 ```text
 $swarm-cursors-fx로 웹에 MikuMikuDance (MMD) UI를 1:1로 재현하고 여러 커서가 제 작품을 만드는 과정을 보여 주세요.
@@ -301,12 +255,9 @@ $swarm-cursors-fx로 웹에 MikuMikuDance (MMD) UI를 1:1로 재현하고 여러
 
 [MikuMikuDance (MMD) 전체 데모 · Bluecat · 25초 · MP4](https://github.com/AIGODLIKE/swarm-cursors-fx/raw/refs/heads/main/media/mmd-demo.mp4)
 
-</details>
-
 ### 드로잉, 효과, 편집
 
-<details>
-<summary>Photoshop</summary>
+#### Photoshop
 
 ```text
 $swarm-cursors-fx로 웹에 Photoshop UI를 1:1로 재현하고 여러 커서가 제 작품을 만드는 과정을 보여 주세요.
@@ -319,10 +270,7 @@ $swarm-cursors-fx로 웹에 Photoshop UI를 1:1로 재현하고 여러 커서가
 
 [Photoshop 전체 데모 · Bluecat · 25초 · MP4](https://github.com/AIGODLIKE/swarm-cursors-fx/raw/refs/heads/main/media/photoshop-demo.mp4)
 
-</details>
-
-<details>
-<summary>Aseprite</summary>
+#### Aseprite
 
 ```text
 $swarm-cursors-fx로 웹에 Aseprite UI를 1:1로 재현하고 여러 커서가 제 작품을 만드는 과정을 보여 주세요.
@@ -335,10 +283,7 @@ $swarm-cursors-fx로 웹에 Aseprite UI를 1:1로 재현하고 여러 커서가 
 
 [Aseprite 전체 데모 · Bluecat · 25초 · MP4](https://github.com/AIGODLIKE/swarm-cursors-fx/raw/refs/heads/main/media/aseprite-demo.mp4)
 
-</details>
-
-<details>
-<summary>IlluGen</summary>
+#### IlluGen
 
 ```text
 $swarm-cursors-fx로 웹에 IlluGen UI를 1:1로 재현하고 여러 커서가 제 작품을 만드는 과정을 보여 주세요.
@@ -351,10 +296,7 @@ $swarm-cursors-fx로 웹에 IlluGen UI를 1:1로 재현하고 여러 커서가 �
 
 [IlluGen 전체 데모 · Bluecat · 25초 · MP4](https://github.com/AIGODLIKE/swarm-cursors-fx/raw/refs/heads/main/media/illugen-demo.mp4)
 
-</details>
-
-<details>
-<summary>After Effects</summary>
+#### After Effects
 
 ```text
 $swarm-cursors-fx로 웹에 After Effects UI를 1:1로 재현하고 여러 커서가 제 작품을 만드는 과정을 보여 주세요.
@@ -367,10 +309,7 @@ $swarm-cursors-fx로 웹에 After Effects UI를 1:1로 재현하고 여러 커�
 
 [After Effects 전체 데모 · Bluecat · 25초 · MP4](https://github.com/AIGODLIKE/swarm-cursors-fx/raw/refs/heads/main/media/aftereffects-demo.mp4)
 
-</details>
-
-<details>
-<summary>VideoStudio</summary>
+#### VideoStudio
 
 ```text
 $swarm-cursors-fx로 웹에 VideoStudio UI를 1:1로 재현하고 여러 커서가 제 작품을 만드는 과정을 보여 주세요.
@@ -383,12 +322,9 @@ $swarm-cursors-fx로 웹에 VideoStudio UI를 1:1로 재현하고 여러 커서�
 
 [VideoStudio 전체 데모 · Bluecat · 25초 · MP4](https://github.com/AIGODLIKE/swarm-cursors-fx/raw/refs/heads/main/media/videostudio-demo.mp4)
 
-</details>
-
 ### 다른 연출 방식
 
-<details>
-<summary>영화 같은 카메라 연출</summary>
+#### 영화 같은 카메라 연출
 
 ```text
 $swarm-cursors-fx로 Blender UI를 1:1로 재현하고 이 장면이 처음부터 만들어지는 과정을 보여 주세요.
@@ -396,57 +332,40 @@ $swarm-cursors-fx로 Blender UI를 1:1로 재현하고 이 장면이 처음부�
 동작에 효과음을 맞추고 소리가 있는 MP4와 오프라인 HTML로 만들어 주세요.
 ```
 
-</details>
-
-<details>
-<summary>대규모 협업</summary>
+#### 대규모 협업
 
 ```text
 $swarm-cursors-fx로 Blender UI를 1:1로 재현해 주세요. 두 팀이 빔을 늘리는 동안 다른 팀은 리벳을 달아 주세요.
 건물이 올라갈 때 커서를 최대 18개로 늘리고 마지막에는 모두 퇴장시켜 주세요. 동작에 효과음을 맞추고 소리가 있는 MP4와 오프라인 HTML로 만들어 주세요.
 ```
 
-</details>
-
-<details>
-<summary>무작위 연출</summary>
+#### 무작위 연출
 
 ```text
 $swarm-cursors-fx로 원래 앱의 UI를 1:1로 재현하고 이 작품이 만들어지는 과정을 자유롭게 연출해 주세요.
 팀별 역할, 등장 방식, 카메라 움직임과 효과음은 알아서 정해 주세요. 완성된 모습은 유지하고 소리가 있는 MP4와 오프라인 HTML, 사용한 시드 값을 주세요.
 ```
 
-</details>
-
-<details>
-<summary>제품 조립 · Cinema 4D</summary>
+#### 제품 조립 · Cinema 4D
 
 ```text
 $swarm-cursors-fx로 Cinema 4D UI를 1:1로 재현해 주세요. 양쪽에서 외장을 닫는 동안 다른 팀은 고정 부품을 배치해 주세요.
 회색 모형에서 최종 재질로 전환하고 마지막에 딸깍 소리를 넣어 소리가 있는 MP4와 오프라인 HTML로 만들어 주세요.
 ```
 
-</details>
-
-<details>
-<summary>일러스트 그리기 · Photoshop</summary>
+#### 일러스트 그리기 · Photoshop
 
 ```text
 $swarm-cursors-fx로 Photoshop UI를 1:1로 재현하고 이 그림이 스케치부터 완성되는 과정을 보여 주세요.
 얼굴을 가리지 않도록 선화, 채색, 하이라이트를 나눠 맡고 붓질에 맞춰 소리를 넣어 MP4와 오프라인 HTML로 만들어 주세요.
 ```
 
-</details>
-
-<details>
-<summary>노드 구성 · Houdini</summary>
+#### 노드 구성 · Houdini
 
 ```text
 $swarm-cursors-fx로 Houdini UI를 1:1로 재현하고 여러 팀이 의존 관계에 따라 노드를 연결해 주세요.
 연결할 때마다 짧은 효과음과 함께 뷰포트의 형상이 바뀌는 과정을 소리가 있는 MP4와 오프라인 HTML로 만들어 주세요.
 ```
-
-</details>
 
 ## 다른 자료를 사용할 때
 

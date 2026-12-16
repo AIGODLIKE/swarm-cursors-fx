@@ -41,8 +41,7 @@ and a standalone offline HTML page.
 
 ## More ideas
 
-<details open>
-<summary>Godot</summary>
+### Godot
 
 ```text
 Use the Godot UI. I don’t have Godot installed, so recreate the same UI on a webpage.
@@ -54,10 +53,7 @@ Start with a white model, then generate a video and a webpage.
 
 [Full Godot demo · Bluecat · 47 seconds · MP4](https://github.com/AIGODLIKE/swarm-cursors-fx/raw/refs/heads/main/media/godot-demo.mp4)
 
-</details>
-
-<details open>
-<summary>ComfyUI</summary>
+### ComfyUI
 
 ```text
 ComfyUI isn’t installed on this computer, so build the webpage yourself.
@@ -70,10 +66,7 @@ in parallel, then assemble them.
 
 [Full ComfyUI demo · Bluecat · 70 seconds · MP4](https://github.com/AIGODLIKE/swarm-cursors-fx/raw/refs/heads/main/media/comfyui-demo.mp4)
 
-</details>
-
-<details open>
-<summary>Modo (discontinued)</summary>
+### Modo (discontinued)
 
 ```text
 Use $swarm-cursors-fx to recreate Modo’s UI 1:1 on a webpage.
@@ -86,10 +79,7 @@ animation and export it as a stereo MP4 and offline HTML.
 
 [Full Modo demo · Bluecat · 38 seconds · MP4](https://github.com/AIGODLIKE/swarm-cursors-fx/raw/refs/heads/main/media/modo-demo.mp4)
 
-</details>
-
-<details open>
-<summary>Softimage (discontinued)</summary>
+### Softimage (discontinued)
 
 ```text
 Use $swarm-cursors-fx to recreate Softimage’s UI 1:1 on a webpage. Have one cursor team
@@ -102,10 +92,7 @@ Sync sound effects to the connections and placements. Export a stereo MP4 and of
 
 [Full Softimage demo · Bluecat · 38 seconds · MP4](https://github.com/AIGODLIKE/swarm-cursors-fx/raw/refs/heads/main/media/softimage-demo.mp4)
 
-</details>
-
-<details open>
-<summary>trueSpace (discontinued)</summary>
+### trueSpace (discontinued)
 
 ```text
 Use $swarm-cursors-fx to recreate trueSpace’s Shared Space UI 1:1 on a webpage. Start with four
@@ -119,12 +106,9 @@ Sync sound effects to each drop and snap. Export a stereo MP4 and offline HTML.
 
 [Full trueSpace demo · Bluecat · 38 seconds · MP4](https://github.com/AIGODLIKE/swarm-cursors-fx/raw/refs/heads/main/media/truespace-demo.mp4)
 
-</details>
-
 ### Modeling and sculpting
 
-<details>
-<summary>Maya</summary>
+#### Maya
 
 ```text
 Use $swarm-cursors-fx to recreate the Maya UI 1:1 on a webpage.
@@ -138,10 +122,7 @@ Sync sound to the actions. Export a stereo MP4 and a single offline HTML file.
 
 [Full Maya demo · Bluecat · 25 seconds · MP4](https://github.com/AIGODLIKE/swarm-cursors-fx/raw/refs/heads/main/media/maya-demo.mp4)
 
-</details>
-
-<details>
-<summary>3ds Max</summary>
+#### 3ds Max
 
 ```text
 Use $swarm-cursors-fx to recreate the 3ds Max UI 1:1 on a webpage.
@@ -155,10 +136,7 @@ Sync sound to the actions. Export a stereo MP4 and a single offline HTML file.
 
 [Full 3ds Max demo · Bluecat · 25 seconds · MP4](https://github.com/AIGODLIKE/swarm-cursors-fx/raw/refs/heads/main/media/3dsmax-demo.mp4)
 
-</details>
-
-<details>
-<summary>Cinema 4D</summary>
+#### Cinema 4D
 
 ```text
 Use $swarm-cursors-fx to recreate the Cinema 4D UI 1:1 on a webpage.
@@ -172,10 +150,7 @@ Sync sound to the actions. Export a stereo MP4 and a single offline HTML file.
 
 [Full Cinema 4D demo · Bluecat · 25 seconds · MP4](https://github.com/AIGODLIKE/swarm-cursors-fx/raw/refs/heads/main/media/cinema4d-demo.mp4)
 
-</details>
-
-<details>
-<summary>Houdini</summary>
+#### Houdini
 
 ```text
 Use $swarm-cursors-fx to recreate the Houdini UI 1:1 on a webpage.
@@ -189,10 +164,7 @@ Sync sound to the actions. Export a stereo MP4 and a single offline HTML file.
 
 [Full Houdini demo · Bluecat · 25 seconds · MP4](https://github.com/AIGODLIKE/swarm-cursors-fx/raw/refs/heads/main/media/houdini-demo.mp4)
 
-</details>
-
-<details>
-<summary>ZBrush</summary>
+#### ZBrush
 
 ```text
 Use $swarm-cursors-fx to recreate the ZBrush UI 1:1 on a webpage.
@@ -206,12 +178,9 @@ Sync sound to the actions. Export a stereo MP4 and a single offline HTML file.
 
 [Full ZBrush demo · Bluecat · 25 seconds · MP4](https://github.com/AIGODLIKE/swarm-cursors-fx/raw/refs/heads/main/media/zbrush-demo.mp4)
 
-</details>
-
 ### CAD and surfaces
 
-<details>
-<summary>AutoCAD</summary>
+#### AutoCAD
 
 ```text
 Use $swarm-cursors-fx to recreate the AutoCAD UI 1:1 on a webpage.
@@ -225,10 +194,7 @@ Sync sound to the actions. Export a stereo MP4 and a single offline HTML file.
 
 [Full AutoCAD demo · Bluecat · 25 seconds · MP4](https://github.com/AIGODLIKE/swarm-cursors-fx/raw/refs/heads/main/media/autocad-demo.mp4)
 
-</details>
-
-<details>
-<summary>SketchUp</summary>
+#### SketchUp
 
 ```text
 Use $swarm-cursors-fx to recreate the SketchUp UI 1:1 on a webpage.
@@ -242,10 +208,7 @@ Sync sound to the actions. Export a stereo MP4 and a single offline HTML file.
 
 [Full SketchUp demo · Bluecat · 25 seconds · MP4](https://github.com/AIGODLIKE/swarm-cursors-fx/raw/refs/heads/main/media/sketchup-demo.mp4)
 
-</details>
-
-<details>
-<summary>Rhino</summary>
+#### Rhino
 
 ```text
 Use $swarm-cursors-fx to recreate the Rhino UI 1:1 on a webpage.
@@ -259,12 +222,9 @@ Sync sound to the actions. Export a stereo MP4 and a single offline HTML file.
 
 [Full Rhino demo · Bluecat · 25 seconds · MP4](https://github.com/AIGODLIKE/swarm-cursors-fx/raw/refs/heads/main/media/rhino-demo.mp4)
 
-</details>
-
 ### Scene layout and animation
 
-<details>
-<summary>Unity</summary>
+#### Unity
 
 ```text
 Use $swarm-cursors-fx to recreate the Unity UI 1:1 on a webpage.
@@ -278,10 +238,7 @@ Sync sound to the actions. Export a stereo MP4 and a single offline HTML file.
 
 [Full Unity demo · Bluecat · 25 seconds · MP4](https://github.com/AIGODLIKE/swarm-cursors-fx/raw/refs/heads/main/media/unity-demo.mp4)
 
-</details>
-
-<details>
-<summary>Unreal Engine 6 (concept UI)</summary>
+#### Unreal Engine 6 (concept UI)
 
 ```text
 Use $swarm-cursors-fx to recreate the Unreal Engine 6 concept UI 1:1 on a webpage.
@@ -295,10 +252,7 @@ Sync sound to the actions. Export a stereo MP4 and a single offline HTML file.
 
 [Full Unreal Engine 6 (concept UI) demo · Bluecat · 25 seconds · MP4](https://github.com/AIGODLIKE/swarm-cursors-fx/raw/refs/heads/main/media/ue6-demo.mp4)
 
-</details>
-
-<details>
-<summary>MikuMikuDance (MMD)</summary>
+#### MikuMikuDance (MMD)
 
 ```text
 Use $swarm-cursors-fx to recreate the MikuMikuDance (MMD) UI 1:1 on a webpage.
@@ -312,12 +266,9 @@ Sync sound to the actions. Export a stereo MP4 and a single offline HTML file.
 
 [Full MikuMikuDance (MMD) demo · Bluecat · 25 seconds · MP4](https://github.com/AIGODLIKE/swarm-cursors-fx/raw/refs/heads/main/media/mmd-demo.mp4)
 
-</details>
-
 ### Drawing, effects and editing
 
-<details>
-<summary>Photoshop</summary>
+#### Photoshop
 
 ```text
 Use $swarm-cursors-fx to recreate the Photoshop UI 1:1 on a webpage.
@@ -331,10 +282,7 @@ Sync sound to the actions. Export a stereo MP4 and a single offline HTML file.
 
 [Full Photoshop demo · Bluecat · 25 seconds · MP4](https://github.com/AIGODLIKE/swarm-cursors-fx/raw/refs/heads/main/media/photoshop-demo.mp4)
 
-</details>
-
-<details>
-<summary>Aseprite</summary>
+#### Aseprite
 
 ```text
 Use $swarm-cursors-fx to recreate the Aseprite UI 1:1 on a webpage.
@@ -348,10 +296,7 @@ Sync sound to the actions. Export a stereo MP4 and a single offline HTML file.
 
 [Full Aseprite demo · Bluecat · 25 seconds · MP4](https://github.com/AIGODLIKE/swarm-cursors-fx/raw/refs/heads/main/media/aseprite-demo.mp4)
 
-</details>
-
-<details>
-<summary>IlluGen</summary>
+#### IlluGen
 
 ```text
 Use $swarm-cursors-fx to recreate the IlluGen UI 1:1 on a webpage.
@@ -365,10 +310,7 @@ Sync sound to the actions. Export a stereo MP4 and a single offline HTML file.
 
 [Full IlluGen demo · Bluecat · 25 seconds · MP4](https://github.com/AIGODLIKE/swarm-cursors-fx/raw/refs/heads/main/media/illugen-demo.mp4)
 
-</details>
-
-<details>
-<summary>After Effects</summary>
+#### After Effects
 
 ```text
 Use $swarm-cursors-fx to recreate the After Effects UI 1:1 on a webpage.
@@ -382,10 +324,7 @@ Sync sound to the actions. Export a stereo MP4 and a single offline HTML file.
 
 [Full After Effects demo · Bluecat · 25 seconds · MP4](https://github.com/AIGODLIKE/swarm-cursors-fx/raw/refs/heads/main/media/aftereffects-demo.mp4)
 
-</details>
-
-<details>
-<summary>VideoStudio</summary>
+#### VideoStudio
 
 ```text
 Use $swarm-cursors-fx to recreate the VideoStudio UI 1:1 on a webpage.
@@ -399,12 +338,9 @@ Sync sound to the actions. Export a stereo MP4 and a single offline HTML file.
 
 [Full VideoStudio demo · Bluecat · 25 seconds · MP4](https://github.com/AIGODLIKE/swarm-cursors-fx/raw/refs/heads/main/media/videostudio-demo.mp4)
 
-</details>
-
 ### More ways to stage the build
 
-<details>
-<summary>Cinematic reveal</summary>
+#### Cinematic reveal
 
 ```text
 Use $swarm-cursors-fx to build this scene inside a 1:1 visual recreation of Blender’s UI.
@@ -413,10 +349,7 @@ then pull back as the materials and lights come on. Sync sound to each landing.
 Deliver the same shot as a stereo MP4 and offline HTML.
 ```
 
-</details>
-
-<details>
-<summary>A larger swarm</summary>
+#### A larger swarm
 
 ```text
 Use $swarm-cursors-fx to recreate Blender’s UI 1:1 and animate this city taking shape.
@@ -425,10 +358,7 @@ as the skyline rises, then clear the finished shot. Sync the sound effects and e
 both a stereo MP4 and offline HTML.
 ```
 
-</details>
-
-<details>
-<summary>Surprise me</summary>
+#### Surprise me
 
 ```text
 Use $swarm-cursors-fx to invent a build sequence for this piece. Match its app’s UI 1:1.
@@ -436,10 +366,7 @@ Surprise me with the team roles, entrances, camera moves and sound cues.
 Keep the finished work intact. Give me a stereo MP4, offline HTML and the seed.
 ```
 
-</details>
-
-<details>
-<summary>Product assembly · Cinema 4D</summary>
+#### Product assembly · Cinema 4D
 
 ```text
 Use $swarm-cursors-fx to assemble this product in a 1:1 visual recreation of Cinema 4D.
@@ -448,10 +375,7 @@ Switch from clay to the final materials. Time a crisp locking sound to the last 
 Deliver a stereo MP4 and offline HTML.
 ```
 
-</details>
-
-<details>
-<summary>Painting · Photoshop</summary>
+#### Painting · Photoshop
 
 ```text
 Use $swarm-cursors-fx to recreate Photoshop’s UI 1:1 and animate this illustration
@@ -459,18 +383,13 @@ from rough lines to color and highlights. Split the painting across cursor teams
 keep the face clear, and sync soft brush sounds. Export a stereo MP4 and offline HTML.
 ```
 
-</details>
-
-<details>
-<summary>Node graph · Houdini</summary>
+#### Node graph · Houdini
 
 ```text
 Use $swarm-cursors-fx to recreate Houdini’s UI 1:1. Have cursor teams wire this graph
 in dependency order while the geometry grows in the viewport. Sync a short sound to each
 connection and deliver the sequence as a stereo MP4 and offline HTML.
 ```
-
-</details>
 
 ## Working with other files
 

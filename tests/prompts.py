@@ -80,7 +80,13 @@ class BriefTests(unittest.TestCase):
                 for term in ('ComfyUI', *COMFYUI_TERMS[name]):
                     self.assertIn(term, comfy_prompt)
                 self.assertNotIn('bluecat', comfy_prompt.lower())
-                sections = re.findall(r'<details(?: open)?>(.*?)</details>', doc, re.S)
+                # Every idea is a visible Markdown heading followed by its own prompt.
+                self.assertNotRegex(doc, r'(?i)</?(?:details|summary)\b')
+                sections = [
+                    s for s in re.split(r'(?m)(?=^#{1,6} )', doc)
+                    if s.startswith(('### ', '#### ')) and prompts(s)
+                ]
+                self.assertEqual([prompts(s) for s in sections], [[p] for p in examples])
                 demos = {'blender': doc[:doc.index(install)]}
                 # Match new demos by media, not order: some tools also have older text-only ideas.
                 for slug, app in STUDIO_DEMOS.items():
@@ -88,9 +94,10 @@ class BriefTests(unittest.TestCase):
                     matches = [s for s in sections if preview in s]
                     self.assertEqual(len(matches), 1, app)
                     section = matches[0]
-                    self.assertIn(f'<summary>{app}', section)
+                    heading = section.splitlines()[0]
+                    self.assertTrue(heading.startswith(f'#### {app}'), heading)
                     if slug == 'ue6':
-                        self.assertRegex(section.split('</summary>')[0], r'concept|概念|コンセプト|콘셉트')
+                        self.assertRegex(heading, r'concept|概念|コンセプト|콘셉트')
                     self.assertEqual(len(prompts(section)), 1, app)
                     brief = prompts(section)[0]
                     self.assertIn(app, brief)
@@ -104,7 +111,7 @@ class BriefTests(unittest.TestCase):
                         label += DISCONTINUED[name]
                         self.assertIn(LEGACY_FEATURES[app], prompt)
                         self.assertNotIn('bluecat', prompt.lower())
-                    self.assertIn(f'<summary>{label}</summary>', section)
+                    self.assertEqual(section.splitlines()[0], f'### {label}')
                     self.assertIn(app, prompt)
                     self.assertEqual(prompts(section), [prompt])
                     demos[app.lower()] = section
